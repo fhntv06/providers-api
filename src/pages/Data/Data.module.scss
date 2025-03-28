@@ -1,7 +1,9 @@
+@import "../../assets/styles/basic";
+
 .wrapper {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  max-width: 1280px;
+  flex-direction: column;
+  row-gap: calc($offset24 * 2);
+  max-width: 70%;
   margin: 0 auto;
 }
