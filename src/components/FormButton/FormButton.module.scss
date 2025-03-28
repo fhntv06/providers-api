@@ -1,0 +1,21 @@
+@import "../../assets/styles/basic";
+
+.button {
+  height: 45px;
+  width: 250px;
+  background-color: $white;
+  border-radius: 0 12px 12px 0;
+  cursor: pointer;
+  transition: .3s box-shadow;
+
+  &:hover {
+    box-shadow: 0 0 4px 0 $dark-gray;
+    transition: .5s box-shadow;
+  }
+
+  &.blue {
+    background-color: $blue;
+    border-radius: 12px 0 0 12px;
+    color: $white;
+  }
+}
