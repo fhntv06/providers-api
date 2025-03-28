@@ -1,4 +1,8 @@
 export { App } from './App'
 export { Button } from './Button'
 export { ChangeConnection } from './ChangeConnection'
+export { FormButton } from './FormButton'
+export { FormKeyAuth } from './FormKeyAuth'
 export { Icon } from './Icon'
+export { Input } from './Input'
+export { Notifi } from './Notifi'

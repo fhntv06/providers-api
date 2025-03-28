@@ -17,7 +17,7 @@ export const ChangeConnection = () => {
 
     return (
         <div className={cx('connections')}>
-            <Notifi text='notifi text'>
+            <Notifi text='Мои подключения'>
                 <h2>Мои подключения</h2>
             </Notifi>
             <div className={cx('connections__buttons')}>

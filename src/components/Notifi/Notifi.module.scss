@@ -15,12 +15,13 @@
 .notifi-icon__text {
   z-index: 5;
   position: absolute;
-  top: -20px;
-  right: -50px;
+  top: 0;
+  right: 0;
   padding: $offset8;
   width: max-content;
   border-radius: 12px;
   background-color: $white;
   opacity: 0;
   transition: .3s opacity;
+  transform: translate(100%, -100%);
 }

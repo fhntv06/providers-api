@@ -2,9 +2,9 @@
 
 .connections {
   display: flex;
-  column-gap: 52px;
+  column-gap: calc($offset16 * 4);
 }
 .connections__buttons {
   display: flex;
-  column-gap: 52px;
+  column-gap: calc($offset16 * 4);
 }
