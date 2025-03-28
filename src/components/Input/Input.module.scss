@@ -1,0 +1,13 @@
+@import "../../assets/styles/basic";
+
+.input {
+  width: 100%;
+  height: 50px;
+  padding: $offset12;
+  border-radius: 16px;
+  background-color: $white;
+
+  &:disabled {
+    background-color: $gray;
+  }
+}
