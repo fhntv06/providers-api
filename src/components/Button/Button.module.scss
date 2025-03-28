@@ -1,0 +1,24 @@
+@import "../../assets/styles/basic";
+
+.button {
+  display: flex;
+  align-items: center;
+  padding: $offset8 $offset12;
+  min-width: 256px;
+  height: 65px;
+  background-color: $white;
+  border-radius: 20px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: .3s border;
+
+  .text {
+    width: 100%;
+    text-align: center;
+  }
+
+  &:hover {
+    border-color: $blue;
+    transition: .5s border;
+  }
+}
