@@ -1,0 +1,26 @@
+@import "../../assets/styles/basic";
+
+.notifi {
+  display: flex;
+  column-gap: $offset12;
+}
+.notifi-icon {
+  position: relative;
+
+  &:hover .notifi-icon__text {
+    opacity: 1;
+    transition: .5s opacity;
+  }
+}
+.notifi-icon__text {
+  z-index: 5;
+  position: absolute;
+  top: -20px;
+  right: -50px;
+  padding: $offset8;
+  width: max-content;
+  border-radius: 12px;
+  background-color: $white;
+  opacity: 0;
+  transition: .3s opacity;
+}
