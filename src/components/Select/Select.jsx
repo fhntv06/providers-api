@@ -1,0 +1,48 @@
+import { useState } from "react"
+import classNames from 'classnames/bind'
+
+import styles from './Select.module.scss'
+
+import { Icon } from '../Icon'
+
+const cx = classNames.bind(styles)
+
+export const Select = ({ data, disabled = false }) => {
+    const [isOpen, setIsOpen] = useState(false)
+    const [selectedOption, setSelectedOption] = useState(data[0])
+
+    const handleDropdownToggle = () => {
+        console.log('Handle dropdown toggle!')
+
+        if (data.length > 1 && !disabled) {
+            setIsOpen((prevState) => !prevState)
+        }
+    }
+
+    const handleOptionSelect = (option  ) => {
+        setSelectedOption(option)
+        handleDropdownToggle()
+    }
+
+    return (
+        <div className={cx('select')}>
+            <button className={cx('select__header')} onClick={handleDropdownToggle} disabled={disabled}>
+                <p>{selectedOption.name}</p>
+                <Icon name={'arrow-down'} className={cx('arrow-icon', isOpen && 'down')} />
+            </button>
+            <ul className={cx('select__list', isOpen && 'opened')}>
+            {data.map((item) => (
+                item.id !== selectedOption.id && (
+                    <li
+                        key={item.id}
+                        className={cx('select__item')}
+                        onClick={() => handleOptionSelect(item)}
+                    >
+                        <p>{item.name}</p>
+                    </li>
+                )
+            ))}
+            </ul>
+        </div>
+    )
+}

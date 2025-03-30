@@ -1,0 +1,59 @@
+@import "../../assets/styles/basic";
+
+.select {
+  width: 600px;
+}
+.select__header {
+  display: flex;
+  align-content: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: $offset12;
+  border-radius: 16px;
+  background-color: $white;
+  cursor: pointer;
+}
+.select__list {
+  max-height: 0;
+  padding: 0 $offset12;
+  background-color: $white;
+  list-style-type: none;
+  border-radius: 16px;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  transition: .3s height;
+
+  &.opened {
+    max-height: 200px;
+    padding: $offset12 $offset12;
+    transition:
+      .5s padding,
+      .5s height;
+  }
+}
+.select__item {
+  padding: $offset12;
+  border-radius: 16px;
+  cursor: pointer;
+  transition:
+    .3s background-color,
+    .1s color;
+
+  &:hover {
+    color: $white;
+    background-color: $blue;
+    transition:
+      .5s background-color,
+      .3s color;
+  }
+}
+.arrow-icon {
+  height: 32px;
+  width: 28px;
+  transition: .3s transform;
+
+  &.down {
+    transform: rotate(180deg);
+    transition: .5s transform;
+  }
+}
