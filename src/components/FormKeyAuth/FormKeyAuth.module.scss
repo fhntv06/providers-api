@@ -2,13 +2,19 @@
 
 .form {
   display: flex;
+  justify-content: space-between;
   column-gap: calc($offset16 * 4);
 }
 .form__content {
   display: flex;
   flex-direction: column;
   row-gap: $offset24;
+  width: 600px;
 }
 .form__buttons {
   display: flex;
+
+  button {
+    flex-grow: 1;
+  }
 }

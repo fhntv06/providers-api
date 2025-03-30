@@ -25,7 +25,7 @@ export const FormKeyAuth = () => {
             <div className={cx('form__content')}>
                 <Input value={value} onChange={setValue} placeholder='Введите ключ доступа:'/>
                 <div className={cx('form__buttons')}>
-                    <FormButton type='blue' text='Сохранить' onClick={saveFormHandler}/>
+                    <FormButton text='Сохранить' onClick={saveFormHandler}/>
                     <FormButton text='Изменить' onClick={editFormHandler}/>
                 </div>
             </div>

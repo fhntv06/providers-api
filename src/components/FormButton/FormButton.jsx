@@ -9,6 +9,7 @@ export const FormButton = ({ text, type, onClick }) => {
         <button
             className={cx('button', type)}
             onClick={onClick}
+            tabIndex='-1'
         >
             {text}
         </button>
