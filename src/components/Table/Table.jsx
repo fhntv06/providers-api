@@ -23,10 +23,10 @@ export const Table = ({ data }) => {
                 <Notifi text='Правила рассылок'>
                     <h4>Правила рассылок</h4>
                 </Notifi>
-                <h4 className={cx('table__add-func')} onClick={addRuleHandler}>
-                    Добавить правило
+                <button className={cx('table__add-func')} onClick={addRuleHandler}>
+                    <span className='h4'>Добавить правило</span>
                     <Icon name='add'/>
-                </h4>
+                </button>
             </div>
             <div className={cx('table')}>
                 <div className={cx('table__header')}>
