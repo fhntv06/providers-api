@@ -1,6 +1,7 @@
 @import "../../assets/styles/basic";
 
 .select {
+  position: relative;
   width: 600px;
 }
 .select__header {
@@ -10,10 +11,22 @@
   width: 100%;
   padding: $offset12;
   border-radius: 16px;
+  border: 2px solid transparent;
   background-color: $white;
   cursor: pointer;
+  transition: .3s border-color;
+
+  &:active,
+  &:focus {
+    border-color: $blue;
+    transition: .5s border-color;
+  }
 }
 .select__list {
+  position: absolute;
+  top: 64px;
+  left: 0;
+  width: 100%;
   max-height: 0;
   padding: 0 $offset12;
   background-color: $white;

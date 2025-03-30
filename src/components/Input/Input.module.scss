@@ -6,7 +6,13 @@
   padding: $offset12;
   border-radius: 16px;
   background-color: $white;
+  border: 2px solid transparent;
 
+  &:active,
+  &:focus {
+    border-color: $blue;
+    transition: .5s border;
+  }
   &:disabled {
     background-color: $gray;
   }
