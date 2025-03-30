@@ -60,3 +60,6 @@ input {
   background: none;
   border: none;
 }
+[draggable] {
+  user-select: none;
+}

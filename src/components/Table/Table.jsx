@@ -17,6 +17,14 @@ export const Table = ({ data }) => {
         console.log('delete Handler')
     }
 
+    // DnD (https://web.dev/articles/drag-and-drop?hl=ru#listen)
+    const dragStartHandler = (event) => {
+        event.currentTarget.style.opacity = '0.4';
+    }
+    const dragEndHandler = (event) => {
+        event.currentTarget.style.opacity = '1';
+    }
+
     return (
         <>
             <div className={cx('table__funcs')}>
@@ -38,7 +46,13 @@ export const Table = ({ data }) => {
                 </div>
                 <div className={cx('table__body')}>
                     {data.map((item) => (
-                        <div key={item.id} className={cx('table__row')}>
+                        <div
+                            key={item.id}
+                            className={cx('table__row')}
+                            draggable={true}
+                            onDragStart={dragStartHandler}
+                            onDragEnd={dragEndHandler}
+                        >
                             <p className={cx('rule')}>{item.rule}</p>
                             <p className={cx('chanel')}>{item.chanel}</p>
                             <div className={cx('funcs')}>
