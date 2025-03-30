@@ -28,17 +28,19 @@ code {
   background-color: whitesmoke;
 }
 h2 {
-  font-size: 40px;
-  line-height: 1.5;
-  color: $gray;
+  font-size: $font-h2;
 }
 h3 {
-  font-size: 32px;
-  line-height: 1.5;
-  color: $gray;
+  font-size: $font-h3;
+}
+h4 {
+  font-size: $font-h4;
 }
 p {
-  font-size: 24px;
+  font-size: $font-p;
+}
+h2, h3, h4, p {
+  color: $gray;
   line-height: 1.5;
 }
 button {
