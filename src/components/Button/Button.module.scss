@@ -16,6 +16,7 @@
     text-align: center;
   }
 
+  &.actived,
   &:hover {
     border-color: $blue;
     transition: .5s border;

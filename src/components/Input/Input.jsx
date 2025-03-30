@@ -9,6 +9,7 @@ export const Input = ({ placeholder, onChange }) => {
 
     return (
         <input
+            type='password'
             className={cx('input')}
             placeholder={placeholder}
             onChange={onChange}
