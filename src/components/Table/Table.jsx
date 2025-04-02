@@ -1,14 +1,19 @@
+import { useContext } from 'react'
 import classNames from 'classnames/bind'
 
-import styles from './Table.module.scss'
-
 import { Icon, Notifi } from '../'
+import { ModalContext } from '../../app/contexts'
+
+import styles from './Table.module.scss'
 
 const cx = classNames.bind(styles)
 
 export const Table = ({ data }) => {
+    const { openHandler: openModalHandler } = useContext(ModalContext)
+
     const addRuleHandler = () => {
         console.log('add Handler')
+        openModalHandler()
     }
     const editHandler = () => {
         console.log('edit Handler')
