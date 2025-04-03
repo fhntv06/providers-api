@@ -1,3 +1,3 @@
-import { get } from '../core'
+import { post } from '../core'
 
-export const getToken = () => get('token/')
+export const postToken = (data) => post('token/', data)

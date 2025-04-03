@@ -1,9 +1,10 @@
+import { useState } from "react";
 import classNames from "classnames/bind"
 
 import { Notifi, Input, Select, Checkbox, Button } from "../../../";
 
 import styles from './Rule.module.scss'
-import { useState } from "react";
+import {postAddRuleByAccount} from "../../../../app/api/account";
 
 const cx = classNames.bind(styles)
 
@@ -20,9 +21,31 @@ const dataSelectChanel = [
 export const RuleModal = ({ settings }) => {
   const [valuePhrase, setValuePhrase] = useState()
   const [valueNumber, setValueNumber] = useState()
+  const [valueSelectNumbers, setValueSelectNumbers] = useState()
+  const [valueChannel, setValueSelectChannel] = useState()
+  const [valueRegisterPhrase, setRegisterPhrase] = useState()
 
   const submitHandler = () => {
     console.log('submit handler')
+
+    const data = {
+      account_provider: 1,
+      provider_channel: 1,
+      rank: 17,
+      keyword: valuePhrase,
+      condition: valueSelectNumbers,
+      is_keyword_register_sensitive: valueRegisterPhrase
+    }
+
+    console.log(data)
+
+    postAddRuleByAccount('w626034', 'SigmaSMS', data)
+      .then(({ data }) => {
+        console.log('Data post Add Rule By Account:' , data)
+      })
+      .catch((err) => {
+        new Error('Error in post Add Rule By Account: ' + err)
+      })
   }
 
   return (
@@ -37,14 +60,14 @@ export const RuleModal = ({ settings }) => {
         <div className={cx('modal-rule__content__container')}>
           <h4 className={cx('modal-rule__content__heading')}>Сообщение содержит:</h4>
           <div className={cx('modal-rule__content__inner')}>
-            <Input value={valuePhrase} onChange={setValuePhrase} placeholder='Введите фразу рассылки:' />
+            <Input value={valuePhrase} onChange={setValuePhrase} placeholder='Введите фразу рассылки:' type='text' />
             <p>И</p>
           </div>
         </div>
         <div className={cx('modal-rule__content__container')}>
           <h4 className={cx('modal-rule__content__heading')}>Количество символов:</h4>
           <div className={cx('modal-rule__content__inner')}>
-            <Select className={cx('modal-rule__select')} data={dataSelectNumbers}/>
+            <Select className={cx('modal-rule__select')} data={dataSelectNumbers} setData={setValueSelectNumbers} />
             <Input value={valueNumber} onChange={setValueNumber} placeholder='Введите число:'/>
             <p>ТО</p>
           </div>
@@ -52,11 +75,11 @@ export const RuleModal = ({ settings }) => {
         <div className={cx('modal-rule__content__container')}>
           <h4 className={cx('modal-rule__content__heading')}>Канал связи:</h4>
           <div className={cx('modal-rule__content__inner')}>
-            <Select className={cx('modal-rule__select')} data={dataSelectChanel}/>
+            <Select className={cx('modal-rule__select')} data={dataSelectChanel} setData={setValueSelectChannel} />
           </div>
         </div>
         <div className={cx('modal-rule__content__container')}>
-          <Checkbox/>
+          <Checkbox onChange={setRegisterPhrase} />
           <p>Учитывать регистр фразы</p>
         </div>
         <Button className={cx('modal-rule__button')} text='Сохранить' onClick={submitHandler} type='blue' />

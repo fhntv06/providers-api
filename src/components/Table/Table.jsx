@@ -8,7 +8,7 @@ import styles from './Table.module.scss'
 
 const cx = classNames.bind(styles)
 
-export const Table = ({ data }) => {
+export const Table = ({ data, channels }) => {
     const { openHandler: openModalHandler } = useContext(ModalContext)
 
     const addRuleHandler = () => {
@@ -17,7 +17,7 @@ export const Table = ({ data }) => {
     }
     const editHandler = () => {
         console.log('edit Handler')
-        openModalHandler('edit')
+        openModalHandler('edit',{ id: 1 })
     }
     const deleteHandler = () => {
         console.log('delete Handler')
@@ -46,8 +46,12 @@ export const Table = ({ data }) => {
                 <div className={cx('table__body')}>
                     {data.map((item) => (
                         <div key={item.id} className={cx('table__row')}>
-                            <p className={cx('rule')}>{item.rule}</p>
-                            <p className={cx('chanel')}>{item.chanel}</p>
+                            <p className={cx('rule')}>{item.keyword}</p>
+                            {channels.map((channel) => (
+                                (item.provider_channel === channel.id) && (
+                                    <p className={cx('chanel')}>{channel.channel_type}</p>
+                                )
+                            ))}
                             <div className={cx('funcs')}>
                                 <button onClick={editHandler}>
                                     <Icon name='edit'/>

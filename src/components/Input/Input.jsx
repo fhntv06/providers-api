@@ -4,12 +4,12 @@ import styles from './Input.module.scss'
 
 const cx = classNames.bind(styles)
 
-export const Input = ({ placeholder, onChange }) => {
+export const Input = ({ placeholder, onChange, type }) => {
     const disabled = false
 
     return (
         <input
-            type='password'
+            type={type}
             className={cx('input')}
             placeholder={placeholder}
             onChange={onChange}
