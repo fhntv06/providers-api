@@ -17,9 +17,11 @@ export const Table = ({ data }) => {
     }
     const editHandler = () => {
         console.log('edit Handler')
+        openModalHandler('edit')
     }
     const deleteHandler = () => {
         console.log('delete Handler')
+        openModalHandler('access', { title: 'Вы хотите удалить эти данные?' })
     }
 
     return (
