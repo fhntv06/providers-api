@@ -1,14 +1,16 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import classNames from 'classnames/bind'
-import { getChannels, getProviders } from '../../app/api'
+import { getChannels, getProviders, getToken } from '../../app/api'
 import {
     FormKeyAuth,
     ChanelConnection,
     ChangeConnection,
-    Table
+    Table,
+    LoaderSpinner
 } from '../../components'
 
 import styles from './Data.module.scss'
+import { setStorage } from "../../app/utils/localStorage";
 
 const cx = classNames.bind(styles)
 
@@ -18,38 +20,58 @@ const dataTable = [
 ]
 
 export const Data = () => {
+    const [isLoading, setIsLoading] = useState(true)
+
+    const getDataHandler = () => {
+        getChannels()
+            .then((data) => {
+                console.log('Data channels: ', data)
+            })
+            .catch((err) => {
+                new Error('Error in get channels: ' + err)
+            })
+
+        getProviders()
+            .then((data) => {
+                console.log('Data channels: ', data)
+            })
+            .catch((err) => {
+                new Error('Error in get providers: ' + err)
+            })
+    }
 
     // демонстрация получения данных
     useEffect(() => {
-        getChannels()
-          .then((data) => {
-              console.log('Data providers: ', data)
-          })
-          .catch((err) => {
-              console.log('Error in get providers: ', err)
-          })
+        getToken()
+            .then(async (data) => {
+                console.log('Data token: ', data)
 
-        getProviders()
-          .then((data) => {
-              console.log('Data channels: ', data)
-          })
-          .catch((err) => {
-              console.log('Error in get providers: ', err)
-          })
+                setStorage(data)
+
+                await getDataHandler()
+
+                setIsLoading(false)
+            })
+            .catch((err) => {
+                console.log('Error in get token: ', err)
+            })
     }, [])
 
     return (
-        <div className={cx('wrapper')}>
-            <header className={cx('header')}>
-                <ChangeConnection />
-                <FormKeyAuth />
-                <ChanelConnection />
-            </header>
-            <hr/>
-            <footer className={cx('footer')}>
-                <Table data={dataTable} />
-            </footer>
-
-        </div>
-)
+        isLoading
+            ? <LoaderSpinner />
+            : (
+                <div className={cx('wrapper')}>
+                    <header className={cx('header')}>
+                        <ChangeConnection/>
+                        <FormKeyAuth/>
+                        <ChanelConnection/>
+                    </header>
+                    <hr/>
+                    <footer className={cx('footer')}>
+                        <Table data={dataTable}/>
+                    </footer>
+                </div>
+            )
+    )
 }
