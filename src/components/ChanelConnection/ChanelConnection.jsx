@@ -18,7 +18,7 @@ export const ChanelConnection = () => {
             <Notifi text='Канал связи по умолчанию'>
                 <h3>Канал связи по умолчанию</h3>
             </Notifi>
-            <Select data={dataSelect} />
+            <Select className={cx('chanel-connection__select')} data={dataSelect} />
         </div>
     )
 }

@@ -7,7 +7,7 @@ import { Icon } from '../Icon'
 
 const cx = classNames.bind(styles)
 
-export const Select = ({ data, disabled = false }) => {
+export const Select = ({ data, disabled = false, className, }) => {
     const [isOpen, setIsOpen] = useState(false)
     const [selectedOption, setSelectedOption] = useState(data[0])
 
@@ -25,7 +25,7 @@ export const Select = ({ data, disabled = false }) => {
     }
 
     return (
-        <div className={cx('select')}>
+        <div className={cx('select', className)}>
             <button className={cx('select__header')} onClick={handleDropdownToggle} disabled={disabled}>
                 <p>{selectedOption.name}</p>
                 <Icon name={'arrow-down'} className={cx('arrow-icon', isOpen && 'down')} />

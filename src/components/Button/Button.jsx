@@ -6,12 +6,12 @@ import { Icon } from '../Icon'
 
 const cx = classNames.bind(styles)
 
-export const Button = ({ text, onClick, icon, active }) => {
+export const Button = ({ text, onClick, icon, type = '', active, className }) => {
     const disabled = false
 
     return (
         <button
-            className={cx('button', active && 'actived')}
+            className={cx('button', type, active && 'actived', className)}
             onClick={onClick}
             disabled={disabled}
         >

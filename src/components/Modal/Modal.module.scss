@@ -5,22 +5,20 @@
   position: absolute;
   top: 0;
   left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   width: 100%;
-  height: max-content;
+  height: 100%;
   padding: $offset8 $offset16;
-
-  * {
-    z-index: 1;
-    position: relative;
-  }
 }
 .blur {
-  z-index: 2;
+  z-index: 1;
   position: absolute;
   top: 0;
   left: 0;
   height: 100%;
   width: 100%;
   backdrop-filter: blur(5px);
-  background: #1C1C1E52;
+  background: rgb(28 28 30 / 15%);
 }

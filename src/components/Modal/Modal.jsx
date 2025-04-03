@@ -8,7 +8,6 @@ export const Modal = ({ isOpen = false, closeHandler, children }) => {
   return (
     isOpen && (
       <div className={cx('modal')}>
-        <h1>Modal</h1>
         {children}
         <div className={cx('blur')} onClick={closeHandler}></div>
       </div>
