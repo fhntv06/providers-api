@@ -17,7 +17,7 @@ const dataSelectChanel = [
   { id: 1, name: 'Watsapp' },
 ]
 
-export const RuleModal = () => {
+export const RuleModal = ({ settings }) => {
   const [valuePhrase, setValuePhrase] = useState()
   const [valueNumber, setValueNumber] = useState()
 
@@ -29,7 +29,7 @@ export const RuleModal = () => {
     <div className={cx('modal-rule')}>
       <div className={cx('modal-rule__header')}>
         <Notifi text='Новое правило рассылки'>
-          <h4>Новое правило рассылки</h4>
+          <h4>{settings.title}</h4>
         </Notifi>
       </div>
       <hr/>

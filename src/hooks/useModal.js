@@ -3,10 +3,12 @@ import { useState } from 'react';
 export const useModal = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [typeModal, setTypeModal] = useState('rule');
+  const [settings, setSettings] = useState({ title: 'Новое правило рассылки' })
 
-  const openHandler = (type = 'rule') => {
+  const openHandler = (type = 'rule', settings = { title: 'Новое правило рассылки' }) => {
     setIsOpen(true)
     setTypeModal(type)
+    setSettings(settings)
   }
 
   const closeHandler = () => {
@@ -20,6 +22,6 @@ export const useModal = () => {
   }
 
   return {
-    typeModal, isOpen, openHandler, closeHandler, toggleHandler
+    settings, typeModal, isOpen, openHandler, closeHandler, toggleHandler
   }
 }
