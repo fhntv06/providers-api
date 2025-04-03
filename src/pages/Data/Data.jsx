@@ -1,13 +1,14 @@
-
-import styles from './Data.module.scss'
-
+import { useEffect } from 'react'
 import classNames from 'classnames/bind'
+import { getChannels, getProviders } from '../../app/api'
 import {
     FormKeyAuth,
     ChanelConnection,
     ChangeConnection,
     Table
-} from "../../components"
+} from '../../components'
+
+import styles from './Data.module.scss'
 
 const cx = classNames.bind(styles)
 
@@ -17,6 +18,26 @@ const dataTable = [
 ]
 
 export const Data = () => {
+
+    // демонстрация получения данных
+    useEffect(() => {
+        getChannels()
+          .then((data) => {
+              console.log('Data providers: ', data)
+          })
+          .catch((err) => {
+              console.log('Error in get providers: ', err)
+          })
+
+        getProviders()
+          .then((data) => {
+              console.log('Data channels: ', data)
+          })
+          .catch((err) => {
+              console.log('Error in get providers: ', err)
+          })
+    }, [])
+
     return (
         <div className={cx('wrapper')}>
             <header className={cx('header')}>
