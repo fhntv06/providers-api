@@ -1,24 +1,18 @@
+import {useState} from 'react'
 import classNames from 'classnames/bind'
 
-import { Button } from '../Button'
+import { Button, Notifi } from '../'
 
 import styles from './ChangeConnection.module.scss'
-import { Notifi } from '../Notifi'
-import {useState} from "react";
 
 const cx = classNames.bind(styles)
 
-export const ChangeConnection = () => {
-    const [state, setActiveButton] = useState({ id: 'sigma' })
+export const ChangeConnection = ({ data }) => {
+    const [nameActiveBtn, setNameActiveBtn] = useState(data[0].provider_name)
 
-    const sigmaSmsHandler = () => {
-        console.log('click sigma sms button')
-        setActiveButton({ id: 'sigma' })
-
-    }
-    const smsAgentHandler = () => {
-        console.log('click sms agent button')
-        setActiveButton({ id: 'sms agent' })
+    const chooseProviderHandler = (providerName) => {
+        console.log(`choose ${providerName}`)
+        setNameActiveBtn(providerName)
     }
 
     return (
@@ -27,8 +21,15 @@ export const ChangeConnection = () => {
                 <h2>Мои подключения</h2>
             </Notifi>
             <div className={cx('connections__buttons')}>
-                <Button text='Sigma SMS' onClick={sigmaSmsHandler} icon='sigma' active={state.id === 'sigma'} />
-                <Button text='SMS Agent' onClick={smsAgentHandler} icon='sms-agent' active={state.id === 'sms agent'} />
+                {data.map((item) => (
+                    <Button
+                        key={item.id}
+                        text={item.provider_name}
+                        onClick={() => chooseProviderHandler(item.provider_name)}
+                        img={item.provider_logo}
+                        active={nameActiveBtn === item.provider_name}
+                    />
+                ))}
             </div>
         </div>
     )

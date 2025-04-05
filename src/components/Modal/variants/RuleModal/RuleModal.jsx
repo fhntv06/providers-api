@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState } from "react"
 import classNames from "classnames/bind"
+import { useSelector } from "react-redux"
 
 import { Notifi, Input, Select, Checkbox, Button } from "../../../"
 
@@ -10,10 +11,11 @@ const cx = classNames.bind(styles)
 
 const
   dataSelectNumbers = [{ id: 0, name: 'Меньше или равно' },{ id: 1, name: 'Больше или равно' },],
-  dataSelectChanel = [{ id: 0, name: 'SMS' },{ id: 1, name: 'Watsapp' },],
-  accountTest = 'w626034', providerTest = 'SigmaSMS'
+  dataSelectChanel = [{ id: 0, name: 'SMS' },{ id: 1, name: 'Watsapp' },]
 
 export const RuleModal = ({ settings }) => {
+	const { id, provider } = useSelector((state) => state.accountData)
+
   const [valuePhrase, setValuePhrase] = useState('')
   const [valueNumber, setValueNumber] = useState('')
   const [valueSelectNumbers, setValueSelectNumbers] = useState('Меньше или равно')
@@ -33,7 +35,7 @@ export const RuleModal = ({ settings }) => {
       message_len: 15
     }
 
-    postAddRuleByAccount(accountTest, providerTest, data)
+    postAddRuleByAccount(id, provider, data)
       .then(({ data }) => {
         console.log('Data post Add Rule By Account:' , data)
       })

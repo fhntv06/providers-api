@@ -17,7 +17,7 @@ export const Table = ({ data, channels }) => {
     }
     const editHandler = () => {
         console.log('edit Handler')
-        openModalHandler('edit',{ id: 1 })
+        openModalHandler('edit', { id: 1 })
     }
     const deleteHandler = () => {
         console.log('delete Handler')
@@ -61,7 +61,7 @@ export const Table = ({ data, channels }) => {
                                 </button>
                             </div>
                         </div>
-                        ))}
+                    ))}
                 </div>
             </div>
         </>

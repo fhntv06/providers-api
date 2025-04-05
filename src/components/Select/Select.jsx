@@ -7,7 +7,7 @@ import { Icon } from '../Icon'
 
 const cx = classNames.bind(styles)
 
-export const Select = ({ data, disabled = false, className, setData }) => {
+export const Select = ({ data = [], disabled = false, className = '', setData = undefined }) => {
     const [isOpen, setIsOpen] = useState(false)
     const [selectedOption, setSelectedOption] = useState(data[0])
 
@@ -23,13 +23,15 @@ export const Select = ({ data, disabled = false, className, setData }) => {
         setSelectedOption(option)
         handleDropdownToggle()
 
-        setData(option.name)
+        if (setData) {
+            setData(option?.name || option?.channel_type)
+        }
     }
 
     return (
         <div className={cx('select', className)}>
             <button className={cx('select__header')} onClick={handleDropdownToggle} disabled={disabled}>
-                <p>{selectedOption.name}</p>
+                <p>{selectedOption?.name || selectedOption?.channel_type}</p>
                 <Icon name={'arrow-down'} className={cx('arrow-icon', isOpen && 'down')} />
             </button>
             <ul className={cx('select__list', isOpen && 'opened')}>
@@ -40,7 +42,7 @@ export const Select = ({ data, disabled = false, className, setData }) => {
                         className={cx('select__item')}
                         onClick={() => handleOptionSelect(item)}
                     >
-                        <p>{item.name}</p>
+                        <p>{item?.name || item?.channel_type}</p>
                     </li>
                 )
             ))}
