@@ -15,18 +15,13 @@ import {getRulesByAccount} from "../../app/api/rules";
 
 const cx = classNames.bind(styles)
 
-const dataTable = [
-    { id: 0, rule: 'Сообщение содержит “ %зима” И Кол-во символов < 10', chanel: 'SMS', },
-    { id: 1, rule: 'Сообщение содержит “ %зима%холода%” И Кол-во символов > 10', chanel: 'Whatsapp', }
-]
-
 export const Data = () => {
     const [isLoading, setIsLoading] = useState(true)
     const [dataTable, setDataTable] = useState([])
     const [channels, setChannels] = useState([])
 
-    const getDataHandler = () => {
-        getChannels()
+    const getDataHandler = async () => {
+        await getChannels()
             .then(({ data }) => {
                 console.log('Data channels: ', data)
 
@@ -36,7 +31,7 @@ export const Data = () => {
                 new Error('Error in get channels: ' + err)
             })
 
-        getProviders()
+        await getProviders()
             .then(({ data }) => {
                 console.log('Data providers: ', data)
             })
@@ -44,14 +39,14 @@ export const Data = () => {
                 new Error('Error in get providers: ' + err)
             })
 
-        getRulesByAccount('w626034', 'SigmaSMS')
+        await getRulesByAccount('w626034', 'SigmaSMS')
             .then(({ data }) => {
                 console.log('Data RulesByAccount: ', data)
 
                 setDataTable(data)
             })
             .catch((err) => {
-
+                new Error('Error in rules by account: ' + err)
             })
     }
 
@@ -64,8 +59,12 @@ export const Data = () => {
                 setStorage('token', data.access)
 
                 await getDataHandler()
-
-                setIsLoading(false)
+                    .then(() => {
+                        setIsLoading(false)
+                    })
+                    .catch((err) => {
+                        new Error('Error in get data handler: ' + err)
+                    })
             })
             .catch((err) => {
                 console.log('Error in get token: ', err)
