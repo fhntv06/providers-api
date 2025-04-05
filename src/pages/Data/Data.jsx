@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react'
 import classNames from 'classnames/bind'
-import { getChannels, getProviders, postToken } from '../../app/api'
+
+import { useSelector, useDispatch } from 'react-redux'
+
+import { setRulesData, setProvidersData, setChannelsData } from '../../app/store/slices'
+import { getChannels, getProviders, postToken, getRulesByAccount } from '../../app/api'
+import { setStorage } from "../../app/utils/localStorage"
 import {
     FormKeyAuth,
     ChanelConnection,
@@ -9,23 +14,27 @@ import {
     LoaderSpinner
 } from '../../components'
 
+
 import styles from './Data.module.scss'
-import { setStorage } from "../../app/utils/localStorage";
-import {getRulesByAccount} from "../../app/api/rules";
 
 const cx = classNames.bind(styles)
 
 export const Data = () => {
+	const { id, provider } = useSelector((state) => state.accountData)
+	const { data: providersData } = useSelector((state) => state.providersData)
+	const { data: channelsData } = useSelector((state) => state.channelsData)
+	const { data: rulesData } = useSelector((state) => state.rulesData)
+
     const [isLoading, setIsLoading] = useState(true)
-    const [dataTable, setDataTable] = useState([])
-    const [channels, setChannels] = useState([])
+
+    const dispatch = useDispatch()
 
     const getDataHandler = async () => {
         await getChannels()
             .then(({ data }) => {
                 console.log('Data channels: ', data)
 
-                setChannels(data)
+                dispatch(setChannelsData({ data }))
             })
             .catch((err) => {
                 new Error('Error in get channels: ' + err)
@@ -34,16 +43,18 @@ export const Data = () => {
         await getProviders()
             .then(({ data }) => {
                 console.log('Data providers: ', data)
+
+                dispatch(setProvidersData({ data }))
             })
             .catch((err) => {
                 new Error('Error in get providers: ' + err)
             })
 
-        await getRulesByAccount('w626034', 'SigmaSMS')
+        await getRulesByAccount(id, provider)
             .then(({ data }) => {
                 console.log('Data RulesByAccount: ', data)
 
-                setDataTable(data)
+                dispatch(setRulesData({ data }))
             })
             .catch((err) => {
                 new Error('Error in rules by account: ' + err)
@@ -52,13 +63,16 @@ export const Data = () => {
 
     // демонстрация получения данных
     useEffect(() => {
+        // username, password это временные данные, нужные для получения токена,
+        // изменить позже на query параметры с главной страницы,
+        // которые будут записаны в store аккаунта
         postToken({ username: 'student', password: 'ytrewq123' })
-            .then(async ({ data }) => {
+            .then(({ data }) => {
                 console.log('Data token: ', data)
 
                 setStorage('token', data.access)
 
-                await getDataHandler()
+                getDataHandler()
                     .then(() => {
                         setIsLoading(false)
                     })
@@ -77,13 +91,13 @@ export const Data = () => {
             : (
                 <div className={cx('wrapper')}>
                     <header className={cx('header')}>
-                        <ChangeConnection/>
+                        <ChangeConnection data={providersData} />
                         <FormKeyAuth/>
-                        <ChanelConnection channels={channels} />
+                        <ChanelConnection data={channelsData} />
                     </header>
                     <hr/>
                     <footer className={cx('footer')}>
-                        <Table data={dataTable} channels={channels} />
+                        <Table data={rulesData} channels={channelsData} />
                     </footer>
                 </div>
             )
