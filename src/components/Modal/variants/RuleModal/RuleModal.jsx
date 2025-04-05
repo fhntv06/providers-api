@@ -1,29 +1,24 @@
 import { useState } from "react";
 import classNames from "classnames/bind"
 
-import { Notifi, Input, Select, Checkbox, Button } from "../../../";
+import { Notifi, Input, Select, Checkbox, Button } from "../../../"
 
 import styles from './Rule.module.scss'
-import {postAddRuleByAccount} from "../../../../app/api/account";
+import { postAddRuleByAccount } from "../../../../app/api/account"
 
 const cx = classNames.bind(styles)
 
-const dataSelectNumbers = [
-  { id: 0, name: 'Меньше' },
-  { id: 1, name: 'Больше' },
-]
-
-const dataSelectChanel = [
-  { id: 0, name: 'SMS' },
-  { id: 1, name: 'Watsapp' },
-]
+const
+  dataSelectNumbers = [{ id: 0, name: 'Меньше или равно' },{ id: 1, name: 'Больше или равно' },],
+  dataSelectChanel = [{ id: 0, name: 'SMS' },{ id: 1, name: 'Watsapp' },],
+  accountTest = 'w626034', providerTest = 'SigmaSMS'
 
 export const RuleModal = ({ settings }) => {
-  const [valuePhrase, setValuePhrase] = useState()
-  const [valueNumber, setValueNumber] = useState()
-  const [valueSelectNumbers, setValueSelectNumbers] = useState()
+  const [valuePhrase, setValuePhrase] = useState('')
+  const [valueNumber, setValueNumber] = useState('')
+  const [valueSelectNumbers, setValueSelectNumbers] = useState('Меньше или равно')
   const [valueChannel, setValueSelectChannel] = useState()
-  const [valueRegisterPhrase, setRegisterPhrase] = useState()
+  const [valueRegisterPhrase, setRegisterPhrase] = useState(false)
 
   const submitHandler = () => {
     console.log('submit handler')
@@ -34,12 +29,11 @@ export const RuleModal = ({ settings }) => {
       rank: 17,
       keyword: valuePhrase,
       condition: valueSelectNumbers,
-      is_keyword_register_sensitive: valueRegisterPhrase
+      is_keyword_register_sensitive: valueRegisterPhrase,
+      message_len: 15
     }
 
-    console.log(data)
-
-    postAddRuleByAccount('w626034', 'SigmaSMS', data)
+    postAddRuleByAccount(accountTest, providerTest, data)
       .then(({ data }) => {
         console.log('Data post Add Rule By Account:' , data)
       })
@@ -60,7 +54,7 @@ export const RuleModal = ({ settings }) => {
         <div className={cx('modal-rule__content__container')}>
           <h4 className={cx('modal-rule__content__heading')}>Сообщение содержит:</h4>
           <div className={cx('modal-rule__content__inner')}>
-            <Input value={valuePhrase} onChange={setValuePhrase} placeholder='Введите фразу рассылки:' type='text' />
+            <Input value={valuePhrase} onChange={(e) => setValuePhrase(e.currentTarget.value)} placeholder='Введите фразу рассылки:' type='text' />
             <p>И</p>
           </div>
         </div>
@@ -68,7 +62,7 @@ export const RuleModal = ({ settings }) => {
           <h4 className={cx('modal-rule__content__heading')}>Количество символов:</h4>
           <div className={cx('modal-rule__content__inner')}>
             <Select className={cx('modal-rule__select')} data={dataSelectNumbers} setData={setValueSelectNumbers} />
-            <Input value={valueNumber} onChange={setValueNumber} placeholder='Введите число:'/>
+            <Input value={valueNumber} onChange={(e) => setValueNumber(e.currentTarget.value)} placeholder='Введите число:'/>
             <p>ТО</p>
           </div>
         </div>
