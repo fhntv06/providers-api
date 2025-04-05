@@ -23,7 +23,7 @@ export const Select = ({ data, disabled = false, className, setData }) => {
         setSelectedOption(option)
         handleDropdownToggle()
 
-        setData(option)
+        setData(option.name)
     }
 
     return (
