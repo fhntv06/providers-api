@@ -29,6 +29,9 @@ export const post = async (handle, data = {}) => {
 export const put = async (handle, data = {}) => (
   axios.put(`${url}/${handle}`, data, { headers: { ...getHeaders()}})
 )
+export const patch = async (handle, data = {}) => (
+    axios.patch(`${url}/${handle}`, data, { headers: { ...getHeaders()}})
+)
 export const deleteMethod = async (handle, data = {}) => (
   axios.delete(`${url}/${handle}`, { data, headers: { ...getHeaders()} })
 )

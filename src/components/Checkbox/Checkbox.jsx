@@ -4,9 +4,7 @@ import styles from './Checkbox.module.scss'
 
 const cx = classNames.bind(styles)
 
-export const Checkbox = ({ placeholder, onChange }) => {
-    const disabled = false
-
+export const Checkbox = ({ checked = false, placeholder, onChange, disabled = false }) => {
     const changeHandler = (event) => {
         onChange(event.currentTarget.checked)
     }
@@ -17,6 +15,7 @@ export const Checkbox = ({ placeholder, onChange }) => {
             className={cx('checkbox')}
             placeholder={placeholder}
             onChange={changeHandler}
+            checked={checked}
             disabled={disabled}
         />
     )

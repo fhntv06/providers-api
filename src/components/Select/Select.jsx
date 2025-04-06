@@ -7,9 +7,9 @@ import { Icon } from '../Icon'
 
 const cx = classNames.bind(styles)
 
-export const Select = ({ data = [], disabled = false, className = '', setData = undefined }) => {
+export const Select = ({ data = [], activeOption = null, disabled = false, className = '', setData = undefined }) => {
     const [isOpen, setIsOpen] = useState(false)
-    const [selectedOption, setSelectedOption] = useState(data[0])
+    const [selectedOption, setSelectedOption] = useState(activeOption || data[0])
 
     const handleDropdownToggle = () => {
         console.log('Handle dropdown toggle!')

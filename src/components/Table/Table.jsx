@@ -10,18 +10,17 @@ const cx = classNames.bind(styles)
 
 export const Table = ({ data, channels }) => {
     const { openHandler: openModalHandler } = useContext(ModalContext)
-
     const addRuleHandler = () => {
         console.log('add Handler')
         openModalHandler()
     }
-    const editHandler = () => {
+    const editHandler = (id) => {
         console.log('edit Handler')
-        openModalHandler('edit', { id: 1 })
+        openModalHandler('edit', { id, title: 'Изменить правило рассылки' })
     }
-    const deleteHandler = () => {
+    const deleteHandler = (id) => {
         console.log('delete Handler')
-        openModalHandler('access', { title: 'Вы хотите удалить эти данные?' })
+        openModalHandler('access', { id, title: 'Вы хотите удалить эти данные?' })
     }
 
     return (
@@ -44,24 +43,24 @@ export const Table = ({ data, channels }) => {
                     </div>
                 </div>
                 <div className={cx('table__body')}>
-                    {data.map((item) => (
-                        <div key={item.id} className={cx('table__row')}>
-                            <p className={cx('rule')}>{item.keyword}</p>
-                            {channels.map((channel) => (
-                                (item.provider_channel === channel.id) && (
-                                    <p className={cx('chanel')}>{channel.channel_type}</p>
-                                )
-                            ))}
-                            <div className={cx('funcs')}>
-                                <button onClick={editHandler}>
-                                    <Icon name='edit'/>
-                                </button>
-                                <button onClick={deleteHandler}>
-                                    <Icon name='delete'/>
-                                </button>
-                            </div>
+                {data.map((item) => (
+                    <div key={item.id} className={cx('table__row')}>
+                        <p className={cx('rule')}>{item.keyword}</p>
+                        {channels.map((channel) => (
+                            (item.provider_channel === channel.id) && (
+                                <p className={cx('chanel')}>{channel.channel_type}</p>
+                            )
+                        ))}
+                        <div className={cx('funcs')}>
+                            <button onClick={() => editHandler(item.id)}>
+                                <Icon name='edit'/>
+                            </button>
+                            <button onClick={() => deleteHandler(item.id)}>
+                                <Icon name='delete'/>
+                            </button>
                         </div>
-                    ))}
+                    </div>
+                ))}
                 </div>
             </div>
         </>

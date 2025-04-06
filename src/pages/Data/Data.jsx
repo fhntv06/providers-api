@@ -16,50 +16,18 @@ import {
 
 
 import styles from './Data.module.scss'
+import {useUpdateDataApp} from "../../hooks";
 
 const cx = classNames.bind(styles)
 
 export const Data = () => {
-	const { id, provider } = useSelector((state) => state.accountData)
+    const { updateHandler } = useUpdateDataApp()
+
 	const { data: providersData } = useSelector((state) => state.providersData)
 	const { data: channelsData } = useSelector((state) => state.channelsData)
 	const { data: rulesData } = useSelector((state) => state.rulesData)
 
     const [isLoading, setIsLoading] = useState(true)
-
-    const dispatch = useDispatch()
-
-    const getDataHandler = async () => {
-        await getChannels()
-            .then(({ data }) => {
-                console.log('Data channels: ', data)
-
-                dispatch(setChannelsData({ data }))
-            })
-            .catch((err) => {
-                new Error('Error in get channels: ' + err)
-            })
-
-        await getProviders()
-            .then(({ data }) => {
-                console.log('Data providers: ', data)
-
-                dispatch(setProvidersData({ data }))
-            })
-            .catch((err) => {
-                new Error('Error in get providers: ' + err)
-            })
-
-        await getRulesByAccount(id, provider)
-            .then(({ data }) => {
-                console.log('Data RulesByAccount: ', data)
-
-                dispatch(setRulesData({ data }))
-            })
-            .catch((err) => {
-                new Error('Error in rules by account: ' + err)
-            })
-    }
 
     // демонстрация получения данных
     useEffect(() => {
@@ -72,7 +40,7 @@ export const Data = () => {
 
                 setStorage('token', data.access)
 
-                getDataHandler()
+                updateHandler()
                     .then(() => {
                         setIsLoading(false)
                     })

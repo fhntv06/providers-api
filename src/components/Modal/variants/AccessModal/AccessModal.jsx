@@ -2,13 +2,27 @@ import classNames from "classnames/bind"
 
 import styles from './Access.module.scss'
 import { Button } from "../../../Button";
+import { deleteRuleById } from "../../../../app/api"
+import { useUpdateDataApp } from '../../../../hooks'
+import {useSelector} from "react-redux";
 
 const cx = classNames.bind(styles)
 
 export const AccessModal = ({ settings, closeModalHandler }) => {
+    const { id, provider } = useSelector((state) => state.accountData)
+    const { updateHandler } = useUpdateDataApp()
+
   const deleteData = () => {
     console.log('delete data')
     closeModalHandler()
+
+    deleteRuleById(id, provider, settings.id)
+      .then(() => {
+          updateHandler()
+      })
+      .catch((err) => {
+        new Error('Error delete Rule By Id: ' + err)
+      })
   }
   const closeModal = () => {
     console.log('close modal')

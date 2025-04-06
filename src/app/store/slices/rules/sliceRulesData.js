@@ -13,7 +13,6 @@ const initialState = {
       rank: 1,
     }
   ]
-
 }
 
 const sliceRulesData = createSlice({
@@ -22,7 +21,8 @@ const sliceRulesData = createSlice({
   reducers: {
     setRulesData: (state, action) => {
       state.data = action.payload.data
-  }}
+    }
+  }
 })
 
 export const { setRulesData } = sliceRulesData.actions

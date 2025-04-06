@@ -6,7 +6,7 @@ const initialState = {
 }
 
 const sliceAccountData = createSlice({
-  name: 'userDataTelegram',
+  name: 'accountData',
   initialState,
   reducers: {
     setAccountData: (state, action) => {

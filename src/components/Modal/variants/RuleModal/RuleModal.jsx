@@ -28,7 +28,7 @@ export const RuleModal = ({ settings }) => {
     const data = {
       account_provider: 1,
       provider_channel: 1,
-      rank: 17,
+      rank: 24,
       keyword: valuePhrase,
       condition: valueSelectNumbers,
       is_keyword_register_sensitive: valueRegisterPhrase,
@@ -56,7 +56,7 @@ export const RuleModal = ({ settings }) => {
         <div className={cx('modal-rule__content__container')}>
           <h4 className={cx('modal-rule__content__heading')}>Сообщение содержит:</h4>
           <div className={cx('modal-rule__content__inner')}>
-            <Input value={valuePhrase} onChange={(e) => setValuePhrase(e.currentTarget.value)} placeholder='Введите фразу рассылки:' type='text' />
+            <Input value={valuePhrase} onChange={(e) => setValuePhrase(e.currentTarget.value)} placeholder='Введите фразу рассылки:' />
             <p>И</p>
           </div>
         </div>
