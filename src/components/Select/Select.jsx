@@ -7,9 +7,9 @@ import { Icon } from '../Icon'
 
 const cx = classNames.bind(styles)
 
-export const Select = ({ data = [], activeOption = null, disabled = false, className = '', setData = undefined }) => {
+export const Select = ({ data = [], activeOption = [], disabled = false, className = '', setData = undefined }) => {
     const [isOpen, setIsOpen] = useState(false)
-    const [selectedOption, setSelectedOption] = useState(activeOption || data[0])
+    const [selectedOption, setSelectedOption] = useState(activeOption[0] || data[0])
 
     const handleDropdownToggle = () => {
         console.log('Handle dropdown toggle!')
@@ -32,21 +32,23 @@ export const Select = ({ data = [], activeOption = null, disabled = false, class
         <div className={cx('select', className)}>
             <button className={cx('select__header')} onClick={handleDropdownToggle} disabled={disabled}>
                 <p>{selectedOption?.name || selectedOption?.channel_type}</p>
-                <Icon name={'arrow-down'} className={cx('arrow-icon', isOpen && 'down')} />
+                {data.length > 1 && <Icon name={'arrow-down'} className={cx('arrow-icon', isOpen && 'down')} />}
             </button>
-            <ul className={cx('select__list', isOpen && 'opened')}>
-            {data.map((item) => (
-                item.id !== selectedOption.id && (
-                    <li
-                        key={item.id}
-                        className={cx('select__item')}
-                        onClick={() => handleOptionSelect(item)}
-                    >
-                        <p>{item?.name || item?.channel_type}</p>
-                    </li>
-                )
-            ))}
-            </ul>
+            {data.length > 1 &&
+                <ul className={cx('select__list', isOpen && 'opened')}>
+                {data.map((item) => (
+                    item.id !== selectedOption.id && (
+                        <li
+                            key={item.id}
+                            className={cx('select__item')}
+                            onClick={() => handleOptionSelect(item)}
+                        >
+                            <p>{item?.name || item?.channel_type}</p>
+                        </li>
+                    )
+                ))}
+                </ul>
+            }
         </div>
     )
 }
