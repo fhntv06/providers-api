@@ -1,28 +1,23 @@
 import {useEffect, useState} from "react"
 import classNames from "classnames/bind"
 import { useSelector } from "react-redux"
-
-import { Notifi, Input, Select, Checkbox, Button } from "../../../"
+import { patchEditRuleByAccount, getRuleById } from "../../../../app/api"
+import { Notifi, Input, Select, Checkbox, Button, LoaderSpinner } from "../../../"
 
 import styles from './EditModal.module.scss'
-import {patchEditRuleByAccount, postAddRuleByAccount} from "../../../../app/api/account"
-import {getRuleById} from "../../../../app/api";
 
 const cx = classNames.bind(styles)
-
-const
-  dataSelectNumbers = [{ id: 0, name: "Строго больше" },{ id: 1, name: "Больше или равно" },
-    { id: 2, name: "Равно" }, { id: 3, name: "Меньше или равно" }, { id: 4, name: "Строго меньше" },],
-  dataSelectChanel = [{ id: 0, name: 'SMS' },{ id: 1, name: 'Watsapp' },]
 
 export const EditModal = ({ settings }) => {
   const { id, provider } = useSelector((state) => state.accountData)
 
   const [valuePhrase, setValuePhrase] = useState('')
   const [valueNumber, setValueNumber] = useState('')
-  const [valueSelectNumbers, setValueSelectNumbers] = useState('Меньше или равно')
-  const [valueChannel, setValueSelectChannel] = useState()
+  const [valueSelectNumbers, setValueSelectNumbers] = useState([])
+  const [valueChannel, setValueSelectChannel] = useState([])
   const [valueRegisterPhrase, setRegisterPhrase] = useState(false)
+
+  const [loading, setLoading] = useState(false)
 
   const submitHandler = () => {
     console.log('submit handler')
@@ -45,20 +40,20 @@ export const EditModal = ({ settings }) => {
       .then(({ data }) => {
         setValuePhrase(data.keyword)
         setValueNumber(data.message_len)
-        setValueSelectNumbers(data.condition)
-        setValueSelectChannel(data.provider_channel)
+        setValueSelectNumbers([{id:0, name: data.condition}])
+        setValueSelectChannel([{id:0, name: data.provider_channel}])
         setRegisterPhrase(data.is_keyword_register_sensitive)
+        setLoading(true)
       })
       .catch((err) => {
         new Error(err)
       })
   }, [])
 
-  useEffect(() => {
-    console.log({
-      valuePhrase, valueNumber, valueSelectNumbers, valueChannel, valueRegisterPhrase
-    })
-  }, [valuePhrase, valueNumber, valueSelectNumbers, valueChannel, valueRegisterPhrase]);
+  console.log({
+    valueSelectNumbers: valueSelectNumbers[0],
+    valueChannel: valueChannel[0]
+  })
 
   return (
     <div className={cx('modal-rule')}>
@@ -69,32 +64,38 @@ export const EditModal = ({ settings }) => {
       </div>
       <hr/>
       <div className={cx('modal-rule__content')}>
-        <div className={cx('modal-rule__content__container')}>
-          <h4 className={cx('modal-rule__content__heading')}>Сообщение содержит:</h4>
-          <div className={cx('modal-rule__content__inner')}>
-            <Input value={valuePhrase} onChange={(e) => setValuePhrase(e.currentTarget.value)} placeholder='Введите фразу рассылки:' />
-            <p>И</p>
+        {loading ? (
+        <>
+          <div className={cx('modal-rule__content__container')}>
+            <h4 className={cx('modal-rule__content__heading')}>Сообщение содержит:</h4>
+            <div className={cx('modal-rule__content__inner')}>
+              <Input value={valuePhrase} onChange={(e) => setValuePhrase(e.currentTarget.value)} placeholder='Введите фразу рассылки:' />
+              <p>И</p>
+            </div>
           </div>
-        </div>
-        <div className={cx('modal-rule__content__container')}>
-          <h4 className={cx('modal-rule__content__heading')}>Количество символов:</h4>
-          <div className={cx('modal-rule__content__inner')}>
-            <Select className={cx('modal-rule__select')} data={dataSelectNumbers} setData={setValueSelectNumbers} activeOption={valueSelectNumbers} />
-            <Input value={valueNumber} onChange={(e) => setValueNumber(e.currentTarget.value)} placeholder='Введите число:' />
-            <p>ТО</p>
+          <div className={cx('modal-rule__content__container')}>
+            <h4 className={cx('modal-rule__content__heading')}>Количество символов:</h4>
+            <div className={cx('modal-rule__content__inner')}>
+              <Select className={cx('modal-rule__select')} data={valueSelectNumbers} setData={setValueSelectNumbers} />
+              <Input value={valueNumber} onChange={(e) => setValueNumber(e.currentTarget.value)} placeholder='Введите число:' />
+              <p>ТО</p>
+            </div>
           </div>
-        </div>
-        <div className={cx('modal-rule__content__container')}>
-          <h4 className={cx('modal-rule__content__heading')}>Канал связи:</h4>
-          <div className={cx('modal-rule__content__inner')}>
-            <Select className={cx('modal-rule__select')} data={dataSelectChanel} setData={setValueSelectChannel} activeOption={valueChannel} />
+          <div className={cx('modal-rule__content__container')}>
+            <h4 className={cx('modal-rule__content__heading')}>Канал связи:</h4>
+            <div className={cx('modal-rule__content__inner')}>
+              <Select className={cx('modal-rule__select')} data={valueSelectNumbers} setData={setValueSelectChannel} />
+            </div>
           </div>
-        </div>
-        <div className={cx('modal-rule__content__container')}>
-          <Checkbox checked={valueRegisterPhrase} onChange={setRegisterPhrase} />
-          <p>Учитывать регистр фразы</p>
-        </div>
-        <Button className={cx('modal-rule__button')} text='Сохранить' onClick={submitHandler} type='blue' />
+          <div className={cx('modal-rule__content__container')}>
+            <Checkbox checked={valueRegisterPhrase} onChange={setRegisterPhrase} />
+            <p>Учитывать регистр фразы</p>
+          </div>
+          <Button className={cx('modal-rule__button')} text='Сохранить' onClick={submitHandler} type='blue' />
+        </>
+        ) : (
+          <LoaderSpinner />
+        )}
       </div>
     </div>
   )
