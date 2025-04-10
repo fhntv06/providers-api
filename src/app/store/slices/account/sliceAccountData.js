@@ -1,8 +1,8 @@
 import { createSlice } from '@reduxjs/toolkit'
 
 const initialState = {
-  id: 'w626034',
-  provider: 'SigmaSMS',
+  id: '',
+  provider: '',
 }
 
 const sliceAccountData = createSlice({
