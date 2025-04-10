@@ -2,7 +2,6 @@
 
 .select {
   position: relative;
-  width: 600px;
 }
 .select__header {
   display: flex;
@@ -22,6 +21,7 @@
   }
 }
 .select__list {
+  z-index: 3;
   position: absolute;
   top: 64px;
   left: 0;

@@ -7,9 +7,9 @@ import { Icon } from '../Icon'
 
 const cx = classNames.bind(styles)
 
-export const Select = ({ data, disabled = false }) => {
+export const Select = ({ data = [], activeOption = null, disabled = false, className = '', setData = undefined }) => {
     const [isOpen, setIsOpen] = useState(false)
-    const [selectedOption, setSelectedOption] = useState(data[0])
+    const [selectedOption, setSelectedOption] = useState(activeOption || data[0])
 
     const handleDropdownToggle = () => {
         console.log('Handle dropdown toggle!')
@@ -19,15 +19,19 @@ export const Select = ({ data, disabled = false }) => {
         }
     }
 
-    const handleOptionSelect = (option  ) => {
+    const handleOptionSelect = (option) => {
         setSelectedOption(option)
         handleDropdownToggle()
+
+        if (setData) {
+            setData(option?.name || option?.channel_type)
+        }
     }
 
     return (
-        <div className={cx('select')}>
+        <div className={cx('select', className)}>
             <button className={cx('select__header')} onClick={handleDropdownToggle} disabled={disabled}>
-                <p>{selectedOption.name}</p>
+                <p>{selectedOption?.name || selectedOption?.channel_type}</p>
                 <Icon name={'arrow-down'} className={cx('arrow-icon', isOpen && 'down')} />
             </button>
             <ul className={cx('select__list', isOpen && 'opened')}>
@@ -38,7 +42,7 @@ export const Select = ({ data, disabled = false }) => {
                         className={cx('select__item')}
                         onClick={() => handleOptionSelect(item)}
                     >
-                        <p>{item.name}</p>
+                        <p>{item?.name || item?.channel_type}</p>
                     </li>
                 )
             ))}

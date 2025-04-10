@@ -1,12 +1,17 @@
 @import "../../assets/styles/basic";
 
 .input {
-  width: 100%;
+  flex-grow: 1;
   height: 50px;
   padding: $offset12;
   border-radius: 16px;
   background-color: $white;
   border: 2px solid transparent;
+  font-size: 24px;
+
+  &::placeholder {
+    font-size: 24px;
+  }
 
   &:active,
   &:focus {

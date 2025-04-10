@@ -1,34 +1,73 @@
-
-import styles from './Data.module.scss'
-
+import { useEffect, useState } from 'react'
 import classNames from 'classnames/bind'
+
+import { useSelector, useDispatch } from 'react-redux'
+
+import { setRulesData, setProvidersData, setChannelsData } from '../../app/store/slices'
+import { getChannels, getProviders, postToken, getRulesByAccount } from '../../app/api'
+import { setStorage } from "../../app/utils/localStorage"
 import {
     FormKeyAuth,
     ChanelConnection,
     ChangeConnection,
-    Table
-} from "../../components"
+    Table,
+    LoaderSpinner
+} from '../../components'
+
+
+import styles from './Data.module.scss'
+import {useUpdateDataApp} from "../../hooks";
 
 const cx = classNames.bind(styles)
 
-const dataTable = [
-    { id: 0, rule: 'Сообщение содержит “ %зима” И Кол-во символов < 10', chanel: 'SMS', },
-    { id: 1, rule: 'Сообщение содержит “ %зима%холода%” И Кол-во символов > 10', chanel: 'Whatsapp', }
-]
-
 export const Data = () => {
-    return (
-        <div className={cx('wrapper')}>
-            <header className={cx('header')}>
-                <ChangeConnection />
-                <FormKeyAuth />
-                <ChanelConnection />
-            </header>
-            <hr/>
-            <footer className={cx('footer')}>
-                <Table data={dataTable} />
-            </footer>
+    const { updateHandler } = useUpdateDataApp()
 
-        </div>
-)
+	const { data: providersData } = useSelector((state) => state.providersData)
+	const { data: channelsData } = useSelector((state) => state.channelsData)
+	const { data: rulesData } = useSelector((state) => state.rulesData)
+
+    const [isLoading, setIsLoading] = useState(true)
+
+    // демонстрация получения данных
+    useEffect(() => {
+        // username, password это временные данные, нужные для получения токена,
+        // изменить позже на query параметры с главной страницы,
+        // которые будут записаны в store аккаунта
+        postToken({ username: 'student', password: 'ytrewq123' })
+            .then(({ data }) => {
+                console.log('Data token: ', data)
+
+                setStorage('token', data.access)
+
+                updateHandler()
+                    .then(() => {
+                        setIsLoading(false)
+                    })
+                    .catch((err) => {
+                        new Error('Error in get data handler: ' + err)
+                    })
+            })
+            .catch((err) => {
+                console.log('Error in get token: ', err)
+            })
+    }, [])
+
+    return (
+        isLoading
+            ? <LoaderSpinner />
+            : (
+                <div className={cx('wrapper')}>
+                    <header className={cx('header')}>
+                        <ChangeConnection data={providersData} />
+                        <FormKeyAuth/>
+                        <ChanelConnection data={channelsData} />
+                    </header>
+                    <hr/>
+                    <footer className={cx('footer')}>
+                        <Table data={rulesData} channels={channelsData} />
+                    </footer>
+                </div>
+            )
+    )
 }

@@ -1,0 +1,24 @@
+@import "../../assets/styles/basic";
+
+.modal {
+  z-index: 2;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: $offset8 $offset16;
+}
+.blur {
+  z-index: 1;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  backdrop-filter: blur(5px);
+  background: rgb(28 28 30 / 15%);
+}
