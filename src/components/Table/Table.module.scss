@@ -40,10 +40,12 @@
   width: 100%;
   padding: $offset12 $offset24;
 
-  &:nth-child(even) {
+  p {
+    pointer-events: none;
+  }
+  &.background-light {
     background-color: $extra-light-gray;
   }
-
   .rule {
     flex: 8;
   }
@@ -54,6 +56,7 @@
   .funcs {
     flex: 1;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
+    column-gap: 16px;
   }
 }

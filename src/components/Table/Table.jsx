@@ -1,8 +1,8 @@
 import { useContext } from 'react'
 import classNames from 'classnames/bind'
-
-import { Icon, Notifi } from '../'
 import { ModalContext } from '../../app/contexts'
+
+import { DraggableContainer, Icon, Notifi} from '../'
 
 import styles from './Table.module.scss'
 
@@ -42,26 +42,30 @@ export const Table = ({ data, channels }) => {
                         <p className={cx('funcs')}>Действие</p>
                     </div>
                 </div>
-                <div className={cx('table__body')}>
-                {data.map((item) => (
-                    <div key={item.id} className={cx('table__row')}>
-                        <p className={cx('rule')}>{item.keyword}</p>
-                        {channels.map((channel) => (
-                            (item.provider_channel === channel.id) && (
-                                <p className={cx('chanel')}>{channel.channel_type}</p>
-                            )
+                {data.length &&
+                    <div className={cx('table__body')}>
+                        <DraggableContainer>
+                        {data.map((item, index) => (
+                            <div key={item.id} className={cx('table__row', {'background-light': index % 2 === 0})}>
+                                <p className={cx('rule')}>{item.keyword}</p>
+                                {channels.map((channel) => (
+                                    (item.provider_channel === channel.id) && (
+                                        <p className={cx('chanel')}>{channel.channel_type}</p>
+                                    )
+                                ))}
+                                <div className={cx('funcs')}>
+                                    <button onClick={() => editHandler(item.id)}>
+                                        <Icon name='edit'/>
+                                    </button>
+                                    <button onClick={() => deleteHandler(item.id)}>
+                                        <Icon name='delete'/>
+                                    </button>
+                                </div>
+                            </div>
                         ))}
-                        <div className={cx('funcs')}>
-                            <button onClick={() => editHandler(item.id)}>
-                                <Icon name='edit'/>
-                            </button>
-                            <button onClick={() => deleteHandler(item.id)}>
-                                <Icon name='delete'/>
-                            </button>
-                        </div>
+                        </DraggableContainer>
                     </div>
-                ))}
-                </div>
+                }
             </div>
         </>
     )
