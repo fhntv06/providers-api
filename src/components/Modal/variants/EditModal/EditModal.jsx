@@ -50,48 +50,43 @@ export const EditModal = ({ settings }) => {
       })
   }, [])
 
-  console.log({
-    valueSelectNumbers: valueSelectNumbers[0],
-    valueChannel: valueChannel[0]
-  })
-
   return (
-    <div className={cx('modal-rule')}>
-      <div className={cx('modal-rule__header')}>
+    <div className={cx('modal-edit')}>
+      <div className={cx('modal-edit__header')}>
         <Notifi text={settings.title}>
           <h4>{settings.title}</h4>
         </Notifi>
       </div>
       <hr/>
-      <div className={cx('modal-rule__content')}>
+      <div className={cx('modal-edit__content')}>
         {loading ? (
         <>
-          <div className={cx('modal-rule__content__container')}>
-            <h4 className={cx('modal-rule__content__heading')}>Сообщение содержит:</h4>
-            <div className={cx('modal-rule__content__inner')}>
+          <div className={cx('modal-edit__content__container')}>
+            <h4 className={cx('modal-edit__content__heading')}>Сообщение содержит:</h4>
+            <div className={cx('modal-edit__content__inner')}>
               <Input value={valuePhrase} onChange={(e) => setValuePhrase(e.currentTarget.value)} placeholder='Введите фразу рассылки:' />
               <p>И</p>
             </div>
           </div>
-          <div className={cx('modal-rule__content__container')}>
-            <h4 className={cx('modal-rule__content__heading')}>Количество символов:</h4>
-            <div className={cx('modal-rule__content__inner')}>
-              <Select className={cx('modal-rule__select')} data={valueSelectNumbers} setData={setValueSelectNumbers} />
+          <div className={cx('modal-edit__content__container')}>
+            <h4 className={cx('modal-edit__content__heading')}>Количество символов:</h4>
+            <div className={cx('modal-edit__content__inner')}>
+              <Select className={cx('modal-edit__select')} data={valueSelectNumbers} setData={setValueSelectNumbers} />
               <Input value={valueNumber} onChange={(e) => setValueNumber(e.currentTarget.value)} placeholder='Введите число:' />
               <p>ТО</p>
             </div>
           </div>
-          <div className={cx('modal-rule__content__container')}>
-            <h4 className={cx('modal-rule__content__heading')}>Канал связи:</h4>
-            <div className={cx('modal-rule__content__inner')}>
-              <Select className={cx('modal-rule__select')} data={valueSelectNumbers} setData={setValueSelectChannel} />
+          <div className={cx('modal-edit__content__container')}>
+            <h4 className={cx('modal-edit__content__heading')}>Канал связи:</h4>
+            <div className={cx('modal-edit__content__inner')}>
+              <Select className={cx('modal-edit__select')} data={valueSelectNumbers} setData={setValueSelectChannel} />
             </div>
           </div>
-          <div className={cx('modal-rule__content__container')}>
+          <div className={cx('modal-edit__content__container')}>
             <Checkbox checked={valueRegisterPhrase} onChange={setRegisterPhrase} />
             <p>Учитывать регистр фразы</p>
           </div>
-          <Button className={cx('modal-rule__button')} text='Сохранить' onClick={submitHandler} type='blue' />
+          <Button className={cx('modal-edit__button')} text='Сохранить' onClick={submitHandler} type='blue' />
         </>
         ) : (
           <LoaderSpinner />

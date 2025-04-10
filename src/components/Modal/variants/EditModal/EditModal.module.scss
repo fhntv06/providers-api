@@ -1,6 +1,6 @@
 @import '../../../../assets/styles/basic';
 
-.modal-rule {
+.modal-edit {
   z-index: 2;
   position: relative;
   width: 1100px;
@@ -8,34 +8,34 @@
   background-color: $extra-light-gray;
   border-radius: 20px;
 }
-.modal-rule__content {
+.modal-edit__content {
   display: flex;
   flex-direction: column;
   row-gap: calc($offset24 * 2);
 }
-.modal-rule__header,
-.modal-rule__content {
+.modal-edit__header,
+.modal-edit__content {
   padding: calc($offset24 * 4) calc($offset24 * 3);
 }
-.modal-rule__content__container {
+.modal-edit__content__container {
   display: flex;
   column-gap: 50px;
 
   h4 {
-    width: 300px;
+    min-width: 300px;
   }
 }
-.modal-rule__content__inner {
+.modal-edit__content__inner {
   flex-grow: 1;
   display: flex;
   justify-content: space-between;
   align-items: center;
   column-gap: 25px;
 }
-.modal-rule__select {
-  width: 230px;
+.modal-edit__select {
+  min-width: 250px;
 }
-.modal-rule__button {
+.modal-edit__button {
   &:hover {
     box-shadow: 0 0 4px 0 $dark-gray;
     transition: .5s box-shadow;
