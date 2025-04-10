@@ -1,18 +1,25 @@
-import {useState} from 'react'
+import { useEffect, useState } from 'react'
 import classNames from 'classnames/bind'
+import {useDispatch, useSelector} from 'react-redux'
 
 import { Button, Notifi } from '../'
+
+import { setAccountData } from '../../app/store/slices'
 
 import styles from './ChangeConnection.module.scss'
 
 const cx = classNames.bind(styles)
 
 export const ChangeConnection = ({ data }) => {
-    const [nameActiveBtn, setNameActiveBtn] = useState(data[0].provider_name)
+    const { id, provider } = useSelector((state) => state.accountData)
+    const [nameActiveBtn, setNameActiveBtn] = useState(provider)
+    const dispatch = useDispatch()
 
     const chooseProviderHandler = (providerName) => {
         console.log(`choose ${providerName}`)
         setNameActiveBtn(providerName)
+
+        dispatch(setAccountData({ id, provider: providerName }))
     }
 
     return (

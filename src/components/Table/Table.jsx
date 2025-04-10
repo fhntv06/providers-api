@@ -47,7 +47,7 @@ export const Table = ({ data, channels }) => {
                     <div key={item.id} className={cx('table__row')}>
                         <p className={cx('rule')}>{item.keyword}</p>
                         {channels.map((channel) => (
-                            (item.provider_channel === channel.id) && (
+                            (item.provider_channel.channel === channel.channel_type) && (
                                 <p className={cx('chanel')}>{channel.channel_type}</p>
                             )
                         ))}

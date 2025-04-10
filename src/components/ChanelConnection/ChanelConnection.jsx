@@ -8,8 +8,6 @@ const cx = classNames.bind(styles)
 
 
 export const ChanelConnection = ({ data }) => {
-    console.log(data)
-
     return (
         <div className={cx('chanel-connection')}>
             <Notifi text='Канал связи по умолчанию'>

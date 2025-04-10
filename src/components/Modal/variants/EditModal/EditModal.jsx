@@ -59,35 +59,35 @@ export const EditModal = ({ settings }) => {
       </div>
       <hr/>
       <div className={cx('modal-edit__content')}>
-        {loading ? (
-        <>
-          <div className={cx('modal-edit__content__container')}>
-            <h4 className={cx('modal-edit__content__heading')}>Сообщение содержит:</h4>
-            <div className={cx('modal-edit__content__inner')}>
-              <Input value={valuePhrase} onChange={(e) => setValuePhrase(e.currentTarget.value)} placeholder='Введите фразу рассылки:' />
-              <p>И</p>
+        {!loading ? (
+          <>
+            <div className={cx('modal-edit__content__container')}>
+              <h4 className={cx('modal-edit__content__heading')}>Сообщение содержит:</h4>
+              <div className={cx('modal-edit__content__inner')}>
+                <Input value={valuePhrase} onChange={(e) => setValuePhrase(e.currentTarget.value)} placeholder='Введите фразу рассылки:' />
+                <p>И</p>
+              </div>
             </div>
-          </div>
-          <div className={cx('modal-edit__content__container')}>
-            <h4 className={cx('modal-edit__content__heading')}>Количество символов:</h4>
-            <div className={cx('modal-edit__content__inner')}>
-              <Select className={cx('modal-edit__select')} data={valueSelectNumbers} setData={setValueSelectNumbers} />
-              <Input value={valueNumber} onChange={(e) => setValueNumber(e.currentTarget.value)} placeholder='Введите число:' />
-              <p>ТО</p>
+            <div className={cx('modal-edit__content__container')}>
+              <h4 className={cx('modal-edit__content__heading')}>Количество символов:</h4>
+              <div className={cx('modal-edit__content__inner')}>
+                <Select className={cx('modal-edit__select')} data={valueSelectNumbers} setData={setValueSelectNumbers} />
+                <Input value={valueNumber} onChange={(e) => setValueNumber(e.currentTarget.value)} placeholder='Введите число:' />
+                <p>ТО</p>
+              </div>
             </div>
-          </div>
-          <div className={cx('modal-edit__content__container')}>
-            <h4 className={cx('modal-edit__content__heading')}>Канал связи:</h4>
-            <div className={cx('modal-edit__content__inner')}>
-              <Select className={cx('modal-edit__select')} data={valueSelectNumbers} setData={setValueSelectChannel} />
+            <div className={cx('modal-edit__content__container')}>
+              <h4 className={cx('modal-edit__content__heading')}>Канал связи:</h4>
+              <div className={cx('modal-edit__content__inner')}>
+                <Select className={cx('modal-edit__select')} data={valueSelectNumbers} setData={setValueSelectChannel} />
+              </div>
             </div>
-          </div>
-          <div className={cx('modal-edit__content__container')}>
-            <Checkbox checked={valueRegisterPhrase} onChange={setRegisterPhrase} />
-            <p>Учитывать регистр фразы</p>
-          </div>
-          <Button className={cx('modal-edit__button')} text='Сохранить' onClick={submitHandler} type='blue' />
-        </>
+            <div className={cx('modal-edit__content__container')}>
+              <Checkbox checked={valueRegisterPhrase} onChange={setRegisterPhrase} />
+              <p>Учитывать регистр фразы</p>
+            </div>
+            <Button className={cx('modal-edit__button')} text='Сохранить' onClick={submitHandler} type='blue' />
+          </>
         ) : (
           <LoaderSpinner />
         )}
