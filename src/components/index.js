@@ -1,7 +1,5 @@
 export { App } from './App'
 export { Button } from './Button'
-export { ChanelConnection } from './ChanelConnection'
-export { ChangeConnection } from './ChangeConnection'
 export { Checkbox } from './Checkbox'
 export { FormKeyAuth } from './FormKeyAuth'
 export { Icon } from './Icon'

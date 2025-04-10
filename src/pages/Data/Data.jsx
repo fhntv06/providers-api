@@ -22,7 +22,6 @@ const cx = classNames.bind(styles)
 export const Data = () => {
   const { updateHandler } = useUpdateDataApp()
 
-  const { data: providersData } = useSelector((state) => state.providersData)
   const { data: channelsData } = useSelector((state) => state.channelsData)
   const { data: rulesData } = useSelector((state) => state.rulesData)
   const { id, provider } = useSelector((state) => state.accountData)
@@ -66,9 +65,7 @@ export const Data = () => {
             : (
                 <div className={cx('wrapper')}>
                     <header className={cx('header')}>
-                        <ChangeConnection data={providersData} />
-                        <FormKeyAuth/>
-                        <ChanelConnection data={channelsData} />
+                        <FormKeyAuth />
                     </header>
                     <hr/>
                     <footer className={cx('footer')}>

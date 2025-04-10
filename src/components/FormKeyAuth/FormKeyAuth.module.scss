@@ -50,3 +50,21 @@
     border-radius: 0 12px 12px 0;
   }
 }
+.chanel-connection {
+  display: flex;
+  justify-content: space-between;
+}
+.chanel-connection__select {
+  width: 600px;
+}
+.connections {
+  display: flex;
+  justify-content: space-between;
+  column-gap: calc($offset16 * 4);
+}
+.connections__buttons {
+  display: flex;
+  justify-content: space-between;
+  column-gap: calc($offset16 * 4);
+  width: 600px;
+}
