@@ -5,11 +5,15 @@ import styles from './ErrorField.module.scss'
 
 const cx = classNames.bind(styles)
 
-export const ErrorField = ({ condition, message = 'Обязательное поле!', children, className }) => {
-  const [isError, setIsError] = useState(false)
+export const ErrorField = ({ condition = false, message = 'Обязательное поле!', children, className }) => {
+  const [isError, setIsError] = useState(condition)
 
   useEffect(() => {
-    setIsError(condition)
+    console.log({condition})
+
+    if (isError !== condition) {
+      setIsError(condition)
+    }
   }, [condition])
 
   return (

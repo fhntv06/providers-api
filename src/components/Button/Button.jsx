@@ -9,7 +9,7 @@ const cx = classNames.bind(styles)
 export const Button = ({ text, onClick, img, icon, type = '', active, className, disabled = false }) => {
     return (
         <button
-            className={cx('button', type, active && 'actived', className)}
+            className={cx('button', type, { 'actived': active }, className)}
             onClick={onClick}
             disabled={disabled}
         >

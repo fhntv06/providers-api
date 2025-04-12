@@ -13,7 +13,7 @@ export const Input = ({ className, value, placeholder, onChange, type = 'text', 
 			type={type}
 			className={cx('input', className)}
 			placeholder={placeholder}
-			onChange={onChange}
+			onChange={(e) => onChange(e)}
 			disabled={disabled}
 			required={required}
 		/>
