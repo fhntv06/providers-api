@@ -59,7 +59,7 @@ export const EditModal = ({ settings }) => {
       </div>
       <hr/>
       <div className={cx('modal-edit__content')}>
-        {!loading ? (
+        {loading ? (
           <>
             <div className={cx('modal-edit__content__container')}>
               <h4 className={cx('modal-edit__content__heading')}>Сообщение содержит:</h4>
