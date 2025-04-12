@@ -23,8 +23,6 @@ export const RuleModal = ({ settings }) => {
   const [valueRegisterPhrase, setRegisterPhrase] = useState(false)
 
   const submitHandler = () => {
-    console.log('submit handler')
-
     const data = {
       account_provider: 1,
       provider_channel: 1,

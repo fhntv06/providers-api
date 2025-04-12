@@ -20,8 +20,6 @@ export const EditModal = ({ settings }) => {
   const [loading, setLoading] = useState(false)
 
   const submitHandler = () => {
-    console.log('submit handler')
-
     const data = {
       keyword: valuePhrase,
     }

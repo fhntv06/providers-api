@@ -31,8 +31,6 @@ export const Data = () => {
   // которые будут записаны в store аккаунта
   const initGetData = () => postToken({ username: 'student', password: 'ytrewq123' })
     .then(({ data }) => {
-      console.log('Data token: ', data)
-
       setStorage('token', data.access)
 
       updateHandler()

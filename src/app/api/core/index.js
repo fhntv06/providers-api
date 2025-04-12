@@ -21,11 +21,9 @@ const getHeaders = () => {
 export const get = async (handle) => (
   axios.get(`${url}/${handle}`,{ headers: { ...getHeaders() }})
 )
-export const post = async (handle, data = {}) => {
-  console.log(handle, data)
-
-  return axios.post(`${url}/${handle}`, data, {headers: {...getHeaders()}})
-}
+export const post = async (handle, data = {}) => (
+  axios.post(`${url}/${handle}`, data, {headers: {...getHeaders()}})
+)
 export const put = async (handle, data = {}) => (
   axios.put(`${url}/${handle}`, data, { headers: { ...getHeaders()}})
 )

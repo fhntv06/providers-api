@@ -11,15 +11,12 @@ const cx = classNames.bind(styles)
 export const Table = ({ data, channels }) => {
     const { openHandler: openModalHandler } = useContext(ModalContext)
     const addRuleHandler = () => {
-        console.log('add Handler')
         openModalHandler()
     }
     const editHandler = (id) => {
-        console.log('edit Handler')
         openModalHandler('edit', { id, title: 'Изменить правило рассылки' })
     }
     const deleteHandler = (id) => {
-        console.log('delete Handler')
         openModalHandler('access', { id, title: 'Вы хотите удалить эти данные?' })
     }
 

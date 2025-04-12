@@ -13,7 +13,6 @@ export const AccessModal = ({ settings, closeModalHandler }) => {
     const { updateHandler } = useUpdateDataApp()
 
   const deleteData = () => {
-    console.log('delete data')
     closeModalHandler()
 
     deleteRuleById(id, provider, settings.id)
@@ -25,7 +24,6 @@ export const AccessModal = ({ settings, closeModalHandler }) => {
       })
   }
   const closeModal = () => {
-    console.log('close modal')
     closeModalHandler()
   }
 

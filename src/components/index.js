@@ -1,6 +1,7 @@
 export { App } from './App'
 export { Button } from './Button'
 export { Checkbox } from './Checkbox'
+export { ErrorField } from './ErrorField'
 export { FormAddedIntegration } from './FormAddedIntegration'
 export { Icon } from './Icon'
 export { Input } from './Input'

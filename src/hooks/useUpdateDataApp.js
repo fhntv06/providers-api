@@ -9,8 +9,6 @@ export const useUpdateDataApp = () => {
     const updateHandler = async () => {
         getChannels()
             .then(({ data }) => {
-                console.log('Data channels: ', data)
-
                 dispatch(setChannelsData({ data }))
             })
             .catch((err) => {
@@ -19,7 +17,6 @@ export const useUpdateDataApp = () => {
 
         getProviders()
             .then(({ data }) => {
-              console.log('Data providers: ', data)
               dispatch(setProvidersData({ data }))
 
               if (!accountData.id) dispatch(setAccountData( { ...accountData, id: 'w626034' }))
@@ -32,8 +29,6 @@ export const useUpdateDataApp = () => {
 
         getRulesByAccount(accountData.id, accountData.provider)
             .then(({ data }) => {
-                console.log('Data RulesByAccount: ', data)
-
                 dispatch(setRulesData({ data }))
             })
             .catch((err) => {
