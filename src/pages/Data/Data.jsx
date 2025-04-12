@@ -22,7 +22,7 @@ export const Data = () => {
 
   const { data: channelsData } = useSelector((state) => state.channelsData)
   const { data: rulesData } = useSelector((state) => state.rulesData)
-  const { account, provider } = useSelector((state) => state.accountData)
+  const { data: { account, provider } } = useSelector((state) => state.accountData)
 
   const [isLoading, setIsLoading] = useState(true)
 
@@ -53,19 +53,19 @@ export const Data = () => {
     }
   }, [account, provider])
 
-    return (
-			isLoading
-				? <LoaderSpinner />
-				: (
-					<div className={cx('wrapper')}>
-						<header className={cx('header')}>
-							<FormAddedIntegration />
-						</header>
-						<hr/>
-						<footer className={cx('footer')}>
-							<Table data={rulesData} channels={channelsData} />
-						</footer>
-					</div>
-				)
-    )
+  return (
+    isLoading
+      ? <LoaderSpinner />
+      : (
+        <div className={cx('wrapper')}>
+          <header className={cx('header')}>
+            <FormAddedIntegration />
+          </header>
+          <hr/>
+          <footer className={cx('footer')}>
+            <Table data={rulesData} channels={channelsData} />
+          </footer>
+        </div>
+      )
+  )
 }
