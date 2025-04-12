@@ -6,7 +6,7 @@ import { useSelector } from 'react-redux'
 import { postToken } from '../../app/api'
 import { setStorage } from "../../app/utils/localStorage"
 import {
-	FormKeyAuth,
+	FormAddedIntegration,
 	Table,
 	LoaderSpinner
 } from '../../components'
@@ -63,7 +63,7 @@ export const Data = () => {
 				: (
 					<div className={cx('wrapper')}>
 						<header className={cx('header')}>
-							<FormKeyAuth />
+							<FormAddedIntegration />
 						</header>
 						<hr/>
 						<footer className={cx('footer')}>

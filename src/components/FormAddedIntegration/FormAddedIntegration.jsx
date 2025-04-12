@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux'
 import classNames from 'classnames/bind'
 
-import styles from './FormKeyAuth.module.scss'
+import styles from './FormAddedIntegration.module.scss'
 
 import { Notifi, Input, Select, Button } from '../'
 import { postNewIntegration } from '../../app/api'
@@ -10,7 +10,7 @@ import { setAccountData } from '../../app/store/slices'
 
 const cx = classNames.bind(styles)
 
-export const FormKeyAuth = () => {
+export const FormAddedIntegration = () => {
 	const [keyAuth, setKeyAuth] = useState('')
 	const [nameSender, setNameSender] = useState('')
 	const [channel, setChannel] = useState('')
@@ -80,7 +80,7 @@ export const FormKeyAuth = () => {
 				</Notifi>
 			</div>
 			<div className={cx('container')}>
-				<Input className={cx('form__content')} value={nameSender} onChange={(e) => setNameSender(e.currentTarget.value)} placeholder='Введите ключ доступа:' type='password'/>
+				<Input className={cx('form__content')} value={nameSender} onChange={(e) => setNameSender(e.currentTarget.value)} placeholder='Имена отправителе:' />
 				<Notifi text='Имена отправителей'>
 					<h3>Имена отправителей</h3>
 				</Notifi>

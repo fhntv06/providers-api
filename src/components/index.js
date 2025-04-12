@@ -1,7 +1,7 @@
 export { App } from './App'
 export { Button } from './Button'
 export { Checkbox } from './Checkbox'
-export { FormKeyAuth } from './FormKeyAuth'
+export { FormAddedIntegration } from './FormAddedIntegration'
 export { Icon } from './Icon'
 export { Input } from './Input'
 export { LoaderSpinner } from './LoaderSpinner'
