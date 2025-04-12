@@ -4,34 +4,42 @@ import classNames from 'classnames/bind'
 
 import styles from './FormAddedIntegration.module.scss'
 
-import { Notifi, Input, Select, Button } from '../'
+import { Notifi, Input, Select, Button, ErrorField } from '../'
 import { postNewIntegration } from '../../app/api'
 import { setAccountData } from '../../app/store/slices'
 
 const cx = classNames.bind(styles)
 
 export const FormAddedIntegration = () => {
-	const [keyAuth, setKeyAuth] = useState('')
-	const [nameSender, setNameSender] = useState('')
-	const [channel, setChannel] = useState('')
+	const [formData, setFormData] = useState({keyAuth: '', nameSender: '', channel: ''})
 
+
+	// если provider при загрузке приложения нет
+	// то это значит что интеграций ранее не было
 	const { id, provider } = useSelector((state) => state.accountData)
 	const { data: providersData } = useSelector((state) => state.providersData)
 	const { data: channelsData } = useSelector((state) => state.channelsData)
 	const [nameActiveBtn, setNameActiveBtn] = useState(provider)
 	const dispatch = useDispatch()
 
+	// при создании интеграции все поля («Ключ авторизации»,
+	// «Имена отправителей» и «Канал связи по умолчанию») должны быть заполнены
+	const isRequiredFields = !provider;
+
 	const saveFormHandler = () => {
-		console.log('Save form')
+		if (isRequiredFields && (!formData.keyAuth || !formData.nameSender || !formData.channel)) {
+			
+			return
+		}
 
 		const data = {
 			is_active: true,
 			json_settings: {
-					Authorization: keyAuth,
+				Authorization: formData.keyAuth,
 			},
 			account: id,
 			provider,
-			default_channel: { provider, channel }
+			default_channel: { provider, channel: formData.channel }
 		}
 
 		// добавить patch запрос
@@ -49,7 +57,6 @@ export const FormAddedIntegration = () => {
 		console.log('Edit form')
 	}
 	const chooseProviderHandler = (providerName) => {
-		console.log(`choose ${providerName}`)
 		setNameActiveBtn(providerName)
 
 		dispatch(setAccountData({ id, provider: providerName }))
@@ -74,19 +81,38 @@ export const FormAddedIntegration = () => {
 				</Notifi>
 			</div>
 			<div className={cx('container')}>
-				<Input className={cx('form__content')} value={keyAuth} onChange={(e) => setKeyAuth(e.currentTarget.value)} placeholder='Введите ключ доступа:' type='password'/>
+				<ErrorField className={cx('form__content')} condition={isRequiredFields}>
+					<Input
+						className={cx('form__content')}
+						value={formData.keyAuth}
+						onChange={(e) => setFormData((prev) => ({ ...prev, keyAuth: e.currentTarget.value}))}
+						placeholder='Введите ключ доступа:'
+						type='password'
+					/>
+				</ErrorField>
 				<Notifi text='Ключ авторизации'>
 					<h3>Ключ авторизации</h3>
 				</Notifi>
 			</div>
 			<div className={cx('container')}>
-				<Input className={cx('form__content')} value={nameSender} onChange={(e) => setNameSender(e.currentTarget.value)} placeholder='Имена отправителе:' />
+				<Input
+					className={cx('form__content')}
+					value={formData.nameSender}
+					onChange={(e) => setFormData((prev) => ({ ...prev, nameSender: e.currentTarget.value}))}
+					placeholder='Имена отправителе:'
+					required={isRequiredFields}
+				/>
 				<Notifi text='Имена отправителей'>
 					<h3>Имена отправителей</h3>
 				</Notifi>
 			</div>
 			<div className={cx('container')}>
-				<Select className={cx('form__content')} data={channelsData} setData={setChannel}/>
+				<Select
+					className={cx('form__content')}
+					data={channelsData}
+					setData={(channel) => setFormData((prev) => ({ ...prev, channel }) )}
+					required={isRequiredFields}
+				/>
 				<Notifi text='Канал связи по умолчанию'>
 					<h3>Канал связи по умолчанию</h3>
 				</Notifi>

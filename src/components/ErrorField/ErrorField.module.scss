@@ -1,0 +1,19 @@
+@import '../../assets/styles/basic.scss';
+
+.error {
+  position: relative;
+}
+.error-message {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #ff0000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .5s ease-out;
+
+  &.active {
+    transition: opacity .5s ease-in;
+    opacity: 1;
+  }
+}
