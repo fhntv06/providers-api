@@ -6,11 +6,9 @@ import { useSelector } from 'react-redux'
 import { postToken } from '../../app/api'
 import { setStorage } from "../../app/utils/localStorage"
 import {
-    FormKeyAuth,
-    ChanelConnection,
-    ChangeConnection,
-    Table,
-    LoaderSpinner
+	FormKeyAuth,
+	Table,
+	LoaderSpinner
 } from '../../components'
 import { useUpdateDataApp } from '../../hooks'
 
@@ -60,18 +58,18 @@ export const Data = () => {
   }, [id, provider])
 
     return (
-        isLoading
-            ? <LoaderSpinner />
-            : (
-                <div className={cx('wrapper')}>
-                    <header className={cx('header')}>
-                        <FormKeyAuth />
-                    </header>
-                    <hr/>
-                    <footer className={cx('footer')}>
-                        <Table data={rulesData} channels={channelsData} />
-                    </footer>
-                </div>
-            )
+			isLoading
+				? <LoaderSpinner />
+				: (
+					<div className={cx('wrapper')}>
+						<header className={cx('header')}>
+							<FormKeyAuth />
+						</header>
+						<hr/>
+						<footer className={cx('footer')}>
+							<Table data={rulesData} channels={channelsData} />
+						</footer>
+					</div>
+				)
     )
 }

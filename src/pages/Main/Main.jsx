@@ -1,7 +1,7 @@
 export const Main = () => {
-    return (
-        <div className='Main'>
+	return (
+		<div className='Main'>
 
-        </div>
-    )
+		</div>
+	)
 }
