@@ -59,12 +59,9 @@ export const FormKeyAuth = () => {
     }
 
     return (
-        <>
-            <div className={cx('connections')}>
-                <Notifi text='Мои подключения'>
-                    <h2>Мои подключения</h2>
-                </Notifi>
-                <div className={cx('connections__buttons')}>
+        <div className={cx('form')}>
+            <div className={cx('container')}>
+                <div className={cx('form__content')}>
                     {providersData.map((item) => (
                         <Button
                             key={item.id}
@@ -75,26 +72,30 @@ export const FormKeyAuth = () => {
                         />
                     ))}
                 </div>
-            </div>
-            <div className={cx('chanel-connection')}>
-                <Notifi text='Канал связи по умолчанию'>
-                    <h3>Канал связи по умолчанию</h3>
+                <Notifi text='Подключения'>
+                    <h2>Подключения</h2>
                 </Notifi>
-                <Select className={cx('chanel-connection__select')} data={channelsData} setData={setChannel}/>
             </div>
-            <div className={cx('form')}>
+            <div className={cx('container', 'chanel-connection')}>
+                <Select className={cx('form__content')} data={channelsData} setData={setChannel}/>
                 <Notifi text='Ключ авторизации'>
                     <h3>Ключ авторизации</h3>
                 </Notifi>
+            </div>
+            <div className={cx('container')}>
+                <Input className={cx('form__content')} value={value} onChange={changeHandler} placeholder='Введите ключ доступа:' type='password'/>
+                <Notifi text='Канал связи по умолчанию'>
+                    <h3>Канал связи по умолчанию</h3>
+                </Notifi>
+            </div>
+            <div className={cx('container')}>
                 <div className={cx('form__content')}>
-                    <Input value={value} onChange={changeHandler} placeholder='Введите ключ доступа:' type='password'/>
                     <div className={cx('form__buttons')}>
                         <button className={cx('form__buttons__button')} onClick={saveFormHandler}>Сохранить</button>
                         <button className={cx('form__buttons__button')} onClick={editFormHandler}>Изменить</button>
                     </div>
                 </div>
             </div>
-
-        </>
+        </div>
     )
 }

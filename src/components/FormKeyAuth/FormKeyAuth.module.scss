@@ -2,22 +2,23 @@
 
 .form {
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  column-gap: calc($offset16 * 4);
+  gap: calc($offset16 * 3);
 }
 .form__content {
   display: flex;
-  flex-direction: column;
-  row-gap: $offset24;
+  column-gap: $offset24;
+  justify-content: space-between;
   width: 600px;
 }
 .form__buttons {
   display: flex;
+  width: 100%;
 }
 .form__buttons__button {
   flex-grow: 1;
   height: 45px;
-  width: 250px;
   background-color: $white;
   border: 1px solid transparent;
   color: $blue;
@@ -50,17 +51,20 @@
     border-radius: 0 12px 12px 0;
   }
 }
+
+.container {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  column-gap: calc($offset16 * 4);
+}
+
 .chanel-connection {
   display: flex;
   justify-content: space-between;
 }
 .chanel-connection__select {
   width: 600px;
-}
-.connections {
-  display: flex;
-  justify-content: space-between;
-  column-gap: calc($offset16 * 4);
 }
 .connections__buttons {
   display: flex;
