@@ -1,9 +1,11 @@
 import { useDispatch, useSelector } from 'react-redux'
-import { getChannels, getProviders, getRulesByAccount, getDataIntegration } from '../app/api'
+import {
+	// getChannels,
+	getProviders, getRulesByAccount, getDataIntegration, getChannelsByProvider } from '../app/api'
 import { setAccountData, setChannelsData, setProvidersData, setRulesData } from '../app/store/slices'
 
 export const useUpdateDataApp = () => {
-	const { account, provider } = useSelector((state) => state.accountData)
+	const { data: { account, provider } } = useSelector((state) => state.accountData)
 	const dispatch = useDispatch()
 
 	const updateHandler = async () => {
@@ -15,9 +17,16 @@ export const useUpdateDataApp = () => {
 				new Error('Error in get channels: ' + err)
 			})
 
-		await getChannels()
+		// await getChannels()
+		// 	.then(({ data }) => {
+		// 		dispatch(setChannelsData({ data }))
+		// 	})
+		// 	.catch((err) => {
+		// 		new Error('Error in get channels: ' + err)
+		// 	})
+
+		await getChannelsByProvider(provider)
 			.then(({ data }) => {
-				console.log(data)
 				dispatch(setChannelsData({ data }))
 			})
 			.catch((err) => {
