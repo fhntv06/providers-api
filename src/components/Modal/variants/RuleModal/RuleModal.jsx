@@ -14,7 +14,7 @@ const
   dataSelectChanel = [{ id: 0, name: 'SMS' },{ id: 1, name: 'Watsapp' },]
 
 export const RuleModal = ({ settings }) => {
-	const { id, provider } = useSelector((state) => state.accountData)
+	const { account, provider } = useSelector((state) => state.accountData)
 
   const [valuePhrase, setValuePhrase] = useState('')
   const [valueNumber, setValueNumber] = useState('')
@@ -33,7 +33,7 @@ export const RuleModal = ({ settings }) => {
       message_len: 15
     }
 
-    postAddRuleByAccount(id, provider, data)
+    postAddRuleByAccount(account, provider, data)
       .then(({ data }) => {
         console.log('Data post Add Rule By Account:' , data)
       })

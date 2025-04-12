@@ -9,22 +9,26 @@ import styles from './EditModal.module.scss'
 const cx = classNames.bind(styles)
 
 export const EditModal = ({ settings }) => {
-  const { id, provider } = useSelector((state) => state.accountData)
+  const { account, provider } = useSelector((state) => state.accountData)
+
+	const { data: providersData } = useSelector((state) => state.providersData)
+	const { data: channelsData } = useSelector((state) => state.channelsData)
+
 
   const [valuePhrase, setValuePhrase] = useState('')
   const [valueNumber, setValueNumber] = useState('')
-  const [valueSelectNumbers, setValueSelectNumbers] = useState([])
-  const [valueChannel, setValueSelectChannel] = useState([])
+  const [selectNumber, setValueSelectNumbers] = useState({})
+  const [channel, setValueSelectChannel] = useState({})
   const [valueRegisterPhrase, setRegisterPhrase] = useState(false)
 
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(true)
 
   const submitHandler = () => {
     const data = {
       keyword: valuePhrase,
     }
 
-    patchEditRuleByAccount(id, provider, settings.id, data)
+    patchEditRuleByAccount(account, provider, settings.id, data)
       .then(({ data }) => {
         console.log('Data post patch Edit Rule By Account:' , data)
       })
@@ -34,14 +38,14 @@ export const EditModal = ({ settings }) => {
   }
 
   useEffect(() => {
-    getRuleById(id, provider, settings.id)
+    getRuleById(account, provider, settings.id)
       .then(({ data }) => {
         setValuePhrase(data.keyword)
         setValueNumber(data.message_len)
-        setValueSelectNumbers([{id:0, name: data.condition}])
-        setValueSelectChannel([{id:0, name: data.provider_channel}])
+        setValueSelectNumbers({id:0, name: data.condition})
+        setValueSelectChannel({id:0, name: data.provider_channel})
         setRegisterPhrase(data.is_keyword_register_sensitive)
-        setLoading(true)
+        setLoading(false)
       })
       .catch((err) => {
         new Error(err)
@@ -57,34 +61,57 @@ export const EditModal = ({ settings }) => {
       </div>
       <hr/>
       <div className={cx('modal-edit__content')}>
-        {loading ? (
+        {!loading ? (
           <>
             <div className={cx('modal-edit__content__container')}>
               <h4 className={cx('modal-edit__content__heading')}>Сообщение содержит:</h4>
               <div className={cx('modal-edit__content__inner')}>
-                <Input value={valuePhrase} onChange={(e) => setValuePhrase(e.currentTarget.value)} placeholder='Введите фразу рассылки:' />
+                <Input
+                  value={valuePhrase}
+                  onChange={(e) => setValuePhrase(e.currentTarget.value)}
+                  placeholder='Введите фразу рассылки:'
+                />
                 <p>И</p>
               </div>
             </div>
             <div className={cx('modal-edit__content__container')}>
               <h4 className={cx('modal-edit__content__heading')}>Количество символов:</h4>
               <div className={cx('modal-edit__content__inner')}>
-                <Select className={cx('modal-edit__select')} data={valueSelectNumbers} setData={setValueSelectNumbers} />
-                <Input value={valueNumber} onChange={(e) => setValueNumber(e.currentTarget.value)} placeholder='Введите число:' />
+                <Select
+                  className={cx('modal-edit__select')}
+                  data={selectNumber}
+                  activeOption={selectNumber}
+                  setData={setValueSelectNumbers}
+                />
+                <Input
+                  value={valueNumber}
+                  onChange={(e) => setValueNumber(e.currentTarget.value)}
+                  placeholder='Введите число:'
+                />
                 <p>ТО</p>
               </div>
             </div>
             <div className={cx('modal-edit__content__container')}>
               <h4 className={cx('modal-edit__content__heading')}>Канал связи:</h4>
               <div className={cx('modal-edit__content__inner')}>
-                <Select className={cx('modal-edit__select')} data={valueSelectNumbers} setData={setValueSelectChannel} />
+                <Select
+                  className={cx('modal-edit__select')}
+                  data={channelsData}
+                  activeOption={channel}
+                  setData={setValueSelectChannel}
+                />
               </div>
             </div>
             <div className={cx('modal-edit__content__container')}>
               <Checkbox checked={valueRegisterPhrase} onChange={setRegisterPhrase} />
               <p>Учитывать регистр фразы</p>
             </div>
-            <Button className={cx('modal-edit__button')} text='Сохранить' onClick={submitHandler} type='blue' />
+            <Button
+              className={cx('modal-edit__button')}
+              text='Сохранить'
+              onClick={submitHandler}
+              type='blue'
+            />
           </>
         ) : (
           <LoaderSpinner />

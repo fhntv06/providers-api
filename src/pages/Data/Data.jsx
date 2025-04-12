@@ -22,7 +22,7 @@ export const Data = () => {
 
   const { data: channelsData } = useSelector((state) => state.channelsData)
   const { data: rulesData } = useSelector((state) => state.rulesData)
-  const { id, provider } = useSelector((state) => state.accountData)
+  const { account, provider } = useSelector((state) => state.accountData)
 
   const [isLoading, setIsLoading] = useState(true)
 
@@ -32,6 +32,7 @@ export const Data = () => {
   const initGetData = () => postToken({ username: 'student', password: 'ytrewq123' })
     .then(({ data }) => {
       setStorage('token', data.access)
+      setStorage('refresh', data.refresh)
 
       updateHandler()
         .then(() => {
@@ -46,14 +47,11 @@ export const Data = () => {
     })
 
     // демонстрация получения данных
-    useEffect(() => {
-      initGetData()
-    }, [])
-
   useEffect(() => {
-    setIsLoading(true)
-    initGetData()
-  }, [id, provider])
+    if (account && provider) {
+      initGetData()
+    }
+  }, [account, provider])
 
     return (
 			isLoading
