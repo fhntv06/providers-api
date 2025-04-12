@@ -9,8 +9,6 @@ export const ErrorField = ({ condition = false, message = 'Обязательн�
   const [isError, setIsError] = useState(condition)
 
   useEffect(() => {
-    console.log({condition})
-
     if (isError !== condition) {
       setIsError(condition)
     }
@@ -18,7 +16,7 @@ export const ErrorField = ({ condition = false, message = 'Обязательн�
 
   return (
     <div className={cx(className)}>
-      <div className={cx('error')}>
+      <div className={cx('error', { 'active': isError })}>
         {children}
         <p className={cx('error-message', { 'active': isError })}>{message}</p>
       </div>

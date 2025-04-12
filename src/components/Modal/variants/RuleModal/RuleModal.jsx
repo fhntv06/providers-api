@@ -10,7 +10,12 @@ import { postAddRuleByAccount } from "../../../../app/api/account"
 const cx = classNames.bind(styles)
 
 const
-  dataSelectNumbers = [{ id: 0, name: 'Меньше или равно' },{ id: 1, name: 'Больше или равно' },],
+  dataSelectNumbers = [
+    { id: 0, name: 'Меньше или равно' },
+    { id: 1, name: 'Больше или равно' },
+    { id: 3, name: 'Строго больше' },
+    { id: 4, name: 'Строго меньше' },
+  ],
   dataSelectChanel = [{ id: 0, name: 'SMS' },{ id: 1, name: 'Watsapp' },]
 
 export const RuleModal = ({ settings }) => {

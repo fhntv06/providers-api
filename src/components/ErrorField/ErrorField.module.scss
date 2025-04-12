@@ -2,6 +2,16 @@
 
 .error {
   position: relative;
+  height: max-content;
+  width: max-content;
+  border-radius: 16px;
+  border: 2px solid transparent;
+  transition: border-color .5s ease-out;
+
+  &.active {
+    border-color: #ff0000;
+    transition: border-color .35s ease-in;
+  }
 }
 .error-message {
   position: absolute;
@@ -10,10 +20,16 @@
   color: #ff0000;
   opacity: 0;
   pointer-events: none;
-  transition: opacity .5s ease-out;
+  transform: translateY(0);
+  transition:
+    transform .5s ease-out,
+    opacity .5s ease-out;
 
   &.active {
-    transition: opacity .5s ease-in;
+    transition:
+      transform .35s ease-out,
+      opacity .35s ease-out;
+    transform: translateY(-100%);
     opacity: 1;
   }
 }

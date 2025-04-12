@@ -165,7 +165,7 @@ return
 					<Select
 						className={cx('form__content')}
 						data={channelsData}
-						activeOption={{ channel_type: formData.channel.new }}
+						activeOption={{ channel: formData.channel.new }}
 						onChange={(e) => changeHandler(e, 'channel')}
 					/>
 				</ErrorField>

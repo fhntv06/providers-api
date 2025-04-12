@@ -8,12 +8,18 @@ import styles from './EditModal.module.scss'
 
 const cx = classNames.bind(styles)
 
+const dataSelectNumbers = [
+  { id: 1, name: 'Меньше или равно' },
+  { id: 2, name: 'Больше или равно' },
+  { id: 3, name: 'Строго больше' },
+  { id: 4, name: 'Строго меньше' },
+]
+
 export const EditModal = ({ settings }) => {
-  const { account, provider } = useSelector((state) => state.accountData)
+  const { data: { account, provider } } = useSelector((state) => state.accountData)
 
 	const { data: providersData } = useSelector((state) => state.providersData)
 	const { data: channelsData } = useSelector((state) => state.channelsData)
-
 
   const [valuePhrase, setValuePhrase] = useState('')
   const [valueNumber, setValueNumber] = useState('')
@@ -42,8 +48,8 @@ export const EditModal = ({ settings }) => {
       .then(({ data }) => {
         setValuePhrase(data.keyword)
         setValueNumber(data.message_len)
-        setValueSelectNumbers({id:0, name: data.condition})
-        setValueSelectChannel({id:0, name: data.provider_channel})
+        setValueSelectNumbers({ name: data.condition })
+        setValueSelectChannel({ channel: data.provider_channel.channel })
         setRegisterPhrase(data.is_keyword_register_sensitive)
         setLoading(false)
       })
@@ -79,7 +85,7 @@ export const EditModal = ({ settings }) => {
               <div className={cx('modal-edit__content__inner')}>
                 <Select
                   className={cx('modal-edit__select')}
-                  data={selectNumber}
+                  data={dataSelectNumbers}
                   activeOption={selectNumber}
                   setData={setValueSelectNumbers}
                 />
