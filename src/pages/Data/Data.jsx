@@ -4,7 +4,7 @@ import classNames from 'classnames/bind'
 import { useSelector } from 'react-redux'
 
 import { postToken } from '../../app/api'
-import { setStorage } from "../../app/utils/localStorage"
+import { setStorage } from '../../app/utils/localStorage'
 import {
 	FormAddedIntegration,
 	Table,
@@ -20,7 +20,6 @@ const cx = classNames.bind(styles)
 export const Data = () => {
   const { updateHandler } = useUpdateDataApp()
 
-  const { data: channelsData } = useSelector((state) => state.channelsData)
   const { data: rulesData } = useSelector((state) => state.rulesData)
   const { data: { account, provider } } = useSelector((state) => state.accountData)
 
@@ -63,7 +62,7 @@ export const Data = () => {
           </header>
           <hr/>
           <footer className={cx('footer')}>
-            <Table data={rulesData} channels={channelsData} />
+            <Table data={rulesData} />
           </footer>
         </div>
       )

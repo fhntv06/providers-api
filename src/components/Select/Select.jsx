@@ -32,8 +32,6 @@ export const Select = ({
     }
   }
   
-  console.log({data, selectedOption})
-  
   return (
     <div className={cx('select', className)}>
       <button className={cx('select__header')} onClick={handleDropdownToggle} disabled={disabled}>

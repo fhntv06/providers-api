@@ -32,8 +32,8 @@ const formingRuleTitle = ({ keyword, condition, message_len }) => {
 	)
 }
 
-export const Table = ({ data, channels }) => {
-	const { data: { json_settings: { Authorization } } } = useSelector((state) => state.accountData)
+export const Table = ({ data }) => {
+	const { data: { provider } } = useSelector((state) => state.accountData)
 	const { openHandler: openModalHandler } = useContext(ModalContext)
 	const addRuleHandler = () => {
 		openModalHandler()
@@ -51,7 +51,7 @@ export const Table = ({ data, channels }) => {
 					<Notifi text='Правила рассылок'>
 						<h4>Правила рассылок</h4>
 					</Notifi>
-					<button className={cx('table__add-func')} onClick={addRuleHandler} disabled={Authorization}>
+					<button className={cx('table__add-func')} onClick={addRuleHandler} disabled={Boolean(provider)}>
 						<h4>Добавить правило</h4>
 						<Icon name='add' />
 					</button>
