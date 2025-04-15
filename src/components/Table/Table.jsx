@@ -8,6 +8,29 @@ import styles from './Table.module.scss'
 
 const cx = classNames.bind(styles)
 
+const formingRuleTitle = ({ keyword, condition, message_len }) => {
+	let signCondition = ''
+	
+	switch (condition) {
+		case 'Меньше или равно' :
+			signCondition = '<='
+			break
+		case 'Больше или равно':
+			signCondition = '>='
+			break
+		case 'Строго больше':
+			signCondition = '>'
+			break
+		default:
+			signCondition = '<'
+			break
+	}
+	
+	return (
+		`Содержит сообщение "${keyword}" и Кол-во символов ${signCondition} ${message_len}`
+	)
+}
+
 export const Table = ({ data, channels }) => {
 	const { openHandler: openModalHandler } = useContext(ModalContext)
 	const addRuleHandler = () => {
@@ -42,24 +65,30 @@ export const Table = ({ data, channels }) => {
 					<div className={cx('table__body')}>
 						{data.map((item) => (
 							<div key={item.id} className={cx('table__row')}>
-									<p className={cx('rule')}>{item.keyword}</p>
-									{channels.map((channel) => (
-										(item.provider_channel.channel === channel.channel_type) && (
-											<p className={cx('chanel')}>{channel.channel_type}</p>
+								<p className={cx('rule')}>
+									{
+										formingRuleTitle(
+											{
+												keyword: item.keyword,
+												condition: item.condition,
+												message_len: item.message_len
+											}
 										)
-									))}
-									<div className={cx('funcs')}>
-										<button onClick={() => editHandler(item.id)}>
-											<Icon name='edit'/>
-										</button>
-										<button onClick={() => deleteHandler(item.id)}>
-											<Icon name='delete'/>
+									}
+								</p>
+								<p className={cx('channel_type')}>{item.provider_channel.channel_type}</p>
+								<div className={cx('funcs')}>
+									<button onClick={() => editHandler(item.id)}>
+										<Icon name='edit'/>
+									</button>
+									<button onClick={() => deleteHandler(item.id)}>
+										<Icon name='delete'/>
 									</button>
 								</div>
 							</div>
 						))}
 					</div>
-			</div>
-		</>
+				</div>
+			</>
 	)
 }
