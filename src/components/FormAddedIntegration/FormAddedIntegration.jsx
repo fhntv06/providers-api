@@ -38,7 +38,7 @@ const checkMutationFields = (formDataMutation, data) => {
 			},
 			default_channel: {
 				provider: "SigmaSMS",
-				channel: "SMS"
+				channel_type: "SMS"
 			}
 		}
 	)
@@ -57,9 +57,9 @@ export const FormAddedIntegration = () => {
 	const [formData, setFormData] = useState({
 		keyAuth: { old: Authorization, new: Authorization },
 		nameSender: { old: createSenderNamesString(Names), new: createSenderNamesString(Names) },
-		channel: { old: default_channel.channel, new: default_channel.channel }
+		channel_type: { old: default_channel.channel_type, new: default_channel.channel_type }
 	})
-	const [formErrors, setFormErrors] = useState({keyAuth: '', nameSender: '', channel: ''})
+	const [formErrors, setFormErrors] = useState({keyAuth: '', nameSender: '', channel_type: ''})
 
 	// если provider при загрузке приложения нет
 	// то это значит что интеграций ранее не было
@@ -81,7 +81,7 @@ export const FormAddedIntegration = () => {
 			},
 			account,
 			provider,
-			default_channel: { provider, channel: formData.channel }
+			default_channel: { provider, channel_type: formData.channel_type }
 		}
 
 		// test когда нет интеграци = !!provider
@@ -161,12 +161,12 @@ return
 				</Notifi>
 			</div>
 			<div className={cx('container')}>
-				<ErrorField className={cx('form__content')} condition={Boolean(formErrors.channel)}>
+				<ErrorField className={cx('form__content')} condition={Boolean(formErrors.channel_type)}>
 					<Select
 						className={cx('form__content')}
 						data={channelsData}
-						activeOption={{ channel: formData.channel.new }}
-						onChange={(e) => changeHandler(e, 'channel')}
+						activeOption={{ channel_type: formData.channel_type.new }}
+						onChange={(e) => changeHandler(e, 'channel_type')}
 					/>
 				</ErrorField>
 				<Notifi text='Канал связи по умолчанию'>
