@@ -4,9 +4,15 @@ import styles from './Input.module.scss'
 
 const cx = classNames.bind(styles)
 
-export const Input = ({ className, value, placeholder, onChange, type = 'text', required }) => {
-	const disabled = false
-
+export const Input = ({
+	className,
+	value,
+	placeholder,
+	onChange,
+	type = 'text',
+	required,
+	disabled = false
+}) => {
 	return (
 		<input
 			value={value}
