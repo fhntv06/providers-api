@@ -1,4 +1,5 @@
 import { useContext } from 'react'
+import { useSelector } from 'react-redux'
 import classNames from 'classnames/bind'
 
 import { Icon, Notifi } from '../'
@@ -32,6 +33,7 @@ const formingRuleTitle = ({ keyword, condition, message_len }) => {
 }
 
 export const Table = ({ data, channels }) => {
+	const { data: { json_settings: { Authorization } } } = useSelector((state) => state.accountData)
 	const { openHandler: openModalHandler } = useContext(ModalContext)
 	const addRuleHandler = () => {
 		openModalHandler()
@@ -49,9 +51,9 @@ export const Table = ({ data, channels }) => {
 					<Notifi text='Правила рассылок'>
 						<h4>Правила рассылок</h4>
 					</Notifi>
-					<button className={cx('table__add-func')} onClick={addRuleHandler}>
-						<span className='h4'>Добавить правило</span>
-						<Icon name='add'/>
+					<button className={cx('table__add-func')} onClick={addRuleHandler} disabled={Authorization}>
+						<h4>Добавить правило</h4>
+						<Icon name='add' />
 					</button>
 				</div>
 				<div className={cx('table')}>
