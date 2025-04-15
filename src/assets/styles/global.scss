@@ -54,6 +54,15 @@ button {
   background: none;
   border: none;
   cursor: pointer;
+
+  &:disabled {
+    pointer-events: none;
+    cursor: not-allowed;
+
+    h4 {
+      color: #75757596;
+    }
+  }
 }
 input {
   outline: none;
