@@ -1,0 +1,23 @@
+@import '../../assets/styles/basic';
+
+.stack-inputs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  row-gap: $offset12;
+}
+.stack-inputs__content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  row-gap: $offset18;
+}
+.stack-inputs__items {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: $offset18;
+}
+.stack-inputs__add-func {
+  display: flex;
+}
