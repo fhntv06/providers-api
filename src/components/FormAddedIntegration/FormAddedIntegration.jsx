@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import classNames from 'classnames/bind'
 
@@ -7,114 +7,149 @@ import styles from './FormAddedIntegration.module.scss'
 import { Notifi, Input, Select, Button, ErrorField } from '../'
 import { postNewIntegration } from '../../app/api'
 import { setAccountData } from '../../app/store/slices'
+import { useUpdateDataApp } from '../../hooks'
+import { StackInputs } from "../StackInputs";
 
 const cx = classNames.bind(styles)
 
-const checkErrorFields = (formData, setFormErrors) => {
+const checkErrorEmptyFields = (formData, setFormErrors) => {
 	const emptyFields = Object.entries(formData).filter((field) => !field[1].new)
 	const fieldEmpty = emptyFields.reduce((result, [key, value]) => ({ ...result, [key]: value }), {})
 
 	setFormErrors(fieldEmpty)
-}
-const checkMutationFields = (formDataMutation, data) => {
-	console.log({ formDataMutation, data })
-
-	const convert = (obj1, obj2) => (
-		Object.entries(obj1).reduce((acc, [key, value]) => {
-			if (value instanceof Object) {
-				return { ...acc, [key]: convert(value, obj2[key]) };
-			} else if (value !== obj2[key]) {
-				return { ...acc, [key]: { prev: value, curr: obj2[key] } };
-			} else return { ...acc };
-		}, {})
-	);
 	
-	console.log('convert ', convert(formDataMutation, data));
-
-	return (
-		{
-			json_settings: {
-				Authorization: "newtoken"
-			},
-			default_channel: {
-				provider: "SigmaSMS",
-				channel_type: "SMS"
+	return Boolean(fieldEmpty.length)
+}
+const checkMutationFields = (defaultData, currentData) => {
+	const changedFields = {}
+	
+	for (const key in defaultData) {
+		if (!Object.prototype.hasOwnProperty.call(defaultData, key)) continue
+		
+		const defaultValue = defaultData[key]
+		const currentValue = currentData[key]
+		
+		const bothAreObjects =
+			typeof defaultValue === 'object' &&
+			typeof currentValue === 'object' &&
+			defaultValue !== null &&
+			currentValue !== null
+		
+		if (bothAreObjects) {
+			const nestedChanges = checkMutationFields(defaultValue, currentValue)
+			
+			if (Object.keys(nestedChanges).length > 0) {
+				changedFields[key] = nestedChanges
+			}
+		} else {
+			if (defaultValue !== currentValue) {
+				changedFields[key] = currentValue
 			}
 		}
-	)
-}
-const createSenderNamesString = (Names) => {
-	const tempStr = ''
-	return Object.entries(Names).map(([key, value]) => (
-		tempStr + key + ':' + '"' + value.sender + '"'
-	))
+	}
+	
+	return changedFields
 }
 
 export const FormAddedIntegration = () => {
 	const { data: accountData } = useSelector((state) => state.accountData)
-	const { account, provider, default_channel, json_settings: { Names, Authorization }} = accountData
-
-	const [formData, setFormData] = useState({
-		keyAuth: { old: Authorization, new: Authorization },
-		nameSender: { old: createSenderNamesString(Names), new: createSenderNamesString(Names) },
-		channel_type: { old: default_channel.channel_type, new: default_channel.channel_type }
-	})
+	const [formData, setFormData] = useState(accountData)
 	const [formErrors, setFormErrors] = useState({keyAuth: '', nameSender: '', channel_type: ''})
-
 	// если provider при загрузке приложения нет
 	// то это значит что интеграций ранее не было
 	const { data: providersData } = useSelector((state) => state.providersData)
 	const { data: channelsData } = useSelector((state) => state.channelsData)
-	const [nameActiveBtn, setNameActiveBtn] = useState(default_channel.provider)
+	const [nameActiveBtn, setNameActiveBtn] = useState(accountData.default_channel.provider)
+	const [disabledFields, setDisabledFields] = useState(Boolean(accountData.provider))
 	const dispatch = useDispatch()
+	const { updateHandler } = useUpdateDataApp()
 
 	// при создании интеграции все поля («Ключ авторизации»,
 	// «Имена отправителей» и «Канал связи по умолчанию») должны быть заполнены
 
+	console.log({ formData })
+	
 	const saveFormHandler = () => {
-		console.log('Save form')
-
-		let data = {
-			is_active: true,
-			json_settings: {
-				Authorization: formData.keyAuth.old,
-			},
-			account,
-			provider,
-			default_channel: { provider, channel_type: formData.channel_type }
-		}
-
-		// test когда нет интеграци = !!provider
-		if (!!provider) {
-			checkErrorFields(formData, setFormErrors)
-		} else {
-			data = checkMutationFields(formData, data) // загуглить!
-		}
+		const isError = checkErrorEmptyFields(formData, setFormErrors)
+		if (isError) return
 		
-		console.log({ data, formErrors })
-return
+		setDisabledFields(true)
+		// setFormData((prev) => ({...prev, json_settings: { Names: dataInputs }}))
+		
+		// сравнение старого и нового значения
+		const data = checkMutationFields(accountData, formData)
+		
+		console.log({submitData: data, accountData, formData})
+		
 		// добавить patch запрос
 		postNewIntegration(data)
 			.then(({ data }) => {
 				console.log('Post new integration: ', data)
-
+				updateHandler()
 			})
 			.catch((err) => {
 				new Error('Error creating new integration: ' + err)
 			})
 	}
 	const editFormHandler = () => {
-		console.log('Edit form')
+		setDisabledFields(false)
 	}
 	const chooseProviderHandler = (provider) => {
 		setNameActiveBtn(provider)
-
+		
+		updateHandler()
+		
 		dispatch(setAccountData({ ...accountData, provider }))
 	}
-	const changeHandler = (e, field) => {
-		setFormData((prev) => ({ ...prev, [field]: { old: prev[field].old, new: e.target.value }}))
+	const inputChangeHandler = (field = 'Authorization' | 'Names', value = '') => {
+		setFormData((prev) => ({
+			...prev,
+			json_settings: {
+				...prev.json_settings,
+				[field]: value
+				// [field]: field === 'Names' ? createSenderNamesObject(value, setFormErrors) : value
+			},
+		}))
 	}
-
+	const selectChangeHandler = (provider) => {
+		setFormData((prev) => ({
+			...prev,
+			default_channel: { ...prev.default_channel, provider },
+		}))
+	}
+	const createInputs = () => {
+		setFormData((prev) => (
+			{
+				...prev,
+				json_settings: {
+					...prev.json_settings,
+					Names: {
+						...prev.json_settings.Names,
+						'': { sender: '' },
+					}
+				}
+			}
+		))
+	}
+	const changeValuesHandler = ({e, index, isSender = false}) => {
+		setFormData((prev) => {
+			const count = Number(isSender)
+			const data = Object.entries(prev.json_settings.Names)
+			
+			data[index][count] = isSender
+				? { sender: e.target.value }
+				: e.target.value
+			
+			return {
+				...prev,
+				json_settings: {
+					...prev.json_settings,
+					Names: Object.fromEntries(data)
+				}
+			}
+		})
+	}
+	
 	return (
 		<div className={cx('form')}>
 			<div className={cx('container')}>
@@ -126,6 +161,7 @@ return
 							onClick={() => chooseProviderHandler(item.provider_name)}
 							img={item.provider_logo}
 							active={nameActiveBtn === item.provider_name}
+							disabled={disabledFields}
 						/>
 					))}
 				</div>
@@ -137,10 +173,11 @@ return
 				<ErrorField className={cx('form__content')} condition={Boolean(formErrors.keyAuth)}>
 					<Input
 						className={cx('form__content')}
-						value={formData.keyAuth.new}
-						onChange={(e) => changeHandler(e, 'keyAuth')}
+						value={formData.json_settings.Authorization}
+						onChange={(e) => inputChangeHandler('Authorization', e.target.value)}
 						placeholder='Введите ключ доступа:'
 						type='password'
+						disabled={disabledFields}
 					/>
 				</ErrorField>
 				<Notifi text='Ключ авторизации'>
@@ -149,11 +186,11 @@ return
 			</div>
 			<div className={cx('container')}>
 				<ErrorField className={cx('form__content')} condition={Boolean(formErrors.nameSender)}>
-					<Input
-						className={cx('form__content')}
-						value={formData.nameSender.new}
-						onChange={(e) => changeHandler(e, 'nameSender')}
-						placeholder='Имена отправителе:'
+					<StackInputs
+						data={formData.json_settings.Names}
+						setData={changeValuesHandler}
+						createInputs={createInputs}
+						disabled={disabledFields}
 					/>
 				</ErrorField>
 				<Notifi text='Имена отправителей'>
@@ -165,8 +202,9 @@ return
 					<Select
 						className={cx('form__content')}
 						data={channelsData}
-						activeOption={{ channel_type: formData.channel_type.new }}
-						onChange={(e) => changeHandler(e, 'channel_type')}
+						activeOption={{ channel_type: formData.default_channel.channel_type }}
+						setData={(value) => selectChangeHandler(value)}
+						disabled={disabledFields}
 					/>
 				</ErrorField>
 				<Notifi text='Канал связи по умолчанию'>
@@ -176,8 +214,8 @@ return
 			<div className={cx('container')}>
 				<div className={cx('form__content')}>
 						<div className={cx('form__buttons')}>
-							<button className={cx('form__buttons__button')} onClick={saveFormHandler}>Сохранить</button>
-							<button className={cx('form__buttons__button')} onClick={editFormHandler}>Изменить</button>
+							<button className={cx('form__buttons__button')} onClick={saveFormHandler} disabled={disabledFields}>Сохранить</button>
+							<button className={cx('form__buttons__button')} onClick={editFormHandler} disabled={!disabledFields}>Изменить</button>
 						</div>
 					</div>
 			</div>
