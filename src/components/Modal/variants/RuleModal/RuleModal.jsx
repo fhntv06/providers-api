@@ -19,7 +19,7 @@ const
   dataSelectChanel = [{ id: 0, name: 'SMS' },{ id: 1, name: 'Watsapp' },]
 
 export const RuleModal = ({ settings }) => {
-	const { account, provider } = useSelector((state) => state.accountData)
+	const { data: { account, provider } } = useSelector((state) => state.accountData)
 
   const [valuePhrase, setValuePhrase] = useState('')
   const [valueNumber, setValueNumber] = useState('')

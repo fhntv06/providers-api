@@ -9,7 +9,7 @@ import {useSelector} from "react-redux";
 const cx = classNames.bind(styles)
 
 export const AccessModal = ({ settings, closeModalHandler }) => {
-    const { account, provider } = useSelector((state) => state.accountData)
+    const { data: { account, provider } } = useSelector((state) => state.accountData)
     const { updateHandler } = useUpdateDataApp()
 
   const deleteData = () => {
