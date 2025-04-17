@@ -51,7 +51,7 @@ export const Table = ({ data }) => {
 					<Notifi text='Правила рассылок'>
 						<h4>Правила рассылок</h4>
 					</Notifi>
-					<button className={cx('table__add-func')} onClick={addRuleHandler} disabled={Boolean(provider)}>
+					<button className={cx('table__add-func')} onClick={addRuleHandler} disabled={Boolean(!provider)}>
 						<h4>Добавить правило</h4>
 						<Icon name='add' />
 					</button>
