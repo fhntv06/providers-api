@@ -1,1 +1,1 @@
-export * from './sliceChannelsData'
+export { setChannelsData, channelsDataReducer } from './sliceChannelsData'

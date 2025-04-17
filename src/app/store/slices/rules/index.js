@@ -1,1 +1,1 @@
-export * from './sliceRulesData'
+export { rulesDataReducer, setRulesData } from './sliceRulesData'

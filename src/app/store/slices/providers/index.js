@@ -1,1 +1,1 @@
-export * from './sliceProvidersData'
+export { providersDataReducer, setProvidersData } from './sliceProvidersData'

@@ -1,1 +1,1 @@
-export * from './sliceAccountData'
+export { accountDataReducer, setAccountData } from './sliceAccountData'
