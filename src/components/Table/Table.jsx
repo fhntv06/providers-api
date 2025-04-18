@@ -2,7 +2,7 @@ import { useContext } from 'react'
 import { useSelector } from 'react-redux'
 import classNames from 'classnames/bind'
 
-import { Icon, Notifi } from '../'
+import { Icon, Notify } from '../'
 import { ModalContext } from '../../app/contexts'
 
 import styles from './Table.module.scss'
@@ -48,9 +48,9 @@ export const Table = ({ data }) => {
 	return (
 			<>
 				<div className={cx('table__funcs')}>
-					<Notifi text='Правила рассылок'>
+					<Notify text='Правила рассылок'>
 						<h4>Правила рассылок</h4>
-					</Notifi>
+					</Notify>
 					<button className={cx('table__add-func')} onClick={addRuleHandler} disabled={Boolean(!provider)}>
 						<h4>Добавить правило</h4>
 						<Icon name='add' />

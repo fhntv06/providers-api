@@ -2,7 +2,7 @@ import {useEffect, useState} from "react"
 import classNames from "classnames/bind"
 import { useSelector } from "react-redux"
 import { patchEditRuleByAccount, getRuleById } from "../../../../app/api"
-import { Notifi, Input, Select, Checkbox, Button, LoaderSpinner } from "../../../"
+import { Notify, Input, Select, Checkbox, Button, LoaderSpinner } from "../../../"
 
 import styles from './EditModal.module.scss'
 
@@ -61,9 +61,9 @@ export const EditModal = ({ settings }) => {
   return (
     <div className={cx('modal-edit')}>
       <div className={cx('modal-edit__header')}>
-        <Notifi text={settings.title}>
+        <Notify text={settings.title}>
           <h4>{settings.title}</h4>
-        </Notifi>
+        </Notify>
       </div>
       <hr/>
       <div className={cx('modal-edit__content')}>

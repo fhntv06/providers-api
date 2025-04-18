@@ -2,7 +2,7 @@ import { useState } from "react"
 import classNames from "classnames/bind"
 import { useSelector } from "react-redux"
 
-import { Notifi, Input, Select, Checkbox, Button } from "../../../"
+import { Notify, Input, Select, Checkbox, Button } from "../../../"
 
 import styles from './Rule.module.scss'
 import { postAddRuleByAccount } from "../../../../app/api/account"
@@ -50,9 +50,9 @@ export const RuleModal = ({ settings }) => {
   return (
     <div className={cx('modal-rule')}>
       <div className={cx('modal-rule__header')}>
-        <Notifi text='Новое правило рассылки'>
+        <Notify text='Новое правило рассылки'>
           <h4>{settings.title}</h4>
-        </Notifi>
+        </Notify>
       </div>
       <hr/>
       <div className={cx('modal-rule__content')}>

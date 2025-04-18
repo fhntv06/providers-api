@@ -4,9 +4,9 @@ import styles from './Icon.module.scss'
 const cx = classNames.bind(styles)
 
 export const Icon = ({
-    className,
-    name,
-    size = 'medium'
+  className,
+  name,
+  size = 'medium'
 }) => {
   return (
     <span className={cx('icon', className)}>

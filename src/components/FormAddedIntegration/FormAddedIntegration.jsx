@@ -2,13 +2,12 @@ import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import classNames from 'classnames/bind'
 
-import styles from './FormAddedIntegration.module.scss'
-
-import { Notifi, Input, Select, Button, ErrorField } from '../'
 import { postNewIntegration } from '../../app/api'
 import { setAccountData } from '../../app/store/slices'
 import { useUpdateDataApp } from '../../hooks'
-import { StackInputs } from "../StackInputs";
+import { Notify, Input, Select, Button, ErrorField, StackInputs } from '../'
+
+import styles from './FormAddedIntegration.module.scss'
 
 const cx = classNames.bind(styles)
 
@@ -154,20 +153,22 @@ export const FormAddedIntegration = () => {
 		<div className={cx('form')}>
 			<div className={cx('container')}>
 				<div className={cx('form__content')}>
-					{providersData.map((item) => (
-						<Button
-							key={item.id}
-							text={item.provider_name}
-							onClick={() => chooseProviderHandler(item.provider_name)}
-							img={item.provider_logo}
-							active={nameActiveBtn === item.provider_name}
-							disabled={disabledFields}
-						/>
-					))}
+				{providersData.map((item) => (
+					<Button
+						key={item.id}
+						text={item.provider_name}
+						onClick={() => chooseProviderHandler(item.provider_name)}
+						img={item.provider_logo}
+						active={nameActiveBtn === item.provider_name}
+						disabled={disabledFields}
+					/>
+				))}
 				</div>
-				<Notifi text='Подключения'>
-					<h2>Подключения</h2>
-				</Notifi>
+				<div className={cx('form__notify')}>
+					<Notify text='Подключения'>
+						<h2>Подключения</h2>
+					</Notify>
+				</div>
 			</div>
 			<div className={cx('container')}>
 				<ErrorField className={cx('form__content')} condition={Boolean(formErrors.keyAuth)}>
@@ -180,9 +181,9 @@ export const FormAddedIntegration = () => {
 						disabled={disabledFields}
 					/>
 				</ErrorField>
-				<Notifi text='Ключ авторизации'>
+				<Notify text='Ключ авторизации'>
 					<h3>Ключ авторизации</h3>
-				</Notifi>
+				</Notify>
 			</div>
 			<div className={cx('container')}>
 				<ErrorField className={cx('form__content')} condition={Boolean(formErrors.nameSender)}>
@@ -193,9 +194,9 @@ export const FormAddedIntegration = () => {
 						disabled={disabledFields}
 					/>
 				</ErrorField>
-				<Notifi text='Имена отправителей'>
+				<Notify text='Имена отправителей'>
 					<h3>Имена отправителей</h3>
-				</Notifi>
+				</Notify>
 			</div>
 			<div className={cx('container')}>
 				<ErrorField className={cx('form__content')} condition={Boolean(formErrors.channel_type)}>
@@ -207,9 +208,9 @@ export const FormAddedIntegration = () => {
 						disabled={disabledFields}
 					/>
 				</ErrorField>
-				<Notifi text='Канал связи по умолчанию'>
+				<Notify text='Канал связи по умолчанию'>
 					<h3>Канал связи по умолчанию</h3>
-				</Notifi>
+				</Notify>
 			</div>
 			<div className={cx('container')}>
 				<div className={cx('form__content')}>
