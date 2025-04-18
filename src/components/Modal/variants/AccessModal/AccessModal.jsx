@@ -28,14 +28,14 @@ export const AccessModal = ({ settings, closeModalHandler }) => {
   }
 
   return (
-    <div className={cx('modal-access')}>
-      <div className={cx('modal-access__header')}>
+    <div className={cx('modal-wrapper')}>
+      <div className={cx('modal-wrapper__header')}>
         <h2>{settings.title}</h2>
       </div>
       <hr/>
-      <div className={cx('modal-access__content')}>
-        <Button className={cx('modal-access__button')} text='Да' onClick={deleteData} type='blue' />
-        <Button className={cx('modal-access__button')} text='Нет' onClick={closeModal} type='blue' />
+      <div className={cx('modal-wrapper__content')}>
+        <Button className={cx('modal-wrapper__button')} text='Да' onClick={deleteData} type='blue' />
+        <Button className={cx('modal-wrapper__button')} text='Нет' onClick={closeModal} type='blue' />
       </div>
     </div>
   )

@@ -59,19 +59,19 @@ export const EditModal = ({ settings }) => {
   }, [])
 
   return (
-    <div className={cx('modal-edit')}>
-      <div className={cx('modal-edit__header')}>
+    <div className={cx('modal-wrapper')}>
+      <div className={cx('modal-wrapper__header')}>
         <Notify text={settings.title}>
           <h4>{settings.title}</h4>
         </Notify>
       </div>
       <hr/>
-      <div className={cx('modal-edit__content')}>
+      <div className={cx('modal-wrapper__content')}>
         {!loading ? (
           <>
-            <div className={cx('modal-edit__content__container')}>
+            <div className={cx('modal-wrapper__content__container')}>
               <h4 className={cx('modal-edit__content__heading')}>Сообщение содержит:</h4>
-              <div className={cx('modal-edit__content__inner')}>
+              <div className={cx('modal-wrapper__content__inner')}>
                 <Input
                   value={valuePhrase}
                   onChange={(e) => setValuePhrase(e.currentTarget.value)}
@@ -80,9 +80,9 @@ export const EditModal = ({ settings }) => {
                 <p>И</p>
               </div>
             </div>
-            <div className={cx('modal-edit__content__container')}>
+            <div className={cx('modal-wrapper__content__container')}>
               <h4 className={cx('modal-edit__content__heading')}>Количество символов:</h4>
-              <div className={cx('modal-edit__content__inner')}>
+              <div className={cx('modal-wrapper__content__inner')}>
                 <Select
                   className={cx('modal-edit__select')}
                   data={dataSelectNumbers}
@@ -97,23 +97,23 @@ export const EditModal = ({ settings }) => {
                 <p>ТО</p>
               </div>
             </div>
-            <div className={cx('modal-edit__content__container')}>
+            <div className={cx('modal-wrapper__content__container')}>
               <h4 className={cx('modal-edit__content__heading')}>Канал связи:</h4>
-              <div className={cx('modal-edit__content__inner')}>
+              <div className={cx('modal-wrapper__content__inner')}>
                 <Select
-                  className={cx('modal-edit__select')}
+                  className={cx('modal-wrapper__select')}
                   data={channelsData}
                   activeOption={channel}
                   setData={setValueSelectChannel}
                 />
               </div>
             </div>
-            <div className={cx('modal-edit__content__container')}>
+            <div className={cx('modal-wrapper__content__container')}>
               <Checkbox checked={valueRegisterPhrase} onChange={setRegisterPhrase} />
               <p>Учитывать регистр фразы</p>
             </div>
             <Button
-              className={cx('modal-edit__button')}
+              className={cx('modal-wrapper__button')}
               text='Сохранить'
               onClick={submitHandler}
               type='blue'
