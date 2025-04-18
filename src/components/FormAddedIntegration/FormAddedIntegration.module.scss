@@ -8,9 +8,18 @@
 }
 .form__content {
   display: flex;
-  column-gap: $offset24;
+  flex: 5;
+  gap: $offset24;
   justify-content: space-between;
-  width: 600px;
+
+  @media (max-width: 735px) {
+    flex-direction: column;
+  }
+}
+.form__notify {
+  flex: 7;
+  max-width: 400px;
+  width: 100%;
 }
 .form__buttons {
   display: flex;
@@ -57,11 +66,12 @@
   flex-direction: row-reverse;
   justify-content: space-between;
   column-gap: calc($offset16 * 4);
-}
 
-.connections__buttons {
-  display: flex;
-  justify-content: space-between;
-  column-gap: calc($offset16 * 4);
-  width: 600px;
+  @media (max-width: 1280px) {
+    flex-direction: column-reverse;
+    row-gap: $offset24;
+  }
+  @media (max-width: 735px) {
+    row-gap: $offset16;
+  }
 }

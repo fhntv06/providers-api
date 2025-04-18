@@ -3,11 +3,17 @@
 .table {
   display: flex;
   flex-direction: column;
+  overflow-x: scroll;
 }
 .table__funcs {
   display: flex;
   justify-content: space-between;
   margin-bottom: $offset24;
+
+  @media (max-width: 1080px) {
+    flex-wrap: wrap;
+    row-gap: $offset24;
+  }
 }
 .table__add-func {
   display: flex;
@@ -20,14 +26,17 @@
   background-color: $dark-gray;
   border-radius: 16px 16px 0 0;
 
-  .rule,
-  .chanel,
-  .funcs {
+  .rule {
     text-align: center;
   }
 
   p {
     color: $white;
+  }
+}
+.table__header, .table__body {
+  @media (max-width: 1080px) {
+    min-width: 735px;
   }
 }
 .table__body {
@@ -37,6 +46,8 @@
 .table__row {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  column-gap: $offset24;
   width: 100%;
   padding: $offset12 $offset24;
 
@@ -46,15 +57,27 @@
 
   .rule {
     flex: 8;
+
+    @media (max-width: 1080px) {
+      flex: 6;
+    }
   }
   .channel_type {
-    flex: 3;
+    flex: 2;
     text-align: center;
+
+    @media (max-width: 1600px) {
+      flex: 3;
+    }
   }
   .funcs {
-    flex: 1;
+    flex: 2;
     display: flex;
     justify-content: center;
     column-gap: $offset16;
+  }
+
+  @media (max-width: 1600px) {
+    flex: 3;
   }
 }

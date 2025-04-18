@@ -6,6 +6,14 @@
   row-gap: calc($offset24 * 2);
   max-width: 70%;
   margin: 0 auto;
+
+  @media (max-width: 1080px) {
+    max-width: 100%;
+    margin: 0 calc($offset24 * 2);
+  }
+  @media (max-width: 375px) {
+    margin: 0 $offset24;
+  }
 }
 .header {
   display: flex;

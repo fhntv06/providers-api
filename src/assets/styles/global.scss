@@ -24,8 +24,16 @@ code {
 }
 #root {
   min-height: 100vh;
-  padding: 128px 0;
+  padding: calc($offset24 * 5) 0;
   background-color: whitesmoke;
+  overflow-x: hidden;
+
+  @media (max-width: 735px) {
+    padding: calc($offset24 * 2) 0;
+  }
+  @media (max-width: 375px) {
+    padding: $offset24 0;
+  }
 }
 h2, .h2 {
   font-size: $font-h2;
@@ -51,15 +59,21 @@ p, .p {
 }
 button {
   outline: none;
-  background: none;
+  background-color: $extra-light-gray;
   border: none;
   cursor: pointer;
+  border-radius: 20px;
+  padding: 10px;
+
+  &:hover {
+    box-shadow: 0 0 4px 0 #5A5A5A;
+  }
 
   &:disabled {
-    background-color: $extra-light-gray;
+    background-color: $light-gray;
     pointer-events: none;
     cursor: not-allowed;
-    color: $light-gray;
+    color: $dark-gray;
 
     h4 {
       color: #75757596;

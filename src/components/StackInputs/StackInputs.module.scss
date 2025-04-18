@@ -16,7 +16,12 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  column-gap: $offset18;
+  gap: $offset24;
+
+  @media (max-width: 735px) {
+    flex-direction: column;
+    gap: $offset16;
+  }
 }
 .stack-inputs__add-func {
   display: flex;

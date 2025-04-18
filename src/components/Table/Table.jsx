@@ -60,7 +60,7 @@ export const Table = ({ data }) => {
 					<div className={cx('table__header')}>
 						<div className={cx('table__row')}>
 							<p className={cx('rule')}>Правило</p>
-							<p className={cx('chanel')}>Канал связи</p>
+							<p className={cx('channel_type')}>Канал связи</p>
 							<p className={cx('funcs')}>Действие</p>
 						</div>
 					</div>

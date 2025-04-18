@@ -166,7 +166,7 @@ export const FormAddedIntegration = () => {
 				</div>
 				<div className={cx('form__notify')}>
 					<Notify text='Подключения'>
-						<h2>Подключения</h2>
+						<h3>Подключения</h3>
 					</Notify>
 				</div>
 			</div>
@@ -181,9 +181,11 @@ export const FormAddedIntegration = () => {
 						disabled={disabledFields}
 					/>
 				</ErrorField>
-				<Notify text='Ключ авторизации'>
-					<h3>Ключ авторизации</h3>
-				</Notify>
+				<div className={cx('form__notify')}>
+					<Notify text='Ключ авторизации'>
+						<h3>Ключ авторизации</h3>
+					</Notify>
+				</div>
 			</div>
 			<div className={cx('container')}>
 				<ErrorField className={cx('form__content')} condition={Boolean(formErrors.nameSender)}>
@@ -194,9 +196,11 @@ export const FormAddedIntegration = () => {
 						disabled={disabledFields}
 					/>
 				</ErrorField>
-				<Notify text='Имена отправителей'>
-					<h3>Имена отправителей</h3>
-				</Notify>
+				<div className={cx('form__notify')}>
+					<Notify text='Имена отправителей'>
+						<h3>Имена отправителей</h3>
+					</Notify>
+				</div>
 			</div>
 			<div className={cx('container')}>
 				<ErrorField className={cx('form__content')} condition={Boolean(formErrors.channel_type)}>
@@ -208,9 +212,11 @@ export const FormAddedIntegration = () => {
 						disabled={disabledFields}
 					/>
 				</ErrorField>
-				<Notify text='Канал связи по умолчанию'>
-					<h3>Канал связи по умолчанию</h3>
-				</Notify>
+				<div className={cx('form__notify')}>
+					<Notify text='Канал связи по умолчанию'>
+						<h3>Канал связи по умолчанию</h3>
+					</Notify>
+				</div>
 			</div>
 			<div className={cx('container')}>
 				<div className={cx('form__content')}>
