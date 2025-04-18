@@ -16,13 +16,40 @@
 .modal-wrapper__header,
 .modal-wrapper__content {
   padding: calc($offset24 * 4) calc($offset24 * 3);
+
+  @media (max-width: 1600px) {
+    padding: calc($offset24 * 2);
+  }
+  @media (max-width: 1080px) {
+    padding: $offset24;
+  }
 }
 .modal-wrapper__content__container {
   display: flex;
-  column-gap: 50px;
+  gap: calc($offset24 * 2);
+
+  &__checkbox {
+    display: flex;
+    column-gap: $offset24;
+
+    @media (max-width: 1600px) {
+      column-gap: $offset18;
+    }
+    @media (max-width: 1080px) {
+      column-gap: $offset16;
+    }
+  }
 
   h4 {
     min-width: 300px;
+  }
+
+  @media (max-width: 1600px) {
+    gap: calc($offset18 * 2);
+  }
+  @media (max-width: 1080px) {
+    flex-direction: column;
+    gap: $offset16;
   }
 }
 .modal-wrapper__content__inner {
@@ -30,10 +57,20 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  column-gap: 25px;
+  gap: $offset24;
+
+  @media (max-width: 1600px) {
+    flex-wrap: wrap;
+    gap: $offset12;
+  }
 }
 .modal-wrapper__select {
   min-width: 250px;
+
+  @media (max-width: 1600px) {
+    min-width: 100%;
+    width: 100%;
+  }
 }
 .modal-wrapper__button {
   &:hover {

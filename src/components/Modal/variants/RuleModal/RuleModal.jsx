@@ -78,8 +78,10 @@ export const RuleModal = ({ settings }) => {
           </div>
         </div>
         <div className={cx('modal-wrapper__content__container')}>
-          <Checkbox onChange={setRegisterPhrase} />
-          <p>Учитывать регистр фразы</p>
+          <div className={cx('modal-wrapper__content__container__checkbox')}>
+            <Checkbox onChange={setRegisterPhrase} />
+            <p>Учитывать регистр фразы</p>
+          </div>
         </div>
         <Button className={cx('modal-wrapper__button')} text='Сохранить' onClick={submitHandler} type='blue' />
       </div>

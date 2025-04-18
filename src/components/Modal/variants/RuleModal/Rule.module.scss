@@ -1,9 +1,2 @@
 @import '../../../../assets/styles/basic';
 @import '../styles/Modal_common.module';
-
-.modal-rule__content {
-  display: flex;
-  flex-direction: column;
-  row-gap: calc($offset24 * 2);
-}
-
