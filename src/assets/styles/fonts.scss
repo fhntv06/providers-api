@@ -1,5 +1,5 @@
 // size heading
-$font-h2: 40px;
-$font-h3: calc(20px + 12 * ((100vw - 375px) / (1920 - 375)));
-$font-h4: 24px;
-$font-p: 24px;
+$font-h2: calc(32px + (40 - 32) * ((100vw - 375px) / (1920 - 375)));
+$font-h3: calc(20px + (32 - 20) * ((100vw - 375px) / (1920 - 375)));
+$font-h4: calc(16px + (24 - 16) * ((100vw - 375px) / (1920 - 375)));
+$font-p: calc(16px + (24 - 16) * ((100vw - 375px) / (1920 - 375)));
