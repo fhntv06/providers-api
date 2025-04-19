@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import classNames from 'classnames/bind'
 
-import { postNewIntegration } from '../../app/api'
+import { postNewIntegration, patchIntegration } from '../../app/api'
 import { setAccountData } from '../../app/store/slices'
+import { checkErrorEmptyFields, checkMutationFields } from '../../app/utils/helpers'
 import { useUpdateDataApp } from '../../hooks'
 import { Notify, Input, Select, Button, ErrorField, StackInputs } from '../'
 
@@ -11,49 +12,21 @@ import styles from './FormAddedIntegration.module.scss'
 
 const cx = classNames.bind(styles)
 
-const checkErrorEmptyFields = (formData, setFormErrors) => {
-	const emptyFields = Object.entries(formData).filter((field) => !field[1].new)
-	const fieldEmpty = emptyFields.reduce((result, [key, value]) => ({ ...result, [key]: value }), {})
-
-	setFormErrors(fieldEmpty)
-	
-	return Boolean(fieldEmpty.length)
-}
-const checkMutationFields = (defaultData, currentData) => {
-	const changedFields = {}
-	
-	for (const key in defaultData) {
-		if (!Object.prototype.hasOwnProperty.call(defaultData, key)) continue
-		
-		const defaultValue = defaultData[key]
-		const currentValue = currentData[key]
-		
-		const bothAreObjects =
-			typeof defaultValue === 'object' &&
-			typeof currentValue === 'object' &&
-			defaultValue !== null &&
-			currentValue !== null
-		
-		if (bothAreObjects) {
-			const nestedChanges = checkMutationFields(defaultValue, currentValue)
-			
-			if (Object.keys(nestedChanges).length > 0) {
-				changedFields[key] = nestedChanges
-			}
-		} else {
-			if (defaultValue !== currentValue) {
-				changedFields[key] = currentValue
-			}
-		}
-	}
-	
-	return changedFields
-}
-
 export const FormAddedIntegration = () => {
 	const { data: accountData } = useSelector((state) => state.accountData)
-	const [formData, setFormData] = useState(accountData)
-	const [formErrors, setFormErrors] = useState({keyAuth: '', nameSender: '', channel_type: ''})
+	const [formData, setFormData] = useState({
+		json_settings: {
+			Authorization: accountData.json_settings.Authorization,
+			Names: accountData.json_settings.Names
+		},
+		default_channel: {
+			channel_type: accountData.default_channel.channel_type
+		},
+	})
+	const [formErrors, setFormErrors] = useState({
+		Authorization: accountData.json_settings.Authorization,
+		Names: accountData.json_settings.Names
+	})
 	// если provider при загрузке приложения нет
 	// то это значит что интеграций ранее не было
 	const { data: providersData } = useSelector((state) => state.providersData)
@@ -63,32 +36,43 @@ export const FormAddedIntegration = () => {
 	const dispatch = useDispatch()
 	const { updateHandler } = useUpdateDataApp()
 
-	// при создании интеграции все поля («Ключ авторизации»,
-	// «Имена отправителей» и «Канал связи по умолчанию») должны быть заполнены
 
-	console.log({ formData })
-	
 	const saveFormHandler = () => {
-		const isError = checkErrorEmptyFields(formData, setFormErrors)
+		const isError = checkErrorEmptyFields(formErrors)
 		if (isError) return
 		
 		setDisabledFields(true)
-		// setFormData((prev) => ({...prev, json_settings: { Names: dataInputs }}))
-		
 		// сравнение старого и нового значения
 		const data = checkMutationFields(accountData, formData)
 		
-		console.log({submitData: data, accountData, formData})
-		
-		// добавить patch запрос
-		postNewIntegration(data)
-			.then(({ data }) => {
-				console.log('Post new integration: ', data)
-				updateHandler()
-			})
-			.catch((err) => {
-				new Error('Error creating new integration: ' + err)
-			})
+		console.log(
+			{
+				submitData: data,
+				defaultData: accountData,
+				formData
+			}
+		)
+
+		if (accountData.provider) {
+			// добавить patch запрос
+			patchIntegration(accountData.account, accountData.provider, data)
+				.then(({ data }) => {
+					console.log('Patch integration: ', data)
+					updateHandler()
+				})
+				.catch((err) => {
+					new Error('Error update integration: ' + err)
+				})
+		} else {
+			postNewIntegration(data)
+				.then(({ data }) => {
+					console.log('Post new integration: ', data)
+					updateHandler()
+				})
+				.catch((err) => {
+					new Error('Error creating new integration: ' + err)
+				})
+		}
 	}
 	const editFormHandler = () => {
 		setDisabledFields(false)
@@ -100,20 +84,31 @@ export const FormAddedIntegration = () => {
 		
 		dispatch(setAccountData({ ...accountData, provider }))
 	}
-	const inputChangeHandler = (field = 'Authorization' | 'Names', value = '') => {
-		setFormData((prev) => ({
-			...prev,
-			json_settings: {
-				...prev.json_settings,
-				[field]: value
-				// [field]: field === 'Names' ? createSenderNamesObject(value, setFormErrors) : value
-			},
-		}))
+	const inputChangeAuthorizationHandler = (e) => {
+		setFormData((prev) => {
+			const data = {
+				...prev,
+				json_settings: {
+					...prev.json_settings,
+					Authorization: e.target.value
+				},
+			}
+
+			setFormErrors((prev) => ({
+				...prev,
+				Authorization: e.target.value
+			}))
+
+			return data
+		})
 	}
 	const selectChangeHandler = (provider) => {
 		setFormData((prev) => ({
 			...prev,
-			default_channel: { ...prev.default_channel, provider },
+			default_channel: {
+				...prev.default_channel,
+				provider
+			}
 		}))
 	}
 	const createInputs = () => {
@@ -133,19 +128,28 @@ export const FormAddedIntegration = () => {
 	const changeValuesHandler = ({e, index, isSender = false}) => {
 		setFormData((prev) => {
 			const count = Number(isSender)
-			const data = Object.entries(prev.json_settings.Names)
+			let data = Object.entries(prev.json_settings.Names)
 			
 			data[index][count] = isSender
 				? { sender: e.target.value }
 				: e.target.value
 			
-			return {
+			const newNames = Object.fromEntries(data)
+
+			data = {
 				...prev,
 				json_settings: {
 					...prev.json_settings,
-					Names: Object.fromEntries(data)
+					Names: newNames
 				}
 			}
+
+			setFormErrors((prev) => ({
+				...prev,
+				Names: newNames
+			}))
+
+			return data
 		})
 	}
 	
@@ -171,11 +175,14 @@ export const FormAddedIntegration = () => {
 				</div>
 			</div>
 			<div className={cx('container')}>
-				<ErrorField className={cx('form__content')} condition={Boolean(formErrors.keyAuth)}>
+				<ErrorField
+					className={cx('form__content')}
+					condition={!Boolean(formErrors.Authorization)}
+				>
 					<Input
 						className={cx('form__content')}
 						value={formData.json_settings.Authorization}
-						onChange={(e) => inputChangeHandler('Authorization', e.target.value)}
+						onChange={inputChangeAuthorizationHandler}
 						placeholder='Введите ключ доступа:'
 						type='password'
 						disabled={disabledFields}
@@ -188,7 +195,13 @@ export const FormAddedIntegration = () => {
 				</div>
 			</div>
 			<div className={cx('container')}>
-				<ErrorField className={cx('form__content')} condition={Boolean(formErrors.nameSender)}>
+				<ErrorField
+					className={cx('form__content')}
+					condition={
+						Boolean(Object.keys(formErrors.Names).length === 1) && 
+						Boolean(formErrors.Names.hasOwnProperty(''))
+					}
+				>
 					<StackInputs
 						data={formData.json_settings.Names}
 						setData={changeValuesHandler}

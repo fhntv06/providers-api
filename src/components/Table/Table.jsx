@@ -5,32 +5,11 @@ import classNames from 'classnames/bind'
 import { Icon, Notify } from '../'
 import { ModalContext } from '../../app/contexts'
 
+import { formingRuleTitle } from '../../app/utils/helpers'
+
 import styles from './Table.module.scss'
 
 const cx = classNames.bind(styles)
-
-const formingRuleTitle = ({ keyword, condition, message_len }) => {
-	let signCondition = ''
-	
-	switch (condition) {
-		case 'Меньше или равно' :
-			signCondition = '<='
-			break
-		case 'Больше или равно':
-			signCondition = '>='
-			break
-		case 'Строго больше':
-			signCondition = '>'
-			break
-		default:
-			signCondition = '<'
-			break
-	}
-	
-	return (
-		`Содержит сообщение "${keyword}" и Кол-во символов ${signCondition} ${message_len}`
-	)
-}
 
 export const Table = ({ data }) => {
 	const { data: { provider } } = useSelector((state) => state.accountData)
