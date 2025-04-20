@@ -28,7 +28,7 @@ export const Data = () => {
   // username, password это временные данные, нужные для получения токена,
   // изменить позже на query параметры с главной страницы,
   // которые будут записаны в store аккаунта
-  const initGetData = () => postToken({ username: 'student', password: 'ytrewq123' })
+  const initGetData = () => postToken({ username: '545', password: 'ownsecret' })
     .then(({ data }) => {
       setSessionStorage('tokenData', data)
       // return

@@ -3,6 +3,6 @@ import { fetchWithAuth } from '../token'
 
 export const getProviders = () => (
   fetchWithAuth(
-    (options) => (get('models/providers/'), options)
+    (options) => (get('models/providers/', options))
   )
 )

@@ -1,13 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit'
 
 const initialState = {
-  data: [
-    {
-      id: 1,
-      provider_logo: "https://yourmailings.giliazev.ru/media/sigmasms_logo_d2XLuah.jpeg",
-      provider_name: "SigmaSMS",
-    }
-  ]
+  data: []
 }
 
 const sliceProvidersData = createSlice({

@@ -1,13 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit'
 
 const initialState = {
-  data: [
-    {
-      id: 1,
-      channel_type: "SMS",
-    }
-  ]
-
+  data: []
 }
 
 const sliceChannelsData = createSlice({
