@@ -1,12 +1,12 @@
-export const getStorage = (name = 'token') => {
+export const getLocalStorage = (name = 'token') => {
     const value = localStorage.getItem(name)
     return (value && value !== 'undefined') ? value : ''
 }
 
-export const setStorage = (name = 'token', value) => {
+export const setLocalStorage = (name = 'token', value) => {
     localStorage.setItem(name, value)
 }
 
-export const removeStorage = (name = 'token') => {
+export const removeLocalStorage = (name = 'token') => {
     localStorage.removeItem(name)
 }

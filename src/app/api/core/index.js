@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-import { getStorage } from '../../utils/localStorage'
+import { getLocalStorage } from '../../utils'
 
 const url = `${process.env.REACT_APP_HOST}`
 
@@ -9,7 +9,7 @@ const headers = {
 }
 
 const getHeaders = () => {
-  const token = getStorage('token')
+  const token = getLocalStorage('token')
 
   if (token) {
     headers['Authorization'] = `Bearer ${token}`
