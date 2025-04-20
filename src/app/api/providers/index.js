@@ -1,3 +1,8 @@
 import { get } from '../core'
+import { fetchWithAuth } from '../token'
 
-export const getProviders = () => get('models/providers/')
+export const getProviders = () => (
+  fetchWithAuth(
+    (options) => (get('models/providers/'), options)
+  )
+)

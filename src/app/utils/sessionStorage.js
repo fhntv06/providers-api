@@ -4,7 +4,12 @@ export const getSessionStorage = (name = 'token') => {
 }
 
 export const setSessionStorage = (name = 'token', value) => {
-    sessionStorage.setItem(name, value)
+    sessionStorage.setItem(
+        name,
+        typeof value === 'object'
+            ? JSON.stringify(value)
+            : value
+    )
 }
 
 export const removeSessionStorage = (name = 'token') => {

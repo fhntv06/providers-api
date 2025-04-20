@@ -1,4 +1,13 @@
 import { get } from '../core'
+import { fetchWithAuth } from '../token'
 
-export const getChannels = () => get('models/channels/')
-export const getChannelsByProvider = (provider) => get(`models/channels-by-provider/${provider}/`)
+export const getChannels = () => (
+  fetchWithAuth(
+    (options) => (get('models/channels/', options))
+  )
+)
+export const getChannelsByProvider = (provider) => (
+  fetchWithAuth(
+    (options) => (get(`models/channels-by-provider/${provider}/`, options))
+  )
+)

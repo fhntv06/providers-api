@@ -10,8 +10,22 @@ import { Provider } from 'react-redux'
 import { ModalProvider } from '../../app/providers'
 import { routes } from '../../app/routes'
 import { store } from '../../app/store'
+import { useEffect } from 'react'
+import { removeSessionStorage } from '../../app/utils'
 
 export const App = () => {
+  useEffect(() => {
+    window.addEventListener('beforeunload', () => {
+      removeSessionStorage('token')
+    })
+
+    return () => {
+      window.removeEventListener('beforeunload', () => {
+        removeSessionStorage('token')
+      })
+    }
+  }, [])
+
     return (
       <Provider store={store}>
         <ModalProvider>

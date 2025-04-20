@@ -4,7 +4,12 @@ export const getLocalStorage = (name = 'token') => {
 }
 
 export const setLocalStorage = (name = 'token', value) => {
-    localStorage.setItem(name, value)
+    localStorage.setItem(
+        name,
+        typeof value === 'object'
+            ? JSON.stringify(value)
+            : value
+    )
 }
 
 export const removeLocalStorage = (name = 'token') => {

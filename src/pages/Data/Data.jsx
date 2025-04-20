@@ -4,7 +4,7 @@ import classNames from 'classnames/bind'
 import { useSelector } from 'react-redux'
 
 import { postToken } from '../../app/api'
-import { setLocalStorage } from '../../app/utils'
+import { setSessionStorage } from '../../app/utils'
 import {
 	FormAddedIntegration,
 	Table,
@@ -30,9 +30,8 @@ export const Data = () => {
   // которые будут записаны в store аккаунта
   const initGetData = () => postToken({ username: 'student', password: 'ytrewq123' })
     .then(({ data }) => {
-      setLocalStorage('token', data.access)
-      setLocalStorage('refresh', data.refresh)
-
+      setSessionStorage('tokenData', data)
+      // return
       updateHandler()
         .then(() => {
           setIsLoading(false)

@@ -33,16 +33,16 @@ export const useUpdateDataApp = () => {
 				new Error('Error in get channels: ' + err)
 			})
 
-		await getProviders()
-			.then(({ data }) => {
-				dispatch(setProvidersData({ data }))
+		// await getProviders()
+		// 	.then(({ data }) => {
+		// 		dispatch(setProvidersData({ data }))
 
-				// if (!accountData.id) dispatch(setAccountData( { ...accountData, id: 'w626034' }))
-				// if (!accountData.provider) dispatch(setAccountData( { ...accountData, provider: data[0].provider_name }))
-			})
-			.catch((err) => {
-				new Error('Error in get providers: ' + err)
-			})
+		// 		// if (!accountData.id) dispatch(setAccountData( { ...accountData, id: 'w626034' }))
+		// 		// if (!accountData.provider) dispatch(setAccountData( { ...accountData, provider: data[0].provider_name }))
+		// 	})
+		// 	.catch((err) => {
+		// 		new Error('Error in get providers: ' + err)
+		// 	})
 
 		await getRulesByAccount(account, provider)
 			.then(({ data }) => {

@@ -1,35 +1,19 @@
 import axios from 'axios'
 
-import { getLocalStorage } from '../../utils'
-
 const url = `${process.env.REACT_APP_HOST}`
 
-const headers = {
-  'Content-Type': 'application/json',
-}
-
-const getHeaders = () => {
-  const token = getLocalStorage('token')
-
-  if (token) {
-    headers['Authorization'] = `Bearer ${token}`
-  }
-
-  return headers
-}
-
-export const get = async (handle) => (
-  axios.get(`${url}/${handle}`,{ headers: { ...getHeaders() }})
+export const get = async (handle, options) => (
+  axios.get(`${url}/${handle}`, options)
 )
-export const post = async (handle, data = {}) => (
-  axios.post(`${url}/${handle}`, data, {headers: {...getHeaders()}})
+export const post = async (handle, data = {}, options) => (
+  axios.post(`${url}/${handle}`, data, options)
 )
-export const put = async (handle, data = {}) => (
-  axios.put(`${url}/${handle}`, data, { headers: { ...getHeaders()}})
+export const put = async (handle, data = {}, options) => (
+  axios.put(`${url}/${handle}`, data, options)
 )
-export const patch = async (handle, data = {}) => (
-    axios.patch(`${url}/${handle}`, data, { headers: { ...getHeaders()}})
+export const patch = async (handle, data = {}, options) => (
+  axios.patch(`${url}/${handle}`, data, options)
 )
-export const deleteMethod = async (handle, data = {}) => (
-  axios.delete(`${url}/${handle}`, { data, headers: { ...getHeaders()} })
+export const deleteMethod = async (handle, data = {}, options) => (
+  axios.delete(`${url}/${handle}`, { data, ...options })
 )
