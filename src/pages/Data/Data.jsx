@@ -17,6 +17,7 @@ import {
 
 import styles from './Data.module.scss'
 import {useUpdateDataApp} from "../../hooks";
+import {DraggableList} from "../../components/DraggableList";
 
 const cx = classNames.bind(styles)
 
@@ -34,23 +35,24 @@ export const Data = () => {
         // username, password это временные данные, нужные для получения токена,
         // изменить позже на query параметры с главной страницы,
         // которые будут записаны в store аккаунта
-        postToken({ username: 'student', password: 'ytrewq123' })
-            .then(({ data }) => {
-                console.log('Data token: ', data)
-
-                setStorage('token', data.access)
-
-                updateHandler()
-                    .then(() => {
-                        setIsLoading(false)
-                    })
-                    .catch((err) => {
-                        new Error('Error in get data handler: ' + err)
-                    })
-            })
-            .catch((err) => {
-                console.log('Error in get token: ', err)
-            })
+        // postToken({ username: 'student', password: 'ytrewq123' })
+        //     .then(({ data }) => {
+        //         console.log('Data token: ', data)
+        //
+        //         setStorage('token', data.access)
+        //
+        //         updateHandler()
+        //             .then(() => {
+        //                 setIsLoading(false)
+        //             })
+        //             .catch((err) => {
+        //                 new Error('Error in get data handler: ' + err)
+        //             })
+        //     })
+        //     .catch((err) => {
+        //         console.log('Error in get token: ', err)
+        //     })
+        setIsLoading(false)
     }, [])
 
     return (
@@ -66,6 +68,7 @@ export const Data = () => {
                     <hr/>
                     <footer className={cx('footer')}>
                         <Table data={rulesData} channels={channelsData} />
+                        <DraggableList />
                     </footer>
                 </div>
             )
