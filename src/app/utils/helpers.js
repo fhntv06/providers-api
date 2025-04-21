@@ -25,7 +25,7 @@ export const checkErrorEmptyFields = (formErrors) => (
     switch (typeof value) {
       case 'object':
         return (
-          Boolean(Object.keys(value).length === 1) && 
+          Boolean(Object.keys(value).length === 1) &&
 				  Boolean(value.hasOwnProperty(''))
         )
       default:
@@ -66,3 +66,9 @@ export const checkMutationFields = (defaultData, currentData) => {
 	
 	return changedFields
 }
+export const dataSelectNumbers = [
+  { id: 0, channel_type: 'Меньше или равно' },
+  { id: 1, channel_type: 'Больше или равно' },
+  { id: 3, channel_type: 'Строго больше' },
+  { id: 4, channel_type: 'Строго меньше' },
+]

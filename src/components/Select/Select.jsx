@@ -28,29 +28,26 @@ export const Select = ({
     handleDropdownToggle()
     
     if (setData) {
-      setData(option?.name || option?.channel_type)
+      setData(option?.channel_type)
     }
   }
   
   return (
     <div className={cx('select', className)}>
       <button className={cx('select__header')} onClick={handleDropdownToggle} disabled={disabled}>
-        {<p>{selectedOption?.name || selectedOption?.channel_type}</p>}
+        {<p>{selectedOption?.channel_type}</p>}
         {data.length > 1 && <Icon name={'arrow-down'} className={cx('arrow-icon', {'down': isOpen})}/>}
       </button>
       {data.length > 1 &&
         <ul className={cx('select__list', {'opened': isOpen})}>
           {data.map((item) => (
-            (
-              item?.name !== selectedOption?.name
-              || item?.channel_type !== selectedOption?.channel_type
-            ) && (
+            (item?.channel_type !== selectedOption?.channel_type) && (
               <li
                 key={item.id}
                 className={cx('select__item')}
                 onClick={() => handleOptionSelect(item)}
               >
-                <p>{item?.name || item?.channel_type || item?.channel}</p>
+                <p>{item?.channel_type || item?.channel}</p>
               </li>
             )
           ))}

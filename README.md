@@ -216,7 +216,7 @@ https://yourmailings.giliazev.ru/models/channels-by-provider/SigmaSMS/
     },
     "provider_channel": {
         "provider": "SigmaSMS",
-        "channel": "SMS"
+        "channel_type": "SMS"
     },
     "rank": 100,
     "keyword": "Сериализаторы",

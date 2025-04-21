@@ -7,9 +7,13 @@ export const getDataIntegration = (account, provider) => (
     )
 )
 export const postNewIntegration = (data) => (
-    post('models/account/provider/', data)
+    fetchWithAuth(
+      (options) => post('models/account/provider/', data, options)
+    )
 )
 export const patchIntegration = (account, provider, data) => (
-    patch(`models/${account}/${provider}/`, data)
+  fetchWithAuth(
+  (options) => patch(`models/${account}/${provider}/`, data, options)
+  )
 )
 

@@ -16,12 +16,12 @@ import { removeSessionStorage } from '../../app/utils'
 export const App = () => {
   useEffect(() => {
     window.addEventListener('beforeunload', () => {
-      removeSessionStorage('token')
+      removeSessionStorage('tokenData')
     })
 
     return () => {
       window.removeEventListener('beforeunload', () => {
-        removeSessionStorage('token')
+        removeSessionStorage('tokenData')
       })
     }
   }, [])
