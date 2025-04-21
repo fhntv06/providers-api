@@ -14,7 +14,7 @@ const initialState = {
     default_channel: {
       id: 1,
       provider: '',
-      channel: ''
+      channel_type: ''
     }
   }
 }

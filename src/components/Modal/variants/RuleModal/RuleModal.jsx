@@ -1,23 +1,17 @@
-import { useState } from "react"
-import classNames from "classnames/bind"
-import { useSelector } from "react-redux"
+import { useState } from 'react'
+import classNames from 'classnames/bind'
+import { useSelector } from 'react-redux'
+
+import { postAddRuleByAccount } from '../../../../app/api'
+import { dataSelectNumbers } from '../../../../app/utils'
+
+import { useUpdateDataApp } from '../../../../hooks'
 
 import { Notify, Input, Select, Checkbox, Button } from '../../../'
 
 import styles from './Rule.module.scss'
-import { postAddRuleByAccount } from '../../../../app/api/account'
-import { useUpdateDataApp } from '../../../../hooks'
 
 const cx = classNames.bind(styles)
-
-const
-  dataSelectNumbers = [
-    { id: 0, name: 'Меньше или равно' },
-    { id: 1, name: 'Больше или равно' },
-    { id: 3, name: 'Строго больше' },
-    { id: 4, name: 'Строго меньше' },
-  ],
-  dataSelectChanel = [{ id: 0, name: 'SMS' },{ id: 1, name: 'Watsapp' },]
 
 export const RuleModal = ({ settings }) => {
 	const { data: { account, provider } } = useSelector((state) => state.accountData)
@@ -25,8 +19,8 @@ export const RuleModal = ({ settings }) => {
 
   const [valuePhrase, setValuePhrase] = useState('')
   const [valueNumber, setValueNumber] = useState('')
-  const [valueSelectNumbers, setValueSelectNumbers] = useState('Меньше или равно')
-  const [valueChannel, setValueSelectChannel] = useState()
+  const [valueSelectNumbers, setValueSelectNumbers] = useState(dataSelectNumbers[0].channel_type)
+  const [valueChannel, setValueSelectChannel] = useState(channelsData[0].channel_type)
   const [valueRegisterPhrase, setRegisterPhrase] = useState(false)
   const { updateHandler } = useUpdateDataApp()
 
@@ -38,7 +32,7 @@ export const RuleModal = ({ settings }) => {
       },
       provider_channel: {
         provider,
-        channel_type: 'SMS'
+        channel_type: valueChannel
       },
       rank: channelsData.length + 1,
       keyword: valuePhrase,
@@ -90,7 +84,7 @@ export const RuleModal = ({ settings }) => {
           <div className={cx('modal-rule__content__inner')}>
             <Select
               className={cx('modal-rule__select')}
-              data={dataSelectChanel}
+              data={channelsData}
               setData={setValueSelectChannel}
             />
           </div>
