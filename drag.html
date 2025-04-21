@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<style>
+    .container {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .box {
+        border: 3px solid #666;
+        background-color: #ddd;
+        border-radius: .5em;
+        padding: 10px;
+        cursor: move;
+    }
+    .box.over {
+        border: 3px dotted #666;
+    }
+</style>
+    <div class="container">
+        <div draggable="true" class="box">
+            <p>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA</p>
+            <h1>dafjajfdjfbdf</h1>
+        </div>
+        <div draggable="true" class="box">B</div>
+        <div draggable="true" class="box">C</div>
+    </div>
+
+<script>
+    // handleDragStart - начали тащить
+    // handleDragEnter - выбранный элемент зафиксирован в старой области элемента
+    // handleDragOver - держим внутри какой либо области из элементов
+    // handleDragLeave - покинули какую либо область элемента
+    // handleDragEnter - вошли в область какого либо элемента
+    // handleDragDrop - отпустили
+    // handleDragEnd - закончили тащить
+    document.addEventListener('DOMContentLoaded', (event) => {
+
+        function handleDragStart(e) {
+            this.style.opacity = '0.4';
+
+            // глобальный параметр на window
+            window.dragSrcEl = this;
+
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/html', this.innerHTML);
+
+            console.log('handleDragStart')
+        }
+
+        function handleDragEnd(e) {
+            this.style.opacity = '1';
+
+            items.forEach(function (item) {
+                item.classList.remove('over');
+            });
+
+            console.log('handleDragEnd')
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+
+            console.log('handleDragOver')
+
+            return false;
+        }
+
+        function handleDragEnter(e) {
+            this.classList.add('over');
+
+            console.log('handleDragEnter')
+        }
+
+        function handleDragLeave(e) {
+            this.classList.remove('over');
+
+            console.log('handleDragLeave')
+        }
+        function handleDrop(e) {
+            e.stopPropagation();
+
+            if (window.dragSrcEl !== this) {
+                window.dragSrcEl.innerHTML = this.innerHTML;
+                this.innerHTML = e.dataTransfer.getData('text/html');
+            }
+
+            console.log('handleDrop')
+
+            return false;
+        }
+
+        let items = document.querySelectorAll('.container .box');
+        items.forEach(function(item) {
+            item.addEventListener('dragstart', handleDragStart);
+            item.addEventListener('dragover', handleDragOver);
+            item.addEventListener('dragenter', handleDragEnter);
+            item.addEventListener('dragleave', handleDragLeave);
+            item.addEventListener('dragend', handleDragEnd);
+            item.addEventListener('drop', handleDrop);
+        });
+    });
+</script>
+</body>
+</html>

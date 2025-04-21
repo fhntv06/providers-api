@@ -1,5 +1,6 @@
 export { App } from './App'
 export { Button } from './Button'
+export { DraggableContainer } from './DraggableContainer'
 export { Checkbox } from './Checkbox'
 export { ErrorField } from './ErrorField'
 export { FormAddedIntegration } from './FormAddedIntegration'
