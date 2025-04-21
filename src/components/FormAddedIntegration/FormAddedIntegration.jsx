@@ -20,7 +20,8 @@ export const FormAddedIntegration = () => {
 			Names: accountData.json_settings.Names
 		},
 		default_channel: {
-			channel_type: accountData.default_channel.channel_type
+			channel_type: accountData.default_channel.channel_type,
+			provider: accountData.provider
 		},
 	})
 	const [formErrors, setFormErrors] = useState({
@@ -43,15 +44,15 @@ export const FormAddedIntegration = () => {
 		
 		setDisabledFields(true)
 		// сравнение старого и нового значения
-		const data = checkMutationFields(accountData, formData)
-		
-		console.log(
-			{
-				submitData: data,
-				defaultData: accountData,
-				formData
-			}
-		)
+		// const data = checkMutationFields(accountData, formData)
+		const data = { ...accountData, ...formData }
+		// console.log(
+		// 	{
+		// 		submitData: data,
+		// 		defaultData: accountData,
+		// 		formData
+		// 	}
+		// )
 
 		if (accountData.provider) {
 			// добавить patch запрос
@@ -102,12 +103,12 @@ export const FormAddedIntegration = () => {
 			return data
 		})
 	}
-	const selectChangeHandler = (provider) => {
+	const selectChangeHandler = (channel_type) => {
 		setFormData((prev) => ({
 			...prev,
 			default_channel: {
 				...prev.default_channel,
-				provider
+				channel_type
 			}
 		}))
 	}
@@ -198,7 +199,7 @@ export const FormAddedIntegration = () => {
 				<ErrorField
 					className={cx('form__content')}
 					condition={
-						Boolean(Object.keys(formErrors.Names).length === 1) && 
+						Boolean(Object.keys(formErrors.Names).length === 1) &&
 						Boolean(formErrors.Names.hasOwnProperty(''))
 					}
 				>
