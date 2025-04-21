@@ -14,6 +14,6 @@ export const put = (handle, data = {}, options) => (
 export const patch = (handle, data = {}, options) => (
   axios.patch(`${url}/${handle}`, data, options)
 )
-export const deleteMethod = (handle, data = {}, options) => (
-  axios.delete(`${url}/${handle}`, { data, ...options })
+export const deleteMethod = (handle, options) => (
+  axios.delete(`${url}/${handle}`, options)
 )

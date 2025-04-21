@@ -1,10 +1,11 @@
-import {useEffect, useState} from "react"
-import classNames from "classnames/bind"
-import { useSelector } from "react-redux"
-import { patchEditRuleByAccount, getRuleById } from "../../../../app/api"
-import { Notify, Input, Select, Checkbox, Button, LoaderSpinner } from "../../../"
+import {useEffect, useState} from 'react'
+import classNames from 'classnames/bind'
+import { useSelector } from 'react-redux'
+import { patchEditRuleByAccount, getRuleById } from '../../../../app/api'
+import { Notify, Input, Select, Checkbox, Button, LoaderSpinner } from '../../../'
 
 import styles from './EditModal.module.scss'
+import { useUpdateDataApp } from '../../../../hooks'
 
 const cx = classNames.bind(styles)
 
@@ -15,10 +16,8 @@ const dataSelectNumbers = [
   { id: 4, name: 'Строго меньше' },
 ]
 
-export const EditModal = ({ settings }) => {
+export const EditModal = ({ closeModalHandler, settings }) => {
   const { data: { account, provider } } = useSelector((state) => state.accountData)
-
-	const { data: providersData } = useSelector((state) => state.providersData)
 	const { data: channelsData } = useSelector((state) => state.channelsData)
 
   const [valuePhrase, setValuePhrase] = useState('')
@@ -28,15 +27,30 @@ export const EditModal = ({ settings }) => {
   const [valueRegisterPhrase, setRegisterPhrase] = useState(false)
 
   const [loading, setLoading] = useState(true)
+  const { updateHandler } = useUpdateDataApp()
 
   const submitHandler = () => {
     const data = {
+      account_provider: {
+        account,
+        provider
+      },
+      provider_channel: {
+        provider,
+        channel_type: 'SMS'
+      },
+      rank: channelsData.length + 1,
       keyword: valuePhrase,
+      message_len: valueNumber,
+      condition: selectNumber,
+      is_keyword_register_sensitive: valueRegisterPhrase
     }
-
+    
     patchEditRuleByAccount(account, provider, settings.id, data)
       .then(({ data }) => {
         console.log('Data post patch Edit Rule By Account:' , data)
+        closeModalHandler()
+        updateHandler()
       })
       .catch((err) => {
         new Error('Error in post Add Rule By Account: ' + err)
