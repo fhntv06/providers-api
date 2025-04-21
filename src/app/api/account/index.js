@@ -1,8 +1,13 @@
 import { post, patch } from '../core'
+import { fetchWithAuth } from "../token";
 
 export const postAddRuleByAccount = (account, provider, data) => (
-    post(`models/${account}/${provider}/rules/`, data)
+  fetchWithAuth(
+    (options) => post(`models/${account}/${provider}/rules/`, data, options)
+  )
 )
 export const patchEditRuleByAccount = (account, provider, id, data) => (
-    patch(`models/${account}/${provider}/rules/${id}/`, data)
+  fetchWithAuth(
+    (options) => patch(`models/${account}/${provider}/rules/${id}/`, data, options)
+  )
 )
