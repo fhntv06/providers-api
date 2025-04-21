@@ -58,14 +58,6 @@ export const DraggableContainer = ({ children }) => {
 
         console.log('handleDrop')
     }
-    const onMouseDownHandle = (e) => {
-        e.preventDefault()
-        e.currentTarget.classList.add(cx('event-none'))
-    }
-    const onMouseUpHandle = (e) => {
-        e.preventDefault()
-        e.currentTarget.classList.remove(cx('event-none'));
-    }
 
     return(
         <div ref={wrapperRef} className={cx('wrapper')}>
@@ -73,14 +65,12 @@ export const DraggableContainer = ({ children }) => {
                 <div
                     className={cx('item')}
                     draggable
-                    onMouseDown={onMouseDownHandle}
-                    onMouseUp={onMouseUpHandle}
                     onDragStart={dragStartHandle}
                     onDragEnter={dragEnterHandle}
                     onDragOver={dragOverHandle}
                     onDragLeave={dragLeaveHandle}
                     onDragEnd={dragEndHandle}
-                    // onDrop={dropHandle}
+                    onDrop={dropHandle}
                 >
                     {child}
                 </div>
