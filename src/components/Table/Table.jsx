@@ -1,18 +1,20 @@
-import { useContext } from 'react'
+import { useContext, useState } from 'react'
 import { useSelector } from 'react-redux'
 import classNames from 'classnames/bind'
 
 import { Icon, Notify } from '../'
 import { ModalContext } from '../../app/contexts'
 
-import { formingRuleTitle } from '../../app/utils/helpers'
+import { formingRuleTitle } from '../../app/utils'
 
 import styles from './Table.module.scss'
+import { DraggableList } from "../DraggableList";
 
 const cx = classNames.bind(styles)
 
 export const Table = ({ data }) => {
 	const { data: { provider } } = useSelector((state) => state.accountData)
+	const [items, setItems] = useState(data)
 	const { openHandler: openModalHandler } = useContext(ModalContext)
 	const addRuleHandler = () => {
 		openModalHandler()
@@ -24,6 +26,8 @@ export const Table = ({ data }) => {
 		openModalHandler('access', { id, title: 'Вы хотите удалить эти данные?' })
 	}
 
+	console.log({items})
+	
 	return (
 			<>
 				<div className={cx('table__funcs')}>
@@ -44,30 +48,32 @@ export const Table = ({ data }) => {
 						</div>
 					</div>
 					<div className={cx('table__body')}>
-						{data.map((item) => (
-							<div key={item.id} className={cx('table__row')}>
-								<p className={cx('rule')}>
-									{
-										formingRuleTitle(
-											{
-												keyword: item.keyword,
-												condition: item.condition,
-												message_len: item.message_len
-											}
-										)
-									}
-								</p>
-								<p className={cx('channel_type')}>{item.provider_channel.channel_type}</p>
-								<div className={cx('funcs')}>
-									<button onClick={() => editHandler(item.id)}>
-										<Icon name='edit'/>
-									</button>
-									<button onClick={() => deleteHandler(item.id)}>
-										<Icon name='delete'/>
-									</button>
+						<DraggableList data={items} setData={setItems}>
+							{items.map((item) => (
+								<div key={item.id} className={cx('table__row')}>
+									<p className={cx('rule')}>
+										{
+											formingRuleTitle(
+												{
+													keyword: item.keyword,
+													condition: item.condition,
+													message_len: item.message_len
+												}
+											)
+										}
+									</p>
+									<p className={cx('channel_type')}>{item.provider_channel.channel_type}</p>
+									<div className={cx('funcs')}>
+										<button onClick={() => editHandler(item.id)}>
+											<Icon name='edit'/>
+										</button>
+										<button onClick={() => deleteHandler(item.id)}>
+											<Icon name='delete'/>
+										</button>
+									</div>
 								</div>
-							</div>
-						))}
+							))}
+						</DraggableList>
 					</div>
 				</div>
 			</>

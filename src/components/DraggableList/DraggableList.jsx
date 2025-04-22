@@ -1,59 +1,94 @@
-import { Component } from 'react'
+import { useState, Children } from 'react'
+import classNames from 'classnames/bind'
 
-export class DraggableList extends Component {
-    state = {
-        items: ["👻 Ghost", "🦄 Unicorn", "🥑 Avocado", "❤️ Hearth"]
-    };
+import styles from './DraggableList.module.scss'
 
-    onDragStart = (event, index) => {
-        this.draggedItem = this.state.items[index];
+const cx = classNames.bind(styles)
 
-        event.dataTransfer.setDragImage(event.target.parentNode, 20, 20);
-        event.dataTransfer.effectAllowed = "move";
-        event.dataTransfer.setData("text/html", event.target.parentNode);
-    };
+export const DraggableList = ({ data, setData, children }) => {
+  const [draggedElement, setDraggedElement] = useState(null)
+  
+  const [dragStartItemIndex, setDragStartItemIndex] = useState(-1)
+  const [dragEnterItemIndex, setDragEnterItemIndex] = useState(-1)
+  const [dragOverItemIndex, setDragOverItemIndex] = useState(-1)
+  
+  const onDragStart = (event, index) => {
+    console.log('onDragStart')
+    const element = event.target
+    
+    event.dataTransfer.setDragImage(element, event.target.offsetWidth / 2, event.target.offsetHeight / 2)
+    event.dataTransfer.effectAllowed = 'move'
+    event.dataTransfer.setData('text/html', element)
 
-    onDragOver = index => {
-        const { items } = this.state;
-        const hoveredItem = items[index];
+    setDraggedElement(data[index])
+    setDragStartItemIndex(index)
+  }
+  const onDragOverHandler = (index) => {
+    console.log('onDragOverHandler')
+    setDragOverItemIndex(index)
+  }
+  const onDragEnterHandler = (event, index) => {
+    console.log('onDragEnterHandler')
+    setDragEnterItemIndex(index)
+    
+    if (dragStartItemIndex === index) return
+    
+    const filteredItems = data.filter(item => item !== draggedElement)
+    
+    filteredItems.splice(index, 0, draggedElement)
+    
+    setData(filteredItems)
+  }
+  const handleDragLeave = (e) => {
+    console.log('handleDragLeave')
+    setDragEnterItemIndex(-1)
+  }
+  const onDragEndHandler = (event) => {
+    console.log('onDragEndHandler')
+    event.preventDefault()
+    setDragStartItemIndex(-1)
+    setDragOverItemIndex(-1)
+    setDragEnterItemIndex(-1)
+  }
+  const onMouseUpHandler = (event) => {
+    console.log('onMouseUpHandler')
+    event.preventDefault()
+    setDragStartItemIndex(-1)
+    setDragOverItemIndex(-1)
+    setDragEnterItemIndex(-1)
+  }
 
-        if (this.draggedItem === hoveredItem) {
-            return;
-        }
-
-        const filteredItems = items.filter(item => item !== this.draggedItem);
-
-        filteredItems.splice(index, 0, this.draggedItem);
-
-        this.setState({ items: filteredItems });
-    };
-
-    onDragEnd = () => {
-        this.draggedIdx = null;
-    };
-
-    render() {
-        const { items } = this.state;
-        return (
-            <div className="draggableList">
-                <main>
-                    <ul>
-                        {items.map((item, index) => (
-                            <li key={item} onDragOver={() => this.onDragOver(index)}>
-                                <div
-                                    className="handle"
-                                    draggable
-                                    onDragStart={event => this.onDragStart(event, index)}
-                                    onDragEnd={this.onDragEnd}
-                                >
-                                    <div className="handle-content">=</div>
-                                </div>
-                                <span className="content">{item}</span>
-                            </li>
-                        ))}
-                    </ul>
-                </main>
-            </div>
-        );
-    }
+  console.log({
+    dragStartItemIndex,
+    dragEnterItemIndex,
+    dragOverItemIndex
+  })
+  
+  return (
+    <>
+      {Children.map(children, (child, index) => (
+        <div
+          key={index}
+          draggable={true}
+          onDragOver={() => onDragOverHandler(index)}
+          onDragStart={(event) => onDragStart(event, index)}
+          onDragEnter={(event) => onDragEnterHandler(event, index)}
+          onDragLeave={handleDragLeave}
+          onDragEnd={onDragEndHandler}
+          onDrop={onDragEndHandler}
+          onMouseUp={onMouseUpHandler}
+          className={cx(
+            'wrapper',
+            {
+              'start-drag': dragStartItemIndex === index,
+              'enter-drag': dragEnterItemIndex === index,
+              'over-drag': dragOverItemIndex === index
+            }
+          )}
+        >
+          {child}
+        </div>
+      ))}
+    </>
+  )
 }
