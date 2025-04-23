@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import {useEffect, useState} from 'react'
 import classNames from 'classnames/bind'
 import { useSelector } from 'react-redux'
 
 import { postAddRuleByAccount } from '../../../../app/api'
-import { dataSelectConditions } from '../../../../app/utils'
+import {checkMutationFields, dataSelectConditions} from '../../../../app/utils'
 
 import { useUpdateDataApp } from '../../../../hooks'
 
@@ -14,35 +14,31 @@ import styles from './Rule.module.scss'
 const cx = classNames.bind(styles)
 
 export const RuleModal = ({ settings }) => {
-	const { data: { account, provider } } = useSelector((state) => state.accountData)
-  const { data: channelsData } = useSelector((state) => state.channelsData)
-  const { data: rulesData } = useSelector((state) => state.rulesData)
-
-  const [valuePhrase, setValuePhrase] = useState('')
-  const [valueNumber, setValueNumber] = useState(0)
-  const [valueSelectNumbers, setValueSelectNumbers] = useState(dataSelectConditions[0].channel_type)
-  const [valueChannel, setValueSelectChannel] = useState(channelsData[0].channel_type)
-  const [valueRegisterPhrase, setRegisterPhrase] = useState(false)
   const { updateHandler } = useUpdateDataApp()
 
-  const submitHandler = () => {
-    const data = {
-      account_provider: {
-        account,
-        provider
-      },
-      provider_channel: {
-        provider,
-        channel_type: valueChannel
-      },
-      rank: rulesData.length + 1,
-      keyword: valuePhrase,
-      message_len: valueNumber,
-      condition: valueSelectNumbers,
-      is_keyword_register_sensitive: valueRegisterPhrase
-    }
+  const { data: { account, provider } } = useSelector((state) => state.accountData)
+  const { data: channelsData } = useSelector((state) => state.channelsData)
+  const { data: rulesData } = useSelector((state) => state.rulesData)
+  const [formData, setFormData] = useState({})
 
-    postAddRuleByAccount(account, provider, data)
+  const changeValueKeywordHandle = (keyword) => {
+    setFormData((prev) => ({ ...prev, keyword }))
+  }
+  const changeValueMessageLenHandle = (message_len) => {
+    setFormData((prev) => ({ ...prev, message_len }))
+  }
+  const changeValueConditionHandle = (condition) => {
+    setFormData((prev) => ({ ...prev, condition }))
+  }
+  const setValueChannelHandle = (channel_type) => {
+    setFormData((prev) => ({ ...prev, provider_channel: { channel_type } }))
+  }
+  const setValueRegisterSensitiveHandle = (is_keyword_register_sensitive) => {
+    setFormData((prev) => ({ ...prev, is_keyword_register_sensitive }))
+  }
+
+  const submitHandler = () => {
+    postAddRuleByAccount(account, provider, formData)
       .then(({ data }) => {
         console.log('Data post Add Rule By Account:' , data)
         updateHandler()
@@ -51,6 +47,20 @@ export const RuleModal = ({ settings }) => {
         new Error('Error in post Add Rule By Account: ' + err)
       })
   }
+
+  useEffect(() => {
+    setFormData({
+      provider_channel: {
+        provider,
+        channel_type: channelsData[0].channel_type
+      },
+      rank: rulesData.length + 1,
+      keyword: '',
+      message_len: 10,
+      condition: dataSelectConditions[0].channel_type,
+      is_keyword_register_sensitive: false
+    })
+  }, [])
 
   return (
     <div className={cx('modal-wrapper')}>
@@ -64,7 +74,11 @@ export const RuleModal = ({ settings }) => {
         <div className={cx('modal-wrapper__content__container')}>
           <h4 className={cx('modal-rule__content__heading')}>Сообщение содержит:</h4>
           <div className={cx('modal-wrapper__content__inner')}>
-            <Input value={valuePhrase} onChange={(e) => setValuePhrase(e.currentTarget.value)} placeholder='Введите фразу рассылки:' />
+            <Input
+              value={formData.keyword}
+              onChange={(e) => changeValueKeywordHandle(e.currentTarget.value)}
+              placeholder='Введите фразу рассылки:'
+            />
             <p>И</p>
           </div>
         </div>
@@ -74,9 +88,13 @@ export const RuleModal = ({ settings }) => {
             <Select
               className={cx('modal-wrapper__select')}
               data={dataSelectConditions}
-              setData={setValueSelectNumbers}
+              setData={changeValueConditionHandle}
             />
-            <Input value={valueNumber} onChange={(e) => setValueNumber(Number(e.currentTarget.value))} placeholder='Введите число:'/>
+            <Input
+              value={formData.message_len}
+              onChange={(e) => changeValueMessageLenHandle(Number(e.currentTarget.value))}
+              placeholder='Введите число:'
+            />
             <p>ТО</p>
           </div>
         </div>
@@ -86,13 +104,13 @@ export const RuleModal = ({ settings }) => {
             <Select
               className={cx('modal-rule__select')}
               data={channelsData}
-              setData={setValueSelectChannel}
+              setData={setValueChannelHandle}
             />
           </div>
         </div>
         <div className={cx('modal-wrapper__content__container')}>
           <div className={cx('modal-wrapper__content__container__checkbox')}>
-            <Checkbox checked={valueRegisterPhrase} onChange={setRegisterPhrase} />
+            <Checkbox checked={formData.is_keyword_register_sensitive} onChange={setValueRegisterSensitiveHandle} />
             <p>Учитывать регистр фразы</p>
           </div>
         </div>
