@@ -102,6 +102,7 @@ export const Table = ({ data }) => {
 							onTouchMove={(e) => handleTouchMove(e, index)}
 							onTouchEnd={dragEndHandle}
 							className={cx(
+								'table__row-wrapper',
 								{
 									'start-drag': dragStartItemIndex === index,
 									'enter-drag': dragEnterItemIndex === index,

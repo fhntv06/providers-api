@@ -42,10 +42,9 @@
 .table__body {
   display: flex;
   flex-direction: column;
-
-  .table__row {
-    background-color: whitesmoke;
-  }
+}
+.table__row-wrapper:nth-child(even) {
+  background-color: $extra-light-gray;
 }
 .table__row {
   display: flex;
@@ -54,10 +53,6 @@
   column-gap: $offset24;
   width: 100%;
   padding: $offset12 $offset24;
-
-  &:nth-child(even) {
-    background-color: $extra-light-gray;
-  }
 
   .rule {
     flex: 8;
