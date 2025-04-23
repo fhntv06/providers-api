@@ -63,10 +63,6 @@ export const EditModal = ({ closeModalHandler, settings }) => {
     setFormNewData((prev) => ({ ...prev, is_keyword_register_sensitive }))
   }
   
-  console.log({
-    formNewData
-  })
-  
   return (
     <div className={cx('modal-wrapper')}>
       <div className={cx('modal-wrapper__header')}>
@@ -102,7 +98,7 @@ export const EditModal = ({ closeModalHandler, settings }) => {
                   />
                   <Input
                     value={formNewData.message_len}
-                    onChange={(e) => changeValueMessageLenHandle(e.currentTarget.value)}
+                    onChange={(e) => changeValueMessageLenHandle(Number(e.currentTarget.value))}
                     placeholder='Введите число:'
                   />
                   <p>ТО</p>
