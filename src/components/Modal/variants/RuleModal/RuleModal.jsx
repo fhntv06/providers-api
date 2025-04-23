@@ -3,7 +3,7 @@ import classNames from 'classnames/bind'
 import { useSelector } from 'react-redux'
 
 import { postAddRuleByAccount } from '../../../../app/api'
-import { dataSelectNumbers } from '../../../../app/utils'
+import { dataSelectConditions } from '../../../../app/utils'
 
 import { useUpdateDataApp } from '../../../../hooks'
 
@@ -20,7 +20,7 @@ export const RuleModal = ({ settings }) => {
 
   const [valuePhrase, setValuePhrase] = useState('')
   const [valueNumber, setValueNumber] = useState(0)
-  const [valueSelectNumbers, setValueSelectNumbers] = useState(dataSelectNumbers[0].channel_type)
+  const [valueSelectNumbers, setValueSelectNumbers] = useState(dataSelectConditions[0].channel_type)
   const [valueChannel, setValueSelectChannel] = useState(channelsData[0].channel_type)
   const [valueRegisterPhrase, setRegisterPhrase] = useState(false)
   const { updateHandler } = useUpdateDataApp()
@@ -73,7 +73,7 @@ export const RuleModal = ({ settings }) => {
           <div className={cx('modal-wrapper__content__inner')}>
             <Select
               className={cx('modal-wrapper__select')}
-              data={dataSelectNumbers}
+              data={dataSelectConditions}
               setData={setValueSelectNumbers}
             />
             <Input value={valueNumber} onChange={(e) => setValueNumber(Number(e.currentTarget.value))} placeholder='Введите число:'/>

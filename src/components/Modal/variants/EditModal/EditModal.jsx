@@ -2,7 +2,7 @@ import {useEffect, useState} from 'react'
 import classNames from 'classnames/bind'
 import { useSelector } from 'react-redux'
 import { patchEditRuleByAccount, getRuleById } from '../../../../app/api'
-import { dataSelectNumbers } from '../../../../app/utils'
+import { checkMutationFields, dataSelectConditions } from '../../../../app/utils'
 import { useUpdateDataApp } from '../../../../hooks'
 import { Notify, Input, Select, Checkbox, Button, LoaderSpinner } from '../../../'
 
@@ -11,35 +11,17 @@ import styles from './EditModal.module.scss'
 const cx = classNames.bind(styles)
 
 export const EditModal = ({ closeModalHandler, settings }) => {
+  const { updateHandler } = useUpdateDataApp()
+  
   const { data: { account, provider } } = useSelector((state) => state.accountData)
 	const { data: channelsData } = useSelector((state) => state.channelsData)
 
-  const [valuePhrase, setValuePhrase] = useState('')
-  const [valueRank, setValueRank] = useState('')
-  const [valueNumber, setValueNumber] = useState(0)
-  const [valueSelectNumbers, setValueSelectNumbers] = useState({})
-  const [valueChannel, setValueSelectChannel] = useState({})
-  const [valueRegisterPhrase, setRegisterPhrase] = useState(false)
-
+  const [formDefaultData, setFormDefaultData] = useState({})
+  const [formNewData, setFormNewData] = useState({})
   const [loading, setLoading] = useState(true)
-  const { updateHandler } = useUpdateDataApp()
 
   const submitHandler = () => {
-    const data = {
-      account_provider: {
-        account,
-        provider
-      },
-      provider_channel: {
-        provider,
-        channel_type: valueChannel.channel_type
-      },
-      rank: valueRank,
-      keyword: valuePhrase,
-      message_len: valueNumber,
-      condition: valueSelectNumbers.channel_type,
-      is_keyword_register_sensitive: valueRegisterPhrase
-    }
+    const data = checkMutationFields(formDefaultData, formNewData)
     
     patchEditRuleByAccount(account, provider, settings.id, data)
       .then(({ data }) => {
@@ -55,12 +37,9 @@ export const EditModal = ({ closeModalHandler, settings }) => {
   useEffect(() => {
     getRuleById(account, provider, settings.id)
       .then(({ data }) => {
-        setValueRank(data.rank)
-        setValuePhrase(data.keyword)
-        setValueNumber(data.message_len)
-        setValueSelectNumbers({ channel_type: data.condition })
-        setValueSelectChannel({ channel_type: data.provider_channel.channel_type })
-        setRegisterPhrase(data.is_keyword_register_sensitive)
+        setFormNewData(data)
+        setFormDefaultData(data)
+
         setLoading(false)
       })
       .catch((err) => {
@@ -68,6 +47,26 @@ export const EditModal = ({ closeModalHandler, settings }) => {
       })
   }, [])
 
+  const changeValueKeywordHandle = (keyword) => {
+    setFormNewData((prev) => ({ ...prev, keyword }))
+  }
+  const changeValueMessageLenHandle = (message_len) => {
+    setFormNewData((prev) => ({ ...prev, message_len }))
+  }
+  const changeValueConditionHandle = (condition) => {
+    setFormNewData((prev) => ({ ...prev, condition }))
+  }
+  const setValueChannelHandle = (channel_type) => {
+    setFormNewData((prev) => ({ ...prev, provider_channel: { channel_type } }))
+  }
+  const setValueRegisterSensitiveHandle = (is_keyword_register_sensitive) => {
+    setFormNewData((prev) => ({ ...prev, is_keyword_register_sensitive }))
+  }
+  
+  console.log({
+    formNewData
+  })
+  
   return (
     <div className={cx('modal-wrapper')}>
       <div className={cx('modal-wrapper__header')}>
@@ -85,8 +84,8 @@ export const EditModal = ({ closeModalHandler, settings }) => {
                 <h4 className={cx('modal-edit__content__heading')}>Сообщение содержит:</h4>
                 <div className={cx('modal-wrapper__content__inner')}>
                   <Input
-                    value={valuePhrase}
-                    onChange={(e) => setValuePhrase(e.currentTarget.value)}
+                    value={formNewData.keyword}
+                    onChange={(e) => changeValueKeywordHandle(e.currentTarget.value)}
                     placeholder='Введите фразу рассылки:'
                   />
                   <p>И</p>
@@ -97,13 +96,13 @@ export const EditModal = ({ closeModalHandler, settings }) => {
                 <div className={cx('modal-wrapper__content__inner')}>
                   <Select
                     className={cx('modal-wrapper__select')}
-                    data={dataSelectNumbers}
-                    activeOption={valueSelectNumbers}
-                    setData={setValueSelectNumbers}
+                    data={dataSelectConditions}
+                    activeOption={{ channel_type: formNewData.condition }}
+                    setData={changeValueConditionHandle}
                   />
                   <Input
-                    value={valueNumber}
-                    onChange={(e) => setValueNumber(e.currentTarget.value)}
+                    value={formNewData.message_len}
+                    onChange={(e) => changeValueMessageLenHandle(e.currentTarget.value)}
                     placeholder='Введите число:'
                   />
                   <p>ТО</p>
@@ -115,13 +114,13 @@ export const EditModal = ({ closeModalHandler, settings }) => {
                   <Select
                     className={cx('modal-wrapper__select')}
                     data={channelsData}
-                    activeOption={valueChannel}
-                    setData={setValueSelectChannel}
+                    activeOption={{ channel_type: formNewData.provider_channel.channel_type }}
+                    setData={setValueChannelHandle}
                   />
                 </div>
               </div>
               <div className={cx('modal-wrapper__content__container')}>
-                <Checkbox checked={valueRegisterPhrase} onChange={setRegisterPhrase} />
+                <Checkbox checked={formNewData.is_keyword_register_sensitive} onChange={setValueRegisterSensitiveHandle} />
                 <p>Учитывать регистр фразы</p>
               </div>
               <Button

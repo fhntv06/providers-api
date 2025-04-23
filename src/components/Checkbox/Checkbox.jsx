@@ -6,7 +6,7 @@ const cx = classNames.bind(styles)
 
 export const Checkbox = ({ checked = false, placeholder, onChange, disabled = false }) => {
     const changeHandler = () => {
-        onChange((prev) => !prev)
+        onChange(!checked)
     }
 
     return (
