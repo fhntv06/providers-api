@@ -22,7 +22,12 @@ export const EditModal = ({ closeModalHandler, settings }) => {
 
   const submitHandler = () => {
     const data = checkMutationFields(formDefaultData, formNewData)
-    
+
+    // required field provider in provider_channel
+    if (data?.provider_channel) {
+        data.provider_channel.provider = provider
+    }
+
     patchEditRuleByAccount(account, provider, settings.id, data)
       .then(({ data }) => {
         console.log('Data post patch Edit Rule By Account:' , data)
