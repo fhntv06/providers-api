@@ -18,7 +18,7 @@ export const RuleModal = ({ settings }) => {
   const { data: channelsData } = useSelector((state) => state.channelsData)
 
   const [valuePhrase, setValuePhrase] = useState('')
-  const [valueNumber, setValueNumber] = useState('')
+  const [valueNumber, setValueNumber] = useState(0)
   const [valueSelectNumbers, setValueSelectNumbers] = useState(dataSelectNumbers[0].channel_type)
   const [valueChannel, setValueSelectChannel] = useState(channelsData[0].channel_type)
   const [valueRegisterPhrase, setRegisterPhrase] = useState(false)
@@ -75,7 +75,7 @@ export const RuleModal = ({ settings }) => {
               data={dataSelectNumbers}
               setData={setValueSelectNumbers}
             />
-            <Input value={valueNumber} onChange={(e) => setValueNumber(e.currentTarget.value)} placeholder='Введите число:'/>
+            <Input value={valueNumber} onChange={(e) => setValueNumber(Number(e.currentTarget.value))} placeholder='Введите число:'/>
             <p>ТО</p>
           </div>
         </div>
