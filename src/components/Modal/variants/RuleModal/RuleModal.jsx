@@ -16,6 +16,7 @@ const cx = classNames.bind(styles)
 export const RuleModal = ({ settings }) => {
 	const { data: { account, provider } } = useSelector((state) => state.accountData)
   const { data: channelsData } = useSelector((state) => state.channelsData)
+  const { data: rulesData } = useSelector((state) => state.rulesData)
 
   const [valuePhrase, setValuePhrase] = useState('')
   const [valueNumber, setValueNumber] = useState(0)
@@ -34,7 +35,7 @@ export const RuleModal = ({ settings }) => {
         provider,
         channel_type: valueChannel
       },
-      rank: channelsData.length + 1,
+      rank: rulesData.length + 1,
       keyword: valuePhrase,
       message_len: valueNumber,
       condition: valueSelectNumbers,

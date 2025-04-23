@@ -15,6 +15,7 @@ export const EditModal = ({ closeModalHandler, settings }) => {
 	const { data: channelsData } = useSelector((state) => state.channelsData)
 
   const [valuePhrase, setValuePhrase] = useState('')
+  const [valueRank, setValueRank] = useState('')
   const [valueNumber, setValueNumber] = useState(0)
   const [valueSelectNumbers, setValueSelectNumbers] = useState({})
   const [valueChannel, setValueSelectChannel] = useState({})
@@ -33,14 +34,12 @@ export const EditModal = ({ closeModalHandler, settings }) => {
         provider,
         channel_type: valueChannel.channel_type
       },
-      rank: 102,
+      rank: valueRank,
       keyword: valuePhrase,
       message_len: valueNumber,
       condition: valueSelectNumbers.channel_type,
       is_keyword_register_sensitive: valueRegisterPhrase
     }
-    
-    console.log({data})
     
     patchEditRuleByAccount(account, provider, settings.id, data)
       .then(({ data }) => {
@@ -56,6 +55,7 @@ export const EditModal = ({ closeModalHandler, settings }) => {
   useEffect(() => {
     getRuleById(account, provider, settings.id)
       .then(({ data }) => {
+        setValueRank(data.rank)
         setValuePhrase(data.keyword)
         setValueNumber(data.message_len)
         setValueSelectNumbers({ channel_type: data.condition })
