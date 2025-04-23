@@ -15,7 +15,7 @@ export const EditModal = ({ closeModalHandler, settings }) => {
 	const { data: channelsData } = useSelector((state) => state.channelsData)
 
   const [valuePhrase, setValuePhrase] = useState('')
-  const [valueNumber, setValueNumber] = useState('')
+  const [valueNumber, setValueNumber] = useState(0)
   const [valueSelectNumbers, setValueSelectNumbers] = useState({})
   const [valueChannel, setValueSelectChannel] = useState({})
   const [valueRegisterPhrase, setRegisterPhrase] = useState(false)
@@ -31,14 +31,16 @@ export const EditModal = ({ closeModalHandler, settings }) => {
       },
       provider_channel: {
         provider,
-        channel_type: valueChannel
+        channel_type: valueChannel.channel_type
       },
-      rank: channelsData.length + 1,
+      rank: 102,
       keyword: valuePhrase,
       message_len: valueNumber,
-      condition: valueSelectNumbers,
+      condition: valueSelectNumbers.channel_type,
       is_keyword_register_sensitive: valueRegisterPhrase
     }
+    
+    console.log({data})
     
     patchEditRuleByAccount(account, provider, settings.id, data)
       .then(({ data }) => {
