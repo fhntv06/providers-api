@@ -35,6 +35,7 @@ export const Table = ({ data }) => {
 	
 	const dragStartHandle = (index) => {
 		document.body.style.overflow = 'hidden'
+		
 		draggedItem.current = index
 		setDragStartItemIndex(index)
 	}
@@ -47,28 +48,32 @@ export const Table = ({ data }) => {
 		event.preventDefault()
 	}
 	const dragEndHandle = () => {
-		const from = draggedItem.current
-		const to = dragOverItem.current
-		
-		if (from === null || to === null || from === to) return
-		
-		const updated = [...items]
-		const movedItem = updated.splice(from, 1)[0]
-		updated.splice(to, 0, movedItem)
-		
-		setItems(updated)
-	}
-	const handleTouchMove = (e, index) => {
-		dragOverItem.current = index
-	}
-	const dragDropHandle = () => {
-		draggedItem.current = null
-		dragOverItem.current = null
+		draggedItem.current = -1
+		dragOverItem.current = -1
 		
 		setDragStartItemIndex(-1)
 		setDragEnterItemIndex(-1)
 		
 		document.body.style.overflow = ''
+	}
+	const touchMoveHandle = (e, index) => {
+		dragOverItem.current = index
+	}
+	const dragDropHandle = () => {
+		const
+			{ current: from } = draggedItem,
+			{ current: to } = dragOverItem
+		
+		if (from === to) return
+		
+		setItems((prev) => {
+			const updated = [...prev]
+			const movedItem = updated.splice(from, 1)[0]
+			
+			updated.splice(to, 0, movedItem)
+			
+			return updated
+		})
 	}
 	
 	return (
@@ -101,7 +106,7 @@ export const Table = ({ data }) => {
 							onDragOver={dragOverHandle}
 							onDrop={dragDropHandle}
 							onTouchStart={() => dragStartHandle(index)}
-							onTouchMove={(e) => handleTouchMove(e, index)}
+							onTouchMove={(e) => touchMoveHandle(e, index)}
 							onTouchEnd={dragEndHandle}
 							className={cx(
 								'table__row-wrapper',
