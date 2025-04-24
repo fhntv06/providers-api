@@ -1,30 +1,30 @@
-import classNames from "classnames/bind"
+import { useContext } from 'react'
+import { useSelector } from 'react-redux'
+import classNames from 'classnames/bind'
+
+import { deleteRuleById } from '../../../../app/api'
+import { UpdateDataContext } from '../../../../app/contexts'
+
+import { Button } from '../../../'
 
 import styles from './Access.module.scss'
-import { Button } from "../../../Button";
-import { deleteRuleById } from "../../../../app/api"
-import { useUpdateDataApp } from '../../../../hooks'
-import {useSelector} from "react-redux";
 
 const cx = classNames.bind(styles)
 
 export const AccessModal = ({ settings, closeModalHandler }) => {
-    const { data: { account, provider } } = useSelector((state) => state.accountData)
-    const { updateHandler } = useUpdateDataApp()
-
+  const { data: { account, provider } } = useSelector((state) => state.accountData)
+  const { initUpdate } = useContext(UpdateDataContext)
+  
   const deleteData = () => {
     closeModalHandler()
 
     deleteRuleById(account, provider, settings.id)
       .then(() => {
-          updateHandler()
+        initUpdate()
       })
       .catch((err) => {
         new Error('Error delete Rule By Id: ' + err)
       })
-  }
-  const closeModal = () => {
-    closeModalHandler()
   }
 
   return (
@@ -35,7 +35,7 @@ export const AccessModal = ({ settings, closeModalHandler }) => {
       <hr/>
       <div className={cx('modal-wrapper__content')}>
         <Button className={cx('modal-wrapper__button')} text='Да' onClick={deleteData} type='blue' />
-        <Button className={cx('modal-wrapper__button')} text='Нет' onClick={closeModal} type='blue' />
+        <Button className={cx('modal-wrapper__button')} text='Нет' onClick={closeModalHandler} type='blue' />
       </div>
     </div>
   )

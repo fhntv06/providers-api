@@ -1,18 +1,19 @@
-import { useState } from 'react'
+import { useContext, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import classNames from 'classnames/bind'
 
 import { postNewIntegration, patchIntegration } from '../../app/api'
 import { setAccountData } from '../../app/store/slices'
-import { checkErrorEmptyFields, checkMutationFields } from '../../app/utils/helpers'
-import { useUpdateDataApp } from '../../hooks'
+import { checkErrorEmptyFields } from '../../app/utils'
 import { Notify, Input, Select, Button, ErrorField, StackInputs } from '../'
 
 import styles from './FormAddedIntegration.module.scss'
+import { UpdateDataContext } from "../../app/contexts";
 
 const cx = classNames.bind(styles)
 
 export const FormAddedIntegration = () => {
+	const { initUpdate } = useContext(UpdateDataContext)
 	const { data: accountData } = useSelector((state) => state.accountData)
 	const [formData, setFormData] = useState({
 		json_settings: {
@@ -28,38 +29,28 @@ export const FormAddedIntegration = () => {
 		Authorization: accountData.json_settings.Authorization,
 		Names: accountData.json_settings.Names
 	})
-	// если provider при загрузке приложения нет
-	// то это значит что интеграций ранее не было
+	
 	const { data: providersData } = useSelector((state) => state.providersData)
 	const { data: channelsData } = useSelector((state) => state.channelsData)
+	
 	const [nameActiveBtn, setNameActiveBtn] = useState(accountData.default_channel.provider)
 	const [disabledFields, setDisabledFields] = useState(Boolean(accountData.provider))
 	const dispatch = useDispatch()
-	const { updateHandler } = useUpdateDataApp()
-
 
 	const saveFormHandler = () => {
 		const isError = checkErrorEmptyFields(formErrors)
 		if (isError) return
 		
 		setDisabledFields(true)
-		// сравнение старого и нового значения
-		// const data = checkMutationFields(accountData, formData)
+
 		const data = { ...accountData, ...formData }
-		// console.log(
-		// 	{
-		// 		submitData: data,
-		// 		defaultData: accountData,
-		// 		formData
-		// 	}
-		// )
 
 		if (accountData.provider) {
 			// добавить patch запрос
 			patchIntegration(accountData.account, accountData.provider, data)
 				.then(({ data }) => {
 					console.log('Patch integration: ', data)
-					updateHandler()
+					initUpdate()
 				})
 				.catch((err) => {
 					new Error('Error update integration: ' + err)
@@ -68,7 +59,7 @@ export const FormAddedIntegration = () => {
 			postNewIntegration(data)
 				.then(({ data }) => {
 					console.log('Post new integration: ', data)
-					updateHandler()
+					initUpdate()
 				})
 				.catch((err) => {
 					new Error('Error creating new integration: ' + err)

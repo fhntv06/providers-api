@@ -1,9 +1,11 @@
-import {useEffect, useState} from 'react'
-import classNames from 'classnames/bind'
+import { useContext, useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
+import classNames from 'classnames/bind'
+
 import { patchEditRuleByAccount, getRuleById } from '../../../../app/api'
 import { checkMutationFields, dataSelectConditions } from '../../../../app/utils'
-import { useUpdateDataApp } from '../../../../hooks'
+import { UpdateDataContext } from '../../../../app/contexts'
+
 import { Notify, Input, Select, Checkbox, Button, LoaderSpinner } from '../../../'
 
 import styles from './EditModal.module.scss'
@@ -11,7 +13,7 @@ import styles from './EditModal.module.scss'
 const cx = classNames.bind(styles)
 
 export const EditModal = ({ closeModalHandler, settings }) => {
-  const { updateHandler } = useUpdateDataApp()
+  const { initUpdate } = useContext(UpdateDataContext)
   
   const { data: { account, provider } } = useSelector((state) => state.accountData)
 	const { data: channelsData } = useSelector((state) => state.channelsData)
@@ -32,7 +34,7 @@ export const EditModal = ({ closeModalHandler, settings }) => {
       .then(({ data }) => {
         console.log('Data post patch Edit Rule By Account:' , data)
         closeModalHandler()
-        updateHandler()
+        initUpdate()
       })
       .catch((err) => {
         new Error('Error in post Add Rule By Account: ' + err)

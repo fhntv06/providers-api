@@ -1,20 +1,19 @@
-import {useEffect, useState} from 'react'
+import { useContext, useEffect, useState } from 'react'
 import classNames from 'classnames/bind'
 import { useSelector } from 'react-redux'
 
 import { postAddRuleByAccount } from '../../../../app/api'
-import {checkMutationFields, dataSelectConditions} from '../../../../app/utils'
-
-import { useUpdateDataApp } from '../../../../hooks'
+import { dataSelectConditions } from '../../../../app/utils'
 
 import { Notify, Input, Select, Checkbox, Button } from '../../../'
 
 import styles from './Rule.module.scss'
+import { UpdateDataContext } from "../../../../app/contexts";
 
 const cx = classNames.bind(styles)
 
 export const RuleModal = ({ closeModalHandler, settings }) => {
-  const { updateHandler } = useUpdateDataApp()
+  const { initUpdate } = useContext(UpdateDataContext)
 
   const { data: { account, provider } } = useSelector((state) => state.accountData)
   const { data: channelsData } = useSelector((state) => state.channelsData)
@@ -41,7 +40,7 @@ export const RuleModal = ({ closeModalHandler, settings }) => {
     postAddRuleByAccount(account, provider, formData)
       .then(({ data }) => {
         console.log('Data post Add Rule By Account:' , data)
-        updateHandler()
+        initUpdate()
         closeModalHandler()
       })
       .catch((err) => {
