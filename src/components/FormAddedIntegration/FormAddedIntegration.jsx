@@ -73,7 +73,7 @@ export const FormAddedIntegration = () => {
 		setNameActiveBtn(provider)
 		dispatch(setAccountData({ data: { ...accountData, provider } }))
 		
-		// updateHandler()
+		initUpdate()
 	}
 	const inputChangeAuthorizationHandler = (e) => {
 		setFormData((prev) => {
