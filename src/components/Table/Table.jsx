@@ -57,7 +57,11 @@ export const Table = ({ data }) => {
 		updated.splice(to, 0, movedItem)
 		
 		setItems(updated)
-		
+	}
+	const handleTouchMove = (e, index) => {
+		dragOverItem.current = index
+	}
+	const dragDropHandle = () => {
 		draggedItem.current = null
 		dragOverItem.current = null
 		
@@ -65,9 +69,6 @@ export const Table = ({ data }) => {
 		setDragEnterItemIndex(-1)
 		
 		document.body.style.overflow = ''
-	}
-	const handleTouchMove = (e, index) => {
-		dragOverItem.current = index
 	}
 	
 	return (
@@ -98,6 +99,7 @@ export const Table = ({ data }) => {
 							onDragEnter={() => dragEnterHandle(index)}
 							onDragEnd={dragEndHandle}
 							onDragOver={dragOverHandle}
+							onDrop={dragDropHandle}
 							onTouchStart={() => dragStartHandle(index)}
 							onTouchMove={(e) => handleTouchMove(e, index)}
 							onTouchEnd={dragEndHandle}
