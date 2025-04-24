@@ -1,0 +1,36 @@
+@import "../../../assets/styles/basic";
+
+.table__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: $offset24;
+  width: 100%;
+  padding: $offset12 $offset24;
+
+  .rule {
+    flex: 8;
+
+    @media (max-width: 1080px) {
+      flex: 6;
+    }
+  }
+  .channel_type {
+    flex: 2;
+    text-align: center;
+
+    @media (max-width: 1600px) {
+      flex: 3;
+    }
+  }
+  .funcs {
+    flex: 2;
+    display: flex;
+    justify-content: center;
+    column-gap: $offset16;
+  }
+
+  @media (max-width: 1600px) {
+    flex: 3;
+  }
+}

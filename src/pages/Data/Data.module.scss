@@ -20,3 +20,10 @@
   flex-direction: column;
   row-gap: calc($offset24 * 2);
 }
+.form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 600px;
+}

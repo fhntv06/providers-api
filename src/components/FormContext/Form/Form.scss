@@ -1,12 +1,5 @@
-@import "../../assets/styles/basic";
+@import "../../../assets/styles/basic";
 
-.form {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 600px;
-}
 .form__content {
   display: flex;
   flex: 5;

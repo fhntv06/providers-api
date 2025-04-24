@@ -53,5 +53,5 @@ export const useUpdateDataApp = () => {
 		await updateRulesByAccount()
 	}
 
-	return { updateAllHandler,updateIntegration, updateChannelsByProvider, updateProviders, updateRulesByAccount }
+	return { updateAllHandler, updateIntegration, updateChannelsByProvider, updateProviders, updateRulesByAccount }
 }

@@ -1,13 +1,12 @@
-import { useContext, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import classNames from 'classnames/bind'
 import { useLocation } from 'react-router-dom'
 
 import { postGetToken } from '../../app/api'
 import { setSessionStorage } from '../../app/utils'
-import { UpdateDataContext } from '../../app/contexts'
 import { UpdateFormProvider, UpdateTableProvider } from '../../app/providers'
 
-import { FormAddedIntegration, Table, LoaderSpinner } from '../../components'
+import { FormContext, LoaderSpinner, TableContext } from '../../components'
 
 import styles from './Data.module.scss'
 
@@ -15,8 +14,7 @@ const cx = classNames.bind(styles)
 
 export const Data = () => {
   const location = useLocation()
-  
-  const { isLoading, initUpdate } = useContext(UpdateDataContext)
+  const [haveToken, setHaveToken] = useState(false)
   
   const queryParams = new URLSearchParams(location.search)
   const yourAccount = queryParams.get('account')
@@ -28,15 +26,15 @@ export const Data = () => {
     postGetToken({ app_id, secret })
       .then(({ data }) => {
         setSessionStorage('tokenData', data)
-        initUpdate()
+        setHaveToken(true)
       })
       .catch((err) => {
         console.log('Error in get token: ', err)
       })
   }, [])
-
+  
   return (
-    isLoading
+    !haveToken
       ? <LoaderSpinner />
       : (
         <div className={cx('wrapper')}>
@@ -45,15 +43,11 @@ export const Data = () => {
             <h2>{yourAccount || 'No name'}</h2>
           </div>
           <header className={cx('header')}>
-            <UpdateFormProvider>
-              <FormAddedIntegration/>
-            </UpdateFormProvider>
+            <UpdateFormProvider />
           </header>
           <hr/>
           <footer className={cx('footer')}>
-            <UpdateTableProvider>
-              <Table />
-            </UpdateTableProvider>
+            <UpdateTableProvider />
           </footer>
         </div>
       )

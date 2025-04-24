@@ -7,7 +7,7 @@ import {
 
 import { Provider } from 'react-redux'
 
-import { ModalProvider, UpdateDataProvider } from '../../app/providers'
+import { ModalProvider } from '../../app/providers'
 import { routes } from '../../app/routes'
 import { store } from '../../app/store'
 import { useEffect } from 'react'
@@ -28,16 +28,14 @@ export const App = () => {
 
     return (
       <Provider store={store}>
-        <UpdateDataProvider>
-          <ModalProvider>
-            <BrowserRouter>
-                <Routes>
-                    {routes.map((route) => <Route key={route.path} {...route} />)}
-                    <Route path='*' element={<Navigate to='/'/>}/>
-                </Routes>
-            </BrowserRouter>
-          </ModalProvider>
-        </UpdateDataProvider>
+        <ModalProvider>
+          <BrowserRouter>
+            <Routes>
+              {routes.map((route) => <Route key={route.path} {...route} />)}
+              <Route path='*' element={<Navigate to='/'/>}/>
+            </Routes>
+          </BrowserRouter>
+        </ModalProvider>
       </Provider>
     )
 }

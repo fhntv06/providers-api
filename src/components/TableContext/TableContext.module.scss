@@ -1,0 +1,51 @@
+@import "../../assets/styles/basic";
+
+.table {
+  display: flex;
+  flex-direction: column;
+  overflow-x: scroll;
+}
+.table__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 500px;
+
+  @media (max-width: 1080px) {
+    min-width: 735px;
+  }
+}
+.table__funcs {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: $offset24;
+
+  @media (max-width: 1080px) {
+    flex-wrap: wrap;
+    row-gap: $offset24;
+  }
+}
+.table__add-func {
+  display: flex;
+  column-gap: $offset8;
+}
+.table__header {
+  display: flex;
+  justify-content: space-between;
+  padding: $offset12 0;
+  background-color: $dark-gray;
+  border-radius: 16px 16px 0 0;
+
+  .rule {
+    text-align: center;
+  }
+
+  p {
+    color: $white;
+  }
+}
+.table__header {
+  @media (max-width: 1080px) {
+    min-width: 735px;
+  }
+}

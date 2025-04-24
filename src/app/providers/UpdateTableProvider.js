@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import { UpdateTableContext } from '../contexts'
 import { useUpdateDataApp } from '../../hooks'
+import { TableContext } from '../../components'
 
-export const UpdateTableProvider = ({ children }) => {
+export const UpdateTableProvider = () => {
   const { updateRulesByAccount } = useUpdateDataApp()
-  const [isLoading, setIsLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
   const [isUpdate, setIsUpdate] = useState(false)
 
   const initUpdate = () => {
@@ -28,7 +29,7 @@ export const UpdateTableProvider = ({ children }) => {
   
   return (
     <UpdateTableContext.Provider value={{ isLoading, initUpdate }}>
-      {children}
+      <TableContext />
     </UpdateTableContext.Provider>
   )
 }

@@ -1,0 +1,17 @@
+@import "../../../assets/styles/basic";
+
+
+.table__row-empty {
+  padding: $offset24;
+}
+.table__row-wrapper:nth-child(even) {
+  background-color: $extra-light-gray;
+}
+.start-drag {
+  opacity: .8;
+  border: 2px dashed black;
+}
+.enter-drag {
+  opacity: .4;
+  border: 2px dashed gray;
+}
