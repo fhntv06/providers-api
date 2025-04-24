@@ -9,7 +9,11 @@ const sliceRulesData = createSlice({
   initialState,
   reducers: {
     setRulesData: (state, action) => {
-      state.data = action.payload.data
+      const items = action.payload.data
+      
+      items.sort((a, b) => a.rank - b.rank)
+      
+      state.data = items
     }
   }
 })
