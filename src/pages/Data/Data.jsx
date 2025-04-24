@@ -1,11 +1,11 @@
 import { useContext, useEffect } from 'react'
-import { useSelector } from 'react-redux'
 import classNames from 'classnames/bind'
 import { useLocation } from 'react-router-dom'
 
 import { postGetToken } from '../../app/api'
 import { setSessionStorage } from '../../app/utils'
 import { UpdateDataContext } from '../../app/contexts'
+import { UpdateFormProvider, UpdateTableProvider } from '../../app/providers'
 
 import { FormAddedIntegration, Table, LoaderSpinner } from '../../components'
 
@@ -16,7 +16,6 @@ const cx = classNames.bind(styles)
 export const Data = () => {
   const location = useLocation()
   
-  const { data: rulesData } = useSelector((state) => state.rulesData)
   const { isLoading, initUpdate } = useContext(UpdateDataContext)
   
   const queryParams = new URLSearchParams(location.search)
@@ -46,11 +45,15 @@ export const Data = () => {
             <h2>{yourAccount || 'No name'}</h2>
           </div>
           <header className={cx('header')}>
-            <FormAddedIntegration/>
+            <UpdateFormProvider>
+              <FormAddedIntegration/>
+            </UpdateFormProvider>
           </header>
           <hr/>
           <footer className={cx('footer')}>
-            <Table data={rulesData}/>
+            <UpdateTableProvider>
+              <Table />
+            </UpdateTableProvider>
           </footer>
         </div>
       )

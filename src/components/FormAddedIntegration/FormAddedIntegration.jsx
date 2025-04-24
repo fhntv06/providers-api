@@ -3,18 +3,23 @@ import { useDispatch, useSelector } from 'react-redux'
 import classNames from 'classnames/bind'
 
 import { postNewIntegration, patchIntegration } from '../../app/api'
+import { UpdateFormContext } from '../../app/contexts'
 import { setAccountData } from '../../app/store/slices'
 import { checkErrorEmptyFields } from '../../app/utils'
-import { Notify, Input, Select, Button, ErrorField, StackInputs } from '../'
+
+import { Notify, Input, Select, Button, ErrorField, StackInputs, LoaderSpinner } from '../'
 
 import styles from './FormAddedIntegration.module.scss'
-import { UpdateDataContext } from "../../app/contexts";
 
 const cx = classNames.bind(styles)
 
 export const FormAddedIntegration = () => {
-	const { initUpdate } = useContext(UpdateDataContext)
 	const { data: accountData } = useSelector((state) => state.accountData)
+	const { data: providersData } = useSelector((state) => state.providersData)
+	const { data: channelsData } = useSelector((state) => state.channelsData)
+	
+	const { isLoading, initUpdate } = useContext(UpdateFormContext)
+	
 	const [formData, setFormData] = useState({
 		json_settings: {
 			Authorization: accountData.json_settings.Authorization,
@@ -30,14 +35,12 @@ export const FormAddedIntegration = () => {
 		Names: accountData.json_settings.Names
 	})
 	
-	const { data: providersData } = useSelector((state) => state.providersData)
-	const { data: channelsData } = useSelector((state) => state.channelsData)
-	
 	const [nameActiveBtn, setNameActiveBtn] = useState(accountData.default_channel.provider)
 	const [disabledFields, setDisabledFields] = useState(Boolean(accountData.provider))
+	
 	const dispatch = useDispatch()
-
-	const saveFormHandler = () => {
+	
+	const saveFormHandler = async () => {
 		const isError = checkErrorEmptyFields(formErrors)
 		if (isError) return
 		
@@ -46,25 +49,24 @@ export const FormAddedIntegration = () => {
 		const data = { ...accountData, ...formData }
 
 		if (accountData.provider) {
-			// добавить patch запрос
-			patchIntegration(accountData.account, accountData.provider, data)
+			await patchIntegration(accountData.account, accountData.provider, data)
 				.then(({ data }) => {
 					console.log('Patch integration: ', data)
-					initUpdate()
 				})
 				.catch((err) => {
 					new Error('Error update integration: ' + err)
 				})
 		} else {
-			postNewIntegration(data)
+			await postNewIntegration(data)
 				.then(({ data }) => {
 					console.log('Post new integration: ', data)
-					initUpdate()
 				})
 				.catch((err) => {
 					new Error('Error creating new integration: ' + err)
 				})
 		}
+		
+		initUpdate()
 	}
 	const editFormHandler = () => {
 		setDisabledFields(false)
@@ -72,8 +74,6 @@ export const FormAddedIntegration = () => {
 	const chooseProviderHandler = (provider) => {
 		setNameActiveBtn(provider)
 		dispatch(setAccountData({ data: { ...accountData, provider } }))
-		
-		// updateHandler()
 	}
 	const inputChangeAuthorizationHandler = (e) => {
 		setFormData((prev) => {
@@ -146,90 +146,97 @@ export const FormAddedIntegration = () => {
 	
 	return (
 		<div className={cx('form')}>
-			<div className={cx('container')}>
-				<div className={cx('form__content')}>
-				{providersData.map((item) => (
-					<Button
-						key={item.id}
-						text={item.provider_name}
-						onClick={() => chooseProviderHandler(item.provider_name)}
-						img={item.provider_logo}
-						active={nameActiveBtn === item.provider_name}
-						disabled={disabledFields}
-					/>
-				))}
-				</div>
-				<div className={cx('form__notify')}>
-					<Notify text='Подключения'>
-						<h3>Подключения</h3>
-					</Notify>
-				</div>
-			</div>
-			<div className={cx('container')}>
-				<ErrorField
-					className={cx('form__content')}
-					condition={!Boolean(formErrors.Authorization)}
-				>
-					<Input
-						className={cx('form__content')}
-						value={formData.json_settings.Authorization}
-						onChange={inputChangeAuthorizationHandler}
-						placeholder='Введите ключ доступа:'
-						type='password'
-						disabled={disabledFields}
-					/>
-				</ErrorField>
-				<div className={cx('form__notify')}>
-					<Notify text='Ключ авторизации'>
-						<h3>Ключ авторизации</h3>
-					</Notify>
-				</div>
-			</div>
-			<div className={cx('container')}>
-				<ErrorField
-					className={cx('form__content')}
-					condition={
-						Boolean(Object.keys(formErrors.Names).length === 1) &&
-						Boolean(formErrors.Names.hasOwnProperty(''))
-					}
-				>
-					<StackInputs
-						data={formData.json_settings.Names}
-						setData={changeValuesHandler}
-						createInputs={createInputs}
-						disabled={disabledFields}
-					/>
-				</ErrorField>
-				<div className={cx('form__notify')}>
-					<Notify text='Имена отправителей'>
-						<h3>Имена отправителей</h3>
-					</Notify>
-				</div>
-			</div>
-			<div className={cx('container')}>
-				<ErrorField className={cx('form__content')} condition={Boolean(formErrors.channel_type)}>
-					<Select
-						className={cx('form__content')}
-						data={channelsData}
-						activeOption={{ channel_type: formData.default_channel.channel_type }}
-						setData={(value) => selectChangeHandler(value)}
-						disabled={disabledFields}
-					/>
-				</ErrorField>
-				<div className={cx('form__notify')}>
-					<Notify text='Канал связи по умолчанию'>
-						<h3>Канал связи по умолчанию</h3>
-					</Notify>
-				</div>
-			</div>
-			<div className={cx('container')}>
-				<div className={cx('form__content')}>
-						<div className={cx('form__buttons')}>
-							<button className={cx('form__buttons__button')} onClick={saveFormHandler} disabled={disabledFields}>Сохранить</button>
-							<button className={cx('form__buttons__button')} onClick={editFormHandler} disabled={!disabledFields}>Изменить</button>
+			{isLoading
+				? <LoaderSpinner />
+				: (
+					<>
+						<div className={cx('container')}>
+							<div className={cx('form__content')}>
+							{providersData.map((item) => (
+								<Button
+									key={item.id}
+									text={item.provider_name}
+									onClick={() => chooseProviderHandler(item.provider_name)}
+									img={item.provider_logo}
+									active={nameActiveBtn === item.provider_name}
+									disabled={disabledFields}
+								/>
+							))}
+							</div>
+							<div className={cx('form__notify')}>
+								<Notify text='Подключения'>
+									<h3>Подключения</h3>
+								</Notify>
+							</div>
 						</div>
-					</div>
-			</div>
+						<div className={cx('container')}>
+							<ErrorField
+								className={cx('form__content')}
+								condition={!Boolean(formErrors.Authorization)}
+							>
+								<Input
+									className={cx('form__content')}
+									value={formData.json_settings.Authorization}
+									onChange={inputChangeAuthorizationHandler}
+									placeholder='Введите ключ доступа:'
+									type='password'
+									disabled={disabledFields}
+								/>
+							</ErrorField>
+							<div className={cx('form__notify')}>
+								<Notify text='Ключ авторизации'>
+									<h3>Ключ авторизации</h3>
+								</Notify>
+							</div>
+						</div>
+						<div className={cx('container')}>
+							<ErrorField
+								className={cx('form__content')}
+								condition={
+									Boolean(Object.keys(formErrors.Names).length === 1) &&
+									Boolean(formErrors.Names.hasOwnProperty(''))
+								}
+							>
+								<StackInputs
+									data={formData.json_settings.Names}
+									setData={changeValuesHandler}
+									createInputs={createInputs}
+									disabled={disabledFields}
+								/>
+							</ErrorField>
+							<div className={cx('form__notify')}>
+								<Notify text='Имена отправителей'>
+									<h3>Имена отправителей</h3>
+								</Notify>
+							</div>
+						</div>
+						<div className={cx('container')}>
+							<ErrorField className={cx('form__content')} condition={Boolean(formErrors.channel_type)}>
+								<Select
+									className={cx('form__content')}
+									data={channelsData}
+									activeOption={{ channel_type: formData.default_channel.channel_type }}
+									setData={(value) => selectChangeHandler(value)}
+									disabled={disabledFields}
+								/>
+							</ErrorField>
+							<div className={cx('form__notify')}>
+								<Notify text='Канал связи по умолчанию'>
+									<h3>Канал связи по умолчанию</h3>
+								</Notify>
+							</div>
+						</div>
+						<div className={cx('container')}>
+							<div className={cx('form__content')}>
+									<div className={cx('form__buttons')}>
+										<button className={cx('form__buttons__button')} onClick={saveFormHandler} disabled={disabledFields}>Сохранить</button>
+										<button className={cx('form__buttons__button')} onClick={editFormHandler} disabled={!disabledFields}>Изменить</button>
+									</div>
+								</div>
+						</div>
+					</>
+				)
+			}
 		</div>
 	)
 }

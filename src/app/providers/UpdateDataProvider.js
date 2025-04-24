@@ -3,12 +3,12 @@ import { UpdateDataContext } from '../contexts'
 import { useUpdateDataApp } from '../../hooks'
 
 export const UpdateDataProvider = ({ children }) => {
-  const { updateHandler } = useUpdateDataApp()
+  const { updateAllHandler } = useUpdateDataApp()
   const [isLoading, setIsLoading] = useState(true)
   const [isUpdate, setIsUpdate] = useState(false)
 
   const initUpdate = () => {
-    console.log('initUpdate')
+    console.log('UpdateDataProvider initUpdate')
     setIsUpdate(true)
   }
   
@@ -16,7 +16,7 @@ export const UpdateDataProvider = ({ children }) => {
     if (isUpdate) {
       setIsLoading(true)
       
-      updateHandler()
+      updateAllHandler()
         .then(() => {
           setIsLoading(false)
           setIsUpdate(false)

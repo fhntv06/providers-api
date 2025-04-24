@@ -40,8 +40,10 @@
   }
 }
 .table__body {
+  position: relative;
   display: flex;
   flex-direction: column;
+  min-height: 500px;
 }
 .table__row-wrapper:nth-child(even) {
   background-color: $extra-light-gray;

@@ -13,14 +13,13 @@ const cx = classNames.bind(styles)
 
 export const AccessModal = ({ settings, closeModalHandler }) => {
   const { data: { account, provider } } = useSelector((state) => state.accountData)
-  const { initUpdate } = useContext(UpdateDataContext)
   
   const deleteData = () => {
     closeModalHandler()
 
     deleteRuleById(account, provider, settings.id)
       .then(() => {
-        initUpdate()
+        settings.initUpdate()
       })
       .catch((err) => {
         new Error('Error delete Rule By Id: ' + err)

@@ -8,13 +8,10 @@ import { dataSelectConditions } from '../../../../app/utils'
 import { Notify, Input, Select, Checkbox, Button } from '../../../'
 
 import styles from './Rule.module.scss'
-import { UpdateDataContext } from "../../../../app/contexts";
 
 const cx = classNames.bind(styles)
 
 export const RuleModal = ({ closeModalHandler, settings }) => {
-  const { initUpdate } = useContext(UpdateDataContext)
-
   const { data: { account, provider } } = useSelector((state) => state.accountData)
   const { data: channelsData } = useSelector((state) => state.channelsData)
   const { data: rulesData } = useSelector((state) => state.rulesData)
@@ -30,7 +27,7 @@ export const RuleModal = ({ closeModalHandler, settings }) => {
     setFormData((prev) => ({ ...prev, condition }))
   }
   const setValueChannelHandle = (channel_type) => {
-    setFormData((prev) => ({ ...prev, provider_channel: { channel_type } }))
+    setFormData((prev) => ({ ...prev, provider_channel: { channel_type, provider } }))
   }
   const setValueRegisterSensitiveHandle = (is_keyword_register_sensitive) => {
     setFormData((prev) => ({ ...prev, is_keyword_register_sensitive }))
@@ -40,7 +37,7 @@ export const RuleModal = ({ closeModalHandler, settings }) => {
     postAddRuleByAccount(account, provider, formData)
       .then(({ data }) => {
         console.log('Data post Add Rule By Account:' , data)
-        initUpdate()
+        settings.initUpdate()
         closeModalHandler()
       })
       .catch((err) => {

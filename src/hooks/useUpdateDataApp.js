@@ -9,39 +9,49 @@ export const useUpdateDataApp = () => {
 	const { data: { account, provider } } = useSelector((state) => state.accountData)
 	const dispatch = useDispatch()
 	
-	const updateHandler = async () => {
-		await getDataIntegration(account, provider)
+	const updateIntegration = () => (
+		getDataIntegration(account, provider)
 			.then(({ data }) => {
 				dispatch(setAccountData({ data }))
 			})
 			.catch((err) => {
 				new Error('Error in get channels: ' + err)
 			})
-
-		await getChannelsByProvider(provider)
+	)
+	const updateChannelsByProvider = () => (
+		getChannelsByProvider(provider)
 			.then(({ data }) => {
 				dispatch(setChannelsData({ data }))
 			})
 			.catch((err) => {
 				new Error('Error in get channels: ' + err)
 			})
-
-		await getProviders()
+	)
+	const updateProviders = () => (
+		getProviders()
 			.then(({ data }) => {
 				dispatch(setProvidersData({ data }))
 			})
 			.catch((err) => {
 				new Error('Error in get providers: ' + err)
 			})
-
-		await getRulesByAccount(account, provider)
+	)
+	const updateRulesByAccount = () => (
+		getRulesByAccount(account, provider)
 			.then(({ data }) => {
 				dispatch(setRulesData({ data }))
 			})
 			.catch((err) => {
 				new Error('Error in rules by account: ' + err)
 			})
+	)
+	
+	const updateAllHandler = async () => {
+		await updateIntegration()
+		await updateChannelsByProvider()
+		await updateProviders()
+		await updateRulesByAccount()
 	}
 
-	return { updateHandler }
+	return { updateAllHandler,updateIntegration, updateChannelsByProvider, updateProviders, updateRulesByAccount }
 }
