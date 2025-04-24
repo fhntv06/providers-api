@@ -1,4 +1,4 @@
-import { useContext, useState, useRef } from 'react'
+import { useContext, useState } from 'react'
 import { useSelector } from 'react-redux'
 import classNames from 'classnames/bind'
 
@@ -6,9 +6,9 @@ import { Icon, Notify } from '../'
 import { ModalContext } from '../../app/contexts'
 
 import { formingRuleTitle } from '../../app/utils'
+import { useDaD } from '../../hooks'
 
 import styles from './Table.module.scss'
-// import { DraggableList } from "../DraggableList"
 
 const cx = classNames.bind(styles)
 
@@ -16,12 +16,10 @@ export const Table = ({ data }) => {
 	const { data: { provider } } = useSelector((state) => state.accountData)
 	const [items, setItems] = useState(data)
 	const { openHandler: openModalHandler } = useContext(ModalContext)
-	
-	const draggedItem = useRef(null)
-	const dragOverItem = useRef(null)
-	
-	const [dragStartItemIndex, setDragStartItemIndex] = useState(-1)
-	const [dragEnterItemIndex, setDragEnterItemIndex] = useState(-1)
+	const {
+		indexStartItem, indexEnterItem,
+		dragStartHandle, dragEnterHandle, dragOverHandle, dragEndHandle, dragDropHandle, touchMoveHandle
+	} = useDaD({ setItems })
 	
 	const addRuleHandler = () => {
 		openModalHandler()
@@ -31,49 +29,6 @@ export const Table = ({ data }) => {
 	}
 	const deleteHandler = (id) => {
 		openModalHandler('access', {id, title: 'Вы хотите удалить эти данные?'})
-	}
-	
-	const dragStartHandle = (index) => {
-		document.body.style.overflow = 'hidden'
-		
-		draggedItem.current = index
-		setDragStartItemIndex(index)
-	}
-	const dragEnterHandle = (index) => {
-		dragOverItem.current = index
-
-		if (dragStartItemIndex !== index) setDragEnterItemIndex(index)
-	}
-	const dragOverHandle = (event) => {
-		event.preventDefault()
-	}
-	const dragEndHandle = () => {
-		draggedItem.current = -1
-		dragOverItem.current = -1
-		
-		setDragStartItemIndex(-1)
-		setDragEnterItemIndex(-1)
-		
-		document.body.style.overflow = ''
-	}
-	const touchMoveHandle = (e, index) => {
-		dragOverItem.current = index
-	}
-	const dragDropHandle = () => {
-		const
-			{ current: from } = draggedItem,
-			{ current: to } = dragOverItem
-		
-		if (from === to) return
-		
-		setItems((prev) => {
-			const updated = [...prev]
-			const movedItem = updated.splice(from, 1)[0]
-			
-			updated.splice(to, 0, movedItem)
-			
-			return updated
-		})
 	}
 	
 	return (
@@ -111,8 +66,8 @@ export const Table = ({ data }) => {
 							className={cx(
 								'table__row-wrapper',
 								{
-									'start-drag': dragStartItemIndex === index,
-									'enter-drag': dragEnterItemIndex === index,
+									'start-drag': indexStartItem === index,
+									'enter-drag': indexEnterItem === index,
 								}
 							)}
 						>
