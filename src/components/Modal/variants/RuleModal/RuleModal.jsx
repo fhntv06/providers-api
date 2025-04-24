@@ -13,7 +13,7 @@ import styles from './Rule.module.scss'
 
 const cx = classNames.bind(styles)
 
-export const RuleModal = ({ settings }) => {
+export const RuleModal = ({ closeModalHandler, settings }) => {
   const { updateHandler } = useUpdateDataApp()
 
   const { data: { account, provider } } = useSelector((state) => state.accountData)
@@ -42,6 +42,7 @@ export const RuleModal = ({ settings }) => {
       .then(({ data }) => {
         console.log('Data post Add Rule By Account:' , data)
         updateHandler()
+        closeModalHandler()
       })
       .catch((err) => {
         new Error('Error in post Add Rule By Account: ' + err)
@@ -50,6 +51,7 @@ export const RuleModal = ({ settings }) => {
 
   useEffect(() => {
     setFormData({
+      account_provider: { account, provider },
       provider_channel: {
         provider,
         channel_type: channelsData[0].channel_type
