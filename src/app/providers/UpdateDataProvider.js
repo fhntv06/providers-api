@@ -8,7 +8,6 @@ export const UpdateDataProvider = ({ children }) => {
   const [isUpdate, setIsUpdate] = useState(false)
 
   const initUpdate = () => {
-    console.log('initUpdate')
     setIsUpdate(true)
   }
   
