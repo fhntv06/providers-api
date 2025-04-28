@@ -1,4 +1,4 @@
-import { get, deleteMethod } from '../core'
+import { get, deleteMethod, patch } from '../core'
 import { fetchWithAuth } from '../token'
 
 export const getRulesByAccount = (account, provider) => (
@@ -14,5 +14,10 @@ export const getRuleById = (account, provider, id) => (
 export const deleteRuleById = (account, provider, id) => (
   fetchWithAuth(
     (options) => (deleteMethod(`models/${account}/${provider}/rules/${id}/`, options))
+  )
+)
+export const patchRuleById = (account, provider, id, data) => (
+  fetchWithAuth(
+    (options) => (patch(`models/${account}/${provider}/rules/${id}/`, data, options))
   )
 )

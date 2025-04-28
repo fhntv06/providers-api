@@ -9,11 +9,12 @@ import { formingRuleTitle } from '../../app/utils'
 import { useDaD } from '../../hooks'
 
 import styles from './Table.module.scss'
+import { patchRuleById } from "../../app/api";
 
 const cx = classNames.bind(styles)
 
 export const Table = ({ data }) => {
-	const { data: { provider } } = useSelector((state) => state.accountData)
+	const { data: { account, provider } } = useSelector((state) => state.accountData)
 	const [items, setItems] = useState(data)
 	const { openHandler: openModalHandler } = useContext(ModalContext)
 	const {
@@ -29,6 +30,24 @@ export const Table = ({ data }) => {
 	}
 	const deleteHandler = (id) => {
 		openModalHandler('access', {id, title: 'Вы хотите удалить эти данные?'})
+	}
+	const onDragEnterHandle = (event, index, id) => {
+		dragEnterHandle(index)
+		
+		console.log({event})
+		
+		return
+		const data = {
+			rank: index
+		}
+		
+		patchRuleById(account, provider, id, data)
+			.then(() => {
+			
+			})
+			.catch((er) => {
+				new Error('Error in patchRuleById: ' + er)
+			})
 	}
 	
 	return (
@@ -56,7 +75,7 @@ export const Table = ({ data }) => {
 							key={index}
 							draggable
 							onDragStart={() => dragStartHandle(index)}
-							onDragEnter={() => dragEnterHandle(index)}
+							onDragEnter={(event) => onDragEnterHandle(event, index, item.id)}
 							onDragEnd={dragEndHandle}
 							onDragOver={dragOverHandle}
 							onDrop={dragDropHandle}
