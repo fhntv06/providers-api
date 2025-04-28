@@ -5,10 +5,11 @@ import classNames from 'classnames/bind'
 import { postNewIntegration, patchIntegration } from '../../app/api'
 import { setAccountData } from '../../app/store/slices'
 import { checkErrorEmptyFields } from '../../app/utils'
+import { UpdateDataContext } from '../../app/contexts'
+
 import { Notify, Input, Select, Button, ErrorField, StackInputs } from '../'
 
 import styles from './FormAddedIntegration.module.scss'
-import { UpdateDataContext } from "../../app/contexts";
 
 const cx = classNames.bind(styles)
 
@@ -32,6 +33,7 @@ export const FormAddedIntegration = () => {
 	
 	const { data: providersData } = useSelector((state) => state.providersData)
 	const { data: channelsData } = useSelector((state) => state.channelsData)
+	const { data: integrationData } = useSelector((state) => state.integrationData)
 	
 	const [nameActiveBtn, setNameActiveBtn] = useState(accountData.default_channel.provider)
 	const [disabledFields, setDisabledFields] = useState(Boolean(accountData.provider))
@@ -73,7 +75,11 @@ export const FormAddedIntegration = () => {
 		setNameActiveBtn(provider)
 		dispatch(setAccountData({ data: { ...accountData, provider } }))
 		
-		initUpdate()
+		console.log({integrationData})
+		
+		if (false) { // если существует интеграция
+			initUpdate()
+		}
 	}
 	const inputChangeAuthorizationHandler = (e) => {
 		setFormData((prev) => {

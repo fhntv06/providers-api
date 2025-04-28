@@ -16,4 +16,8 @@ export const patchIntegration = (account, provider, data) => (
   (options) => patch(`models/${account}/${provider}/`, data, options)
   )
 )
-
+export const getAllActiveIntegrations = (account) => (
+  fetchWithAuth(
+    (options) => patch(`models/${account}/`, options)
+  )
+)
