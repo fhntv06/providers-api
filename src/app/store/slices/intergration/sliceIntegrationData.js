@@ -1,17 +1,17 @@
 import { createSlice } from '@reduxjs/toolkit'
 
 const initialState = {
-  data: {
-
-  }
+  data: [],
+  definitiveIntegration: false
 }
 
 const sliceIntegrationData = createSlice({
   name: 'integrationData',
   initialState,
   reducers: {
-    setAccountData: (state, action) => {
+    setIntegrationData: (state, action) => {
       state.data = action.payload.data
+      state.definitiveIntegration = action.payload.definitiveIntegration
     }
   }
 })

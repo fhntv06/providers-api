@@ -33,7 +33,7 @@ export const FormAddedIntegration = () => {
 	
 	const { data: providersData } = useSelector((state) => state.providersData)
 	const { data: channelsData } = useSelector((state) => state.channelsData)
-	const { data: integrationData } = useSelector((state) => state.integrationData)
+	const { definitiveIntegration } = useSelector((state) => state.integrationData)
 	
 	const [nameActiveBtn, setNameActiveBtn] = useState(accountData.default_channel.provider)
 	const [disabledFields, setDisabledFields] = useState(Boolean(accountData.provider))
@@ -75,11 +75,7 @@ export const FormAddedIntegration = () => {
 		setNameActiveBtn(provider)
 		dispatch(setAccountData({ data: { ...accountData, provider } }))
 		
-		console.log({integrationData})
-		
-		if (false) { // если существует интеграция
-			initUpdate()
-		}
+		if (definitiveIntegration) initUpdate()
 	}
 	const inputChangeAuthorizationHandler = (e) => {
 		setFormData((prev) => {

@@ -20,7 +20,9 @@ export const useUpdateDataApp = () => {
 		
 		await getAllActiveIntegrations(account)
 			.then(({ data }) => {
-				dispatch(setIntegrationData({ data }))
+				const definitiveIntegration = data.some((integration) => (integration.provider === provider))
+				
+				dispatch(setIntegrationData({ data, definitiveIntegration }))
 			})
 			.catch((err) => {
 				new Error('Error in get channels: ' + err)
