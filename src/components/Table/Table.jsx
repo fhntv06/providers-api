@@ -16,6 +16,7 @@ const cx = classNames.bind(styles)
 export const Table = ({ data }) => {
 	const { data: { account, provider } } = useSelector((state) => state.accountData)
 	const [items, setItems] = useState(data)
+	const [idDragItem, setIdDragItem] = useState(null)
 	const { openHandler: openModalHandler } = useContext(ModalContext)
 	const {
 		indexStartItem, indexEnterItem,
@@ -26,28 +27,22 @@ export const Table = ({ data }) => {
 		openModalHandler()
 	}
 	const editHandler = (id) => {
-		openModalHandler('edit', {id, title: 'Изменить правило рассылки'})
+		openModalHandler('edit', { id, title: 'Изменить правило рассылки' })
 	}
 	const deleteHandler = (id) => {
-		openModalHandler('access', {id, title: 'Вы хотите удалить эти данные?'})
+		openModalHandler('access', { id, title: 'Вы хотите удалить эти данные?' })
 	}
-	const onDragEnterHandle = (event, index, id) => {
-		dragEnterHandle(index)
+	const onDragStartHandler = (index, id) => {
+		setIdDragItem(id)
+		dragStartHandle(index)
+	}
+	const onDragDropHandle = (index) => {
+		dragDropHandle()
 		
-		console.log({event})
-		
-		return
-		const data = {
-			rank: index
+		if (index !== indexStartItem) {
+			patchRuleById(account, provider, idDragItem, { rank: indexEnterItem })
+				.catch((er) => { new Error('Error in patchRuleById: ' + er) })
 		}
-		
-		patchRuleById(account, provider, id, data)
-			.then(() => {
-			
-			})
-			.catch((er) => {
-				new Error('Error in patchRuleById: ' + er)
-			})
 	}
 	
 	return (
@@ -74,12 +69,12 @@ export const Table = ({ data }) => {
 						<div
 							key={index}
 							draggable
-							onDragStart={() => dragStartHandle(index)}
-							onDragEnter={(event) => onDragEnterHandle(event, index, item.id)}
+							onDragStart={() => onDragStartHandler(index, item.id)}
+							onDragEnter={() => dragEnterHandle(index)}
 							onDragEnd={dragEndHandle}
 							onDragOver={dragOverHandle}
-							onDrop={dragDropHandle}
-							onTouchStart={() => dragStartHandle(index)}
+							onDrop={() => onDragDropHandle(index)}
+							onTouchStart={() => onDragStartHandler(index, item.id)}
 							onTouchMove={(e) => touchMoveHandle(e, index)}
 							onTouchEnd={dragEndHandle}
 							className={cx(
@@ -89,11 +84,12 @@ export const Table = ({ data }) => {
 									'enter-drag': indexEnterItem === index,
 								}
 							)}
+							data-id={item.id}
 						>
 							<div
 								className={cx('table__row')}
 							>
-								<p className={cx('rule')}>
+								<p className={cx('rule')} draggable={false}>
 									{
 										formingRuleTitle(
 											{

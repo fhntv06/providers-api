@@ -14,8 +14,8 @@ export const useDaD = ({ setItems }) => {
   }
   const dragEnterHandle = (index) => {
     indexDragOverItem.current = index
-    
-    if (indexStartItem !== index) setDragEnterItemIndex(index)
+
+    setDragEnterItemIndex(index)
   }
   const dragOverHandle = (event) => {
     event.preventDefault()
@@ -51,6 +51,7 @@ export const useDaD = ({ setItems }) => {
   
   return {
     indexStartItem, indexEnterItem,
-    dragStartHandle, dragEnterHandle, dragOverHandle, dragEndHandle, dragDropHandle, touchMoveHandle
+    dragStartHandle, dragEnterHandle, dragOverHandle,
+    dragEndHandle, dragDropHandle, touchMoveHandle
   }
 }
