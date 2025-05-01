@@ -3,8 +3,8 @@ import { createSlice } from '@reduxjs/toolkit'
 const initialState = {
   data: {
     id: 1,
-    account: 'w626034',
-    provider: 'SigmaSMS',
+    account: '',
+    provider: '',
     is_active: true,
     json_settings: {
       Names: {},

@@ -47,7 +47,7 @@ export const FormAddedIntegration = () => {
 
 		const data = { ...accountData, ...formData }
 
-		if (accountData.provider) {
+		if (definitiveIntegration) {
 			// добавить patch запрос
 			patchIntegration(accountData.account, accountData.provider, data)
 				.then(({ data }) => {
