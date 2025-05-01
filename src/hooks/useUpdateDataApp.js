@@ -10,19 +10,27 @@ export const useUpdateDataApp = () => {
 	const dispatch = useDispatch()
 	
 	const updateHandler = async () => {
-		await getDataIntegration(account, provider)
+		await getProviders()
 			.then(({ data }) => {
-				dispatch(setAccountData({ data }))
+				dispatch(setProvidersData({ data }))
+			})
+			.catch((err) => {
+				new Error('Error in get providers: ' + err)
+			})
+
+		await getAllActiveIntegrations(account)
+			.then(({ data }) => {
+				const definitiveIntegration = data.some((integration) => (integration.provider === provider))
+
+				dispatch(setIntegrationData({ data, definitiveIntegration }))
 			})
 			.catch((err) => {
 				new Error('Error in get channels: ' + err)
 			})
-		
-		await getAllActiveIntegrations(account)
+
+		await getDataIntegration(account, provider)
 			.then(({ data }) => {
-				const definitiveIntegration = data.some((integration) => (integration.provider === provider))
-				
-				dispatch(setIntegrationData({ data, definitiveIntegration }))
+				dispatch(setAccountData({ data }))
 			})
 			.catch((err) => {
 				new Error('Error in get channels: ' + err)
@@ -34,14 +42,6 @@ export const useUpdateDataApp = () => {
 			})
 			.catch((err) => {
 				new Error('Error in get channels: ' + err)
-			})
-
-		await getProviders()
-			.then(({ data }) => {
-				dispatch(setProvidersData({ data }))
-			})
-			.catch((err) => {
-				new Error('Error in get providers: ' + err)
 			})
 
 		await getRulesByAccount(account, provider)

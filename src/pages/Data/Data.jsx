@@ -33,14 +33,7 @@ export const Data = () => {
       .then(({ data }) => {
         setSessionStorage('tokenData', data)
 
-        return getAllActiveIntegrations(account)
-          .then(({ data }) => {
-            dispatch(setAccountData({ data: { ...accountData, account, provider: data[0].provider } }))
-            dispatch(setIntegrationData({ data, definitiveIntegration: true }))
-          })
-          .catch((err) => {
-            new Error('Error in get channels: ' + err)
-          })
+        dispatch(setAccountData({ data: { ...accountData, account } }))
       })
       .then(() => {
         initUpdate()

@@ -14,15 +14,19 @@ import styles from './FormAddedIntegration.module.scss'
 const cx = classNames.bind(styles)
 
 export const FormAddedIntegration = () => {
-	const { initUpdate } = useContext(UpdateDataContext)
+	const { data: providersData } = useSelector((state) => state.providersData)
+	const { data: channelsData } = useSelector((state) => state.channelsData)
+	const { data: integrationData } = useSelector((state) => state.integrationData)
 	const { data: accountData } = useSelector((state) => state.accountData)
+
+	const { initUpdate } = useContext(UpdateDataContext)
 	const [formData, setFormData] = useState({
 		json_settings: {
 			Authorization: accountData.json_settings.Authorization,
 			Names: accountData.json_settings.Names
 		},
 		default_channel: {
-			channel_type: accountData.default_channel.channel_type,
+			channel_type: channelsData[0]?.channel_type || '',
 			provider: accountData.provider
 		},
 	})
@@ -30,12 +34,7 @@ export const FormAddedIntegration = () => {
 		Authorization: accountData.json_settings.Authorization,
 		Names: accountData.json_settings.Names
 	})
-	
-	const { data: providersData } = useSelector((state) => state.providersData)
-	const { data: channelsData } = useSelector((state) => state.channelsData)
-	const { definitiveIntegration } = useSelector((state) => state.integrationData)
-	
-	const [nameActiveBtn, setNameActiveBtn] = useState(accountData.default_channel.provider)
+
 	const [disabledFields, setDisabledFields] = useState(Boolean(accountData.provider))
 	const dispatch = useDispatch()
 
@@ -46,6 +45,9 @@ export const FormAddedIntegration = () => {
 		setDisabledFields(true)
 
 		const data = { ...accountData, ...formData }
+
+		// если среди интеграций пользователя есть выбранная интеграция
+		const definitiveIntegration = integrationData.some((integration) => (integration.provider === accountData.provider))
 
 		if (definitiveIntegration) {
 			// добавить patch запрос
@@ -72,10 +74,30 @@ export const FormAddedIntegration = () => {
 		setDisabledFields(false)
 	}
 	const chooseProviderHandler = (provider) => {
-		setNameActiveBtn(provider)
-		dispatch(setAccountData({ data: { ...accountData, provider } }))
-		
-		if (definitiveIntegration) initUpdate()
+		const definitiveIntegration = integrationData.some((integration) => (integration.provider === provider))
+
+		const data = definitiveIntegration
+			? { ...accountData, provider }
+			: {
+				id: 1,
+				account: accountData.account,
+				provider,
+				is_active: true,
+				json_settings: {
+					Names: {},
+					'Content-Type': '',
+					Authorization: ''
+				},
+				default_channel: {
+					id: 1,
+					provider: '',
+					channel_type: ''
+				}
+			}
+
+		dispatch(setAccountData({ data }))
+
+		initUpdate()
 	}
 	const inputChangeAuthorizationHandler = (e) => {
 		setFormData((prev) => {
@@ -145,7 +167,7 @@ export const FormAddedIntegration = () => {
 			return data
 		})
 	}
-	
+
 	return (
 		<div className={cx('form')}>
 			<div className={cx('container')}>
@@ -156,7 +178,7 @@ export const FormAddedIntegration = () => {
 						text={item.provider_name}
 						onClick={() => chooseProviderHandler(item.provider_name)}
 						img={item.provider_logo}
-						active={nameActiveBtn === item.provider_name}
+						active={formData.default_channel.provider === item.provider_name}
 						disabled={disabledFields}
 					/>
 				))}

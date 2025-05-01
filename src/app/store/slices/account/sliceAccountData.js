@@ -4,7 +4,7 @@ const initialState = {
   data: {
     id: 1,
     account: '',
-    provider: '',
+    provider: 'SigmaSMS',
     is_active: true,
     json_settings: {
       Names: {},
